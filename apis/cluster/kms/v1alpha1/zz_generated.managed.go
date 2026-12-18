@@ -19,104 +19,104 @@ limitations under the License.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this SymmetricKey.
-func (mg *SymmetricKey) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *SymmetricKey) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this SymmetricKey.
-func (mg *SymmetricKey) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *SymmetricKey) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this SymmetricKey.
-func (mg *SymmetricKey) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *SymmetricKey) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this SymmetricKey.
-func (mg *SymmetricKey) GetProviderConfigReference() *xpv1.Reference {
+func (mg *SymmetricKey) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this SymmetricKey.
-func (mg *SymmetricKey) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *SymmetricKey) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this SymmetricKey.
-func (mg *SymmetricKey) SetConditions(c ...xpv1.Condition) {
+func (mg *SymmetricKey) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this SymmetricKey.
-func (mg *SymmetricKey) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *SymmetricKey) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this SymmetricKey.
-func (mg *SymmetricKey) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *SymmetricKey) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this SymmetricKey.
-func (mg *SymmetricKey) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *SymmetricKey) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this SymmetricKey.
-func (mg *SymmetricKey) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *SymmetricKey) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *SymmetricKeyIAMBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *SymmetricKeyIAMBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *SymmetricKeyIAMBinding) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) GetProviderConfigReference() *xpv1.Reference {
+func (mg *SymmetricKeyIAMBinding) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *SymmetricKeyIAMBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) SetConditions(c ...xpv1.Condition) {
+func (mg *SymmetricKeyIAMBinding) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *SymmetricKeyIAMBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *SymmetricKeyIAMBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *SymmetricKeyIAMBinding) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this SymmetricKeyIAMBinding.
-func (mg *SymmetricKeyIAMBinding) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *SymmetricKeyIAMBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

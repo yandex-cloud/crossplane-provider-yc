@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RouteTableInitParameters struct {
@@ -41,11 +40,11 @@ type RouteTableInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -63,11 +62,11 @@ type RouteTableInitParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of static route records for the route table.
 	// A list of static route records for the route table.
@@ -128,11 +127,11 @@ type RouteTableParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -153,11 +152,11 @@ type RouteTableParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of static route records for the route table.
 	// A list of static route records for the route table.
@@ -180,11 +179,11 @@ type StaticRouteInitParameters struct {
 
 	// Reference to a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (String). Address of the next hop.
 	// Address of the next hop.
@@ -221,11 +220,11 @@ type StaticRouteParameters struct {
 
 	// Reference to a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.NamespacedReference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.NamespacedSelector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (String). Address of the next hop.
 	// Address of the next hop.
@@ -252,8 +251,8 @@ type RouteTableSpec struct {
 
 // RouteTableStatus defines the observed state of RouteTable.
 type RouteTableStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RouteTableObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RouteTableObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -23,8 +23,8 @@ import (
 	"testing"
 	"time"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex"
@@ -74,9 +74,9 @@ func TestTerraformSetupAsyncContext(t *testing.T) {
 		}
 	}
 	legacy := &clustermdb.RedisCluster{ObjectMeta: metav1.ObjectMeta{Name: "test", UID: "legacy"}}
-	legacy.SetProviderConfigReference(&xpv1.Reference{Name: "test"})
+	legacy.SetProviderConfigReference(&xpv2.Reference{Name: "test"})
 	modern := &namespacedmdb.RedisCluster{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: "default", UID: "modern"}}
-	modern.SetProviderConfigReference(&xpv1.ProviderConfigReference{Name: "test", Kind: "ProviderConfig"})
+	modern.SetProviderConfigReference(&xpv2.ProviderConfigReference{Name: "test", Kind: "ProviderConfig"})
 	for _, tc := range []struct {
 		name string
 		mg   resource.Managed

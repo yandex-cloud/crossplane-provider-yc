@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AddressInitParameters struct {
@@ -59,11 +58,11 @@ type AddressInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Specification of internal IPv4 address.
 	// Specification of internal IPv4 address.
@@ -176,11 +175,11 @@ type AddressParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Specification of internal IPv4 address.
 	// Specification of internal IPv4 address.
@@ -368,8 +367,8 @@ type AddressSpec struct {
 
 // AddressStatus defines the observed state of Address.
 type AddressStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        AddressObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               AddressObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

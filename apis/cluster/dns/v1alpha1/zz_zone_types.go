@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ZoneInitParameters struct {
@@ -44,11 +44,11 @@ type ZoneInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -67,11 +67,11 @@ type ZoneInitParameters struct {
 
 	// References to Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksRefs []v1.Reference `json:"privateNetworksRefs,omitempty" tf:"-"`
+	PrivateNetworksRefs []v2.Reference `json:"privateNetworksRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksSelector *v1.Selector `json:"privateNetworksSelector,omitempty" tf:"-"`
+	PrivateNetworksSelector *v2.Selector `json:"privateNetworksSelector,omitempty" tf:"-"`
 
 	// (Bool). The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
 	// The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
@@ -146,11 +146,11 @@ type ZoneParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -172,11 +172,11 @@ type ZoneParameters struct {
 
 	// References to Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksRefs []v1.Reference `json:"privateNetworksRefs,omitempty" tf:"-"`
+	PrivateNetworksRefs []v2.Reference `json:"privateNetworksRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksSelector *v1.Selector `json:"privateNetworksSelector,omitempty" tf:"-"`
+	PrivateNetworksSelector *v2.Selector `json:"privateNetworksSelector,omitempty" tf:"-"`
 
 	// (Bool). The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
 	// The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
@@ -191,8 +191,8 @@ type ZoneParameters struct {
 
 // ZoneSpec defines the desired state of Zone
 type ZoneSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ZoneParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ZoneParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -208,8 +208,8 @@ type ZoneSpec struct {
 
 // ZoneStatus defines the observed state of Zone.
 type ZoneStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ZoneObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ZoneObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

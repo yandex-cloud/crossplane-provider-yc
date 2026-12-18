@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SecurityGroupEgressInitParameters struct {
@@ -336,11 +336,11 @@ type SecurityGroupInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of ingress rules.
 	// A list of ingress rules.
@@ -362,11 +362,11 @@ type SecurityGroupInitParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 }
 
 type SecurityGroupObservation struct {
@@ -432,11 +432,11 @@ type SecurityGroupParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of ingress rules.
 	// A list of ingress rules.
@@ -462,17 +462,17 @@ type SecurityGroupParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 }
 
 // SecurityGroupSpec defines the desired state of SecurityGroup
 type SecurityGroupSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SecurityGroupParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SecurityGroupParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -488,8 +488,8 @@ type SecurityGroupSpec struct {
 
 // SecurityGroupStatus defines the observed state of SecurityGroup.
 type SecurityGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecurityGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecurityGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

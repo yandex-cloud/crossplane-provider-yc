@@ -19,54 +19,54 @@ limitations under the License.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this CertificateIAMMember.
-func (mg *CertificateIAMMember) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *CertificateIAMMember) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this CertificateIAMMember.
-func (mg *CertificateIAMMember) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *CertificateIAMMember) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this CertificateIAMMember.
-func (mg *CertificateIAMMember) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *CertificateIAMMember) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this CertificateIAMMember.
-func (mg *CertificateIAMMember) GetProviderConfigReference() *xpv1.Reference {
+func (mg *CertificateIAMMember) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this CertificateIAMMember.
-func (mg *CertificateIAMMember) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *CertificateIAMMember) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this CertificateIAMMember.
-func (mg *CertificateIAMMember) SetConditions(c ...xpv1.Condition) {
+func (mg *CertificateIAMMember) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this CertificateIAMMember.
-func (mg *CertificateIAMMember) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *CertificateIAMMember) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this CertificateIAMMember.
-func (mg *CertificateIAMMember) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *CertificateIAMMember) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this CertificateIAMMember.
-func (mg *CertificateIAMMember) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *CertificateIAMMember) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this CertificateIAMMember.
-func (mg *CertificateIAMMember) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *CertificateIAMMember) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

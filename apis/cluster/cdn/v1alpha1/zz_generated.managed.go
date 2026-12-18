@@ -19,54 +19,54 @@ limitations under the License.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this OriginGroup.
-func (mg *OriginGroup) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *OriginGroup) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetDeletionPolicy of this OriginGroup.
-func (mg *OriginGroup) GetDeletionPolicy() xpv1.DeletionPolicy {
+func (mg *OriginGroup) GetDeletionPolicy() xpv2.DeletionPolicy {
 	return mg.Spec.DeletionPolicy
 }
 
 // GetManagementPolicies of this OriginGroup.
-func (mg *OriginGroup) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *OriginGroup) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this OriginGroup.
-func (mg *OriginGroup) GetProviderConfigReference() *xpv1.Reference {
+func (mg *OriginGroup) GetProviderConfigReference() *xpv2.Reference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this OriginGroup.
-func (mg *OriginGroup) GetWriteConnectionSecretToReference() *xpv1.SecretReference {
+func (mg *OriginGroup) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this OriginGroup.
-func (mg *OriginGroup) SetConditions(c ...xpv1.Condition) {
+func (mg *OriginGroup) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetDeletionPolicy of this OriginGroup.
-func (mg *OriginGroup) SetDeletionPolicy(r xpv1.DeletionPolicy) {
+func (mg *OriginGroup) SetDeletionPolicy(r xpv2.DeletionPolicy) {
 	mg.Spec.DeletionPolicy = r
 }
 
 // SetManagementPolicies of this OriginGroup.
-func (mg *OriginGroup) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *OriginGroup) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this OriginGroup.
-func (mg *OriginGroup) SetProviderConfigReference(r *xpv1.Reference) {
+func (mg *OriginGroup) SetProviderConfigReference(r *xpv2.Reference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this OriginGroup.
-func (mg *OriginGroup) SetWriteConnectionSecretToReference(r *xpv1.SecretReference) {
+func (mg *OriginGroup) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

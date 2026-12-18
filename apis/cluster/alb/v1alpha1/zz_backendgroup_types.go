@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BackendGroupInitParameters struct {
@@ -40,11 +40,11 @@ type BackendGroupInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. gRPC backend specification that will be used by the ALB Backend Group.
 	// gRPC backend specification that will be used by the ALB Backend Group.
@@ -138,11 +138,11 @@ type BackendGroupParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. gRPC backend specification that will be used by the ALB Backend Group.
 	// gRPC backend specification that will be used by the ALB Backend Group.
@@ -305,11 +305,11 @@ type GRPCBackendInitParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -390,11 +390,11 @@ type GRPCBackendParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -634,11 +634,11 @@ type HTTPBackendInitParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -798,11 +798,11 @@ type HTTPBackendParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -1788,11 +1788,11 @@ type StreamBackendInitParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -1952,11 +1952,11 @@ type StreamBackendParameters struct {
 
 	// References to TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsRefs []v1.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
+	TargetGroupIdsRefs []v2.Reference `json:"targetGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of TargetGroup to populate targetGroupIds.
 	// +kubebuilder:validation:Optional
-	TargetGroupIdsSelector *v1.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
+	TargetGroupIdsSelector *v2.Selector `json:"targetGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Number). Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
 	// Weight of the backend. Traffic will be split between backends of the same BackendGroup according to their weights.
@@ -2213,8 +2213,8 @@ type ValidationContextParameters struct {
 
 // BackendGroupSpec defines the desired state of BackendGroup
 type BackendGroupSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BackendGroupParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BackendGroupParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -2230,8 +2230,8 @@ type BackendGroupSpec struct {
 
 // BackendGroupStatus defines the observed state of BackendGroup.
 type BackendGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BackendGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BackendGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

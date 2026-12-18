@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AccessInitParameters struct {
@@ -157,11 +157,11 @@ type ClickhouseClusterInitParameters struct {
 
 	// (String). A password used to authorize as user admin when sql_user_management enabled.
 	// A password used to authorize as user `admin` when `sql_user_management` enabled.
-	AdminPasswordSecretRef *v1.SecretKeySelector `json:"adminPasswordSecretRef,omitempty" tf:"-"`
+	AdminPasswordSecretRef *v2.SecretKeySelector `json:"adminPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires admin_password_wo_version to trigger updates.11 or higher.
 	// A password used to authorize as user `admin` when `sql_user_management` enabled. This attribute is write-only and is not stored in state. Requires `admin_password_wo_version` to trigger updates.11 or higher.
-	AdminPasswordWoSecretRef *v1.SecretKeySelector `json:"adminPasswordWoSecretRef,omitempty" tf:"-"`
+	AdminPasswordWoSecretRef *v2.SecretKeySelector `json:"adminPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -222,11 +222,11 @@ type ClickhouseClusterInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A set of protobuf or capnproto format schemas.
 	// A set of `protobuf` or `capnproto` format schemas.
@@ -263,11 +263,11 @@ type ClickhouseClusterInitParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Grants admin user database management permission.
 	// Grants `admin` user database management permission.
@@ -289,11 +289,11 @@ type ClickhouseClusterInitParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A shard of the ClickHouse cluster.
 	// A shard of the ClickHouse cluster.
@@ -473,12 +473,12 @@ type ClickhouseClusterParameters struct {
 	// (String). A password used to authorize as user admin when sql_user_management enabled.
 	// A password used to authorize as user `admin` when `sql_user_management` enabled.
 	// +kubebuilder:validation:Optional
-	AdminPasswordSecretRef *v1.SecretKeySelector `json:"adminPasswordSecretRef,omitempty" tf:"-"`
+	AdminPasswordSecretRef *v2.SecretKeySelector `json:"adminPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires admin_password_wo_version to trigger updates.11 or higher.
 	// A password used to authorize as user `admin` when `sql_user_management` enabled. This attribute is write-only and is not stored in state. Requires `admin_password_wo_version` to trigger updates.11 or higher.
 	// +kubebuilder:validation:Optional
-	AdminPasswordWoSecretRef *v1.SecretKeySelector `json:"adminPasswordWoSecretRef,omitempty" tf:"-"`
+	AdminPasswordWoSecretRef *v2.SecretKeySelector `json:"adminPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -553,11 +553,11 @@ type ClickhouseClusterParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A set of protobuf or capnproto format schemas.
 	// A set of `protobuf` or `capnproto` format schemas.
@@ -602,11 +602,11 @@ type ClickhouseClusterParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Grants admin user database management permission.
 	// Grants `admin` user database management permission.
@@ -632,11 +632,11 @@ type ClickhouseClusterParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A shard of the ClickHouse cluster.
 	// A shard of the ClickHouse cluster.
@@ -1888,11 +1888,11 @@ type HostInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of the format schema.
 	// The type of the host to be deployed. Can be `CLICKHOUSE`, `ZOOKEEPER`, or `KEEPER`. `ZOOKEEPER` is deprecated: it cannot be used for new clusters or added to clusters without coordinator hosts. To add a second host to a shard of a cluster without coordinator hosts, add `KEEPER` hosts.
@@ -1950,11 +1950,11 @@ type HostParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of the format schema.
 	// The type of the host to be deployed. Can be `CLICKHOUSE`, `ZOOKEEPER`, or `KEEPER`. `ZOOKEEPER` is deprecated: it cannot be used for new clusters or added to clusters without coordinator hosts. To add a second host to a shard of a cluster without coordinator hosts, add `KEEPER` hosts.
@@ -2026,7 +2026,7 @@ type KafkaInitParameters struct {
 
 	// (String). User password on kafka server.
 	// User password on kafka server.
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String). Username on kafka server.
 	// Username on kafka server.
@@ -2106,7 +2106,7 @@ type KafkaParameters struct {
 	// (String). User password on kafka server.
 	// User password on kafka server.
 	// +kubebuilder:validation:Optional
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String). Username on kafka server.
 	// Username on kafka server.
@@ -2933,7 +2933,7 @@ type RabbitmqInitParameters struct {
 
 	// (String). RabbitMQ user password.
 	// RabbitMQ user password.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String). RabbitMQ username.
 	// RabbitMQ username.
@@ -2960,7 +2960,7 @@ type RabbitmqParameters struct {
 	// (String). RabbitMQ user password.
 	// RabbitMQ user password.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// (String). RabbitMQ username.
 	// RabbitMQ username.
@@ -3080,7 +3080,7 @@ type SettingsInitParameters struct {
 
 	// (String). User password on kafka server.
 	// User password on kafka server.
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String). Username on kafka server.
 	// Username on kafka server.
@@ -3160,7 +3160,7 @@ type SettingsParameters struct {
 	// (String). User password on kafka server.
 	// User password on kafka server.
 	// +kubebuilder:validation:Optional
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// (String). Username on kafka server.
 	// Username on kafka server.
@@ -3397,7 +3397,7 @@ type UserInitParameters struct {
 
 	// (String). RabbitMQ user password.
 	// The password of the user.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
@@ -3459,7 +3459,7 @@ type UserParameters struct {
 	// (String). RabbitMQ user password.
 	// The password of the user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
@@ -5764,8 +5764,8 @@ type ZookeeperResourcesParameters struct {
 
 // ClickhouseClusterSpec defines the desired state of ClickhouseCluster
 type ClickhouseClusterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ClickhouseClusterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ClickhouseClusterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -5781,8 +5781,8 @@ type ClickhouseClusterSpec struct {
 
 // ClickhouseClusterStatus defines the observed state of ClickhouseCluster.
 type ClickhouseClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClickhouseClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClickhouseClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

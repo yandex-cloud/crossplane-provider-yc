@@ -21,8 +21,7 @@ package v1beta1
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	xpv2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 // A ProviderConfigSpec defines the desired state of a ProviderConfig.
@@ -35,9 +34,9 @@ type ProviderConfigSpec struct {
 type ProviderCredentials struct {
 	// Source of the provider credentials.
 	// +kubebuilder:validation:Enum=None;Secret;InjectedIdentity;Environment;Filesystem
-	Source xpv1.CredentialsSource `json:"source"`
+	Source xpv2.CredentialsSource `json:"source"`
 
-	xpv1.CommonCredentialSelectors `json:",inline"`
+	xpv2.CommonCredentialSelectors `json:",inline"`
 
 	// ServiceAccountKeyFile contains either a path to or the contents of the
 	// Service Account file in JSON format.
@@ -62,19 +61,19 @@ type ProviderCredentials struct {
 	// the service account key JSON file. This allows storing the service account
 	// key in a separate secret from other credentials.
 	// +optional
-	ServiceAccountKeySecretRef *xpv1.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty"`
+	ServiceAccountKeySecretRef *xpv2.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty"`
 
 	// StorageAccessKeySecretRef references a specific secret key containing
 	// the storage access key. This allows storing the storage access key
 	// in a separate secret from other credentials.
 	// +optional
-	StorageAccessKeySecretRef *xpv1.SecretKeySelector `json:"storageAccessKeySecretRef,omitempty"`
+	StorageAccessKeySecretRef *xpv2.SecretKeySelector `json:"storageAccessKeySecretRef,omitempty"`
 
 	// StorageSecretKeySecretRef references a specific secret key containing
 	// the storage secret key. This allows storing the storage secret key
 	// in a separate secret from other credentials.
 	// +optional
-	StorageSecretKeySecretRef *xpv1.SecretKeySelector `json:"storageSecretKeySecretRef,omitempty"`
+	StorageSecretKeySecretRef *xpv2.SecretKeySelector `json:"storageSecretKeySecretRef,omitempty"`
 
 	// FolderID - id of default folder to work with.
 	// +kubebuilder:validation:Optional
@@ -98,7 +97,7 @@ type ProviderCredentials struct {
 
 // A ProviderConfigStatus reflects the observed state of a ProviderConfig.
 type ProviderConfigStatus struct {
-	xpv1.ProviderConfigStatus `json:",inline"`
+	xpv2.ProviderConfigStatus `json:",inline"`
 }
 
 // +kubebuilder:object:root=true

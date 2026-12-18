@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ConfigAccessInitParameters struct {
@@ -456,11 +456,11 @@ type KafkaClusterInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). A list of IDs of the host groups to place VMs of the cluster on.
 	// A list of IDs of the host groups to place VMs of the cluster on.
@@ -491,11 +491,11 @@ type KafkaClusterInitParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). The list of security groups applied to resource or their components.
 	// The list of security groups applied to resource or their components.
@@ -505,11 +505,11 @@ type KafkaClusterInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (List Of String). The list of VPC subnets identifiers which resource is attached.
 	// The list of VPC subnets identifiers which resource is attached.
@@ -518,11 +518,11 @@ type KafkaClusterInitParameters struct {
 
 	// References to Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsRefs []v1.Reference `json:"subnetIdsRefs,omitempty" tf:"-"`
+	SubnetIdsRefs []v2.Reference `json:"subnetIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsSelector *v1.Selector `json:"subnetIdsSelector,omitempty" tf:"-"`
+	SubnetIdsSelector *v2.Selector `json:"subnetIdsSelector,omitempty" tf:"-"`
 
 	// [Block]. To manage topics, please switch to using a separate resource type yandex_mdb_kafka_topic.
 	// To manage topics, please switch to using a separate resource type `yandex_mdb_kafka_topic`.
@@ -740,11 +740,11 @@ type KafkaClusterParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). A list of IDs of the host groups to place VMs of the cluster on.
 	// A list of IDs of the host groups to place VMs of the cluster on.
@@ -781,11 +781,11 @@ type KafkaClusterParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). The list of security groups applied to resource or their components.
 	// The list of security groups applied to resource or their components.
@@ -796,11 +796,11 @@ type KafkaClusterParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (List Of String). The list of VPC subnets identifiers which resource is attached.
 	// The list of VPC subnets identifiers which resource is attached.
@@ -810,11 +810,11 @@ type KafkaClusterParameters struct {
 
 	// References to Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsRefs []v1.Reference `json:"subnetIdsRefs,omitempty" tf:"-"`
+	SubnetIdsRefs []v2.Reference `json:"subnetIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsSelector *v1.Selector `json:"subnetIdsSelector,omitempty" tf:"-"`
+	SubnetIdsSelector *v2.Selector `json:"subnetIdsSelector,omitempty" tf:"-"`
 
 	// [Block]. To manage topics, please switch to using a separate resource type yandex_mdb_kafka_topic.
 	// To manage topics, please switch to using a separate resource type `yandex_mdb_kafka_topic`.
@@ -835,7 +835,7 @@ type KafkaClusterUserInitParameters struct {
 
 	// (String). The password of the user.
 	// The password of the user.
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
@@ -863,7 +863,7 @@ type KafkaClusterUserParameters struct {
 	// (String). The password of the user.
 	// The password of the user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef v1.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
+	PasswordSecretRef v2.SecretKeySelector `json:"passwordSecretRef" tf:"-"`
 
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
@@ -1713,8 +1713,8 @@ type UserPermissionParameters struct {
 
 // KafkaClusterSpec defines the desired state of KafkaCluster
 type KafkaClusterSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     KafkaClusterParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   KafkaClusterParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -1730,8 +1730,8 @@ type KafkaClusterSpec struct {
 
 // KafkaClusterStatus defines the observed state of KafkaCluster.
 type KafkaClusterStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KafkaClusterObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KafkaClusterObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PostgresqlUserInitParameters struct {
@@ -40,11 +40,11 @@ type PostgresqlUserInitParameters struct {
 
 	// Reference to a PostgresqlCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Number). The maximum number of connections per user. (Default 50).
 	// The maximum number of connections per user. (Default 50).
@@ -74,11 +74,11 @@ type PostgresqlUserInitParameters struct {
 
 	// (String). The password of the user.
 	// The password of the user.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 or higher
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 or higher
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -275,11 +275,11 @@ type PostgresqlUserParameters struct {
 
 	// Reference to a PostgresqlCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Number). The maximum number of connections per user. (Default 50).
 	// The maximum number of connections per user. (Default 50).
@@ -316,12 +316,12 @@ type PostgresqlUserParameters struct {
 	// (String). The password of the user.
 	// The password of the user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 or higher
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 or higher
 	// +kubebuilder:validation:Optional
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -459,8 +459,8 @@ type PostgresqlUserUserConnectionManagerParameters struct {
 
 // PostgresqlUserSpec defines the desired state of PostgresqlUser
 type PostgresqlUserSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     PostgresqlUserParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   PostgresqlUserParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -476,8 +476,8 @@ type PostgresqlUserSpec struct {
 
 // PostgresqlUserStatus defines the observed state of PostgresqlUser.
 type PostgresqlUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PostgresqlUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PostgresqlUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

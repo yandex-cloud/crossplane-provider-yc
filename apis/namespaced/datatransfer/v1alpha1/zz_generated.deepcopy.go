@@ -23,7 +23,7 @@ limitations under the License.
 package v1alpha1
 
 import (
-	"github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -233,7 +233,7 @@ func (in *AuthBasicPasswordInitParameters) DeepCopyInto(out *AuthBasicPasswordIn
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -268,7 +268,7 @@ func (in *AuthBasicPasswordParameters) DeepCopyInto(out *AuthBasicPasswordParame
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -510,7 +510,7 @@ func (in *AuthSaslPasswordInitParameters) DeepCopyInto(out *AuthSaslPasswordInit
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -545,7 +545,7 @@ func (in *AuthSaslPasswordParameters) DeepCopyInto(out *AuthSaslPasswordParamete
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -772,7 +772,7 @@ func (in *BasicPasswordInitParameters) DeepCopyInto(out *BasicPasswordInitParame
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -807,7 +807,7 @@ func (in *BasicPasswordParameters) DeepCopyInto(out *BasicPasswordParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -877,12 +877,12 @@ func (in *ClickhouseSourceInitParameters) DeepCopyInto(out *ClickhouseSourceInit
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -1017,12 +1017,12 @@ func (in *ClickhouseSourceParameters) DeepCopyInto(out *ClickhouseSourceParamete
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -1160,12 +1160,12 @@ func (in *ClickhouseTargetInitParameters) DeepCopyInto(out *ClickhouseTargetInit
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -1304,12 +1304,12 @@ func (in *ClickhouseTargetParameters) DeepCopyInto(out *ClickhouseTargetParamete
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -3270,7 +3270,7 @@ func (in *ConnectionConnectionOptionsPasswordInitParameters) DeepCopyInto(out *C
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -3305,7 +3305,7 @@ func (in *ConnectionConnectionOptionsPasswordParameters) DeepCopyInto(out *Conne
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -4275,7 +4275,7 @@ func (in *ConnectionOptionsPasswordInitParameters) DeepCopyInto(out *ConnectionO
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -4310,7 +4310,7 @@ func (in *ConnectionOptionsPasswordParameters) DeepCopyInto(out *ConnectionOptio
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -5213,12 +5213,12 @@ func (in *EndpointInitParameters) DeepCopyInto(out *EndpointInitParameters) {
 	}
 	if in.FolderIDRef != nil {
 		in, out := &in.FolderIDRef, &out.FolderIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.FolderIDSelector != nil {
 		in, out := &in.FolderIDSelector, &out.FolderIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Labels != nil {
@@ -5386,12 +5386,12 @@ func (in *EndpointParameters) DeepCopyInto(out *EndpointParameters) {
 	}
 	if in.FolderIDRef != nil {
 		in, out := &in.FolderIDRef, &out.FolderIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.FolderIDSelector != nil {
 		in, out := &in.FolderIDSelector, &out.FolderIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Labels != nil {
@@ -5460,7 +5460,7 @@ func (in *EndpointSpec) DeepCopy() *EndpointSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *EndpointStatus) DeepCopyInto(out *EndpointStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -8334,12 +8334,12 @@ func (in *MongoSourceConnectionConnectionOptionsInitParameters) DeepCopyInto(out
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -8446,12 +8446,12 @@ func (in *MongoSourceConnectionConnectionOptionsParameters) DeepCopyInto(out *Mo
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -8598,12 +8598,12 @@ func (in *MongoSourceInitParameters) DeepCopyInto(out *MongoSourceInitParameters
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -8722,12 +8722,12 @@ func (in *MongoSourceParameters) DeepCopyInto(out *MongoSourceParameters) {
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -8839,12 +8839,12 @@ func (in *MongoTargetConnectionConnectionOptionsInitParameters) DeepCopyInto(out
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -9080,12 +9080,12 @@ func (in *MongoTargetConnectionConnectionOptionsParameters) DeepCopyInto(out *Mo
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -9124,7 +9124,7 @@ func (in *MongoTargetConnectionConnectionOptionsPasswordInitParameters) DeepCopy
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -9159,7 +9159,7 @@ func (in *MongoTargetConnectionConnectionOptionsPasswordParameters) DeepCopyInto
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -9278,12 +9278,12 @@ func (in *MongoTargetInitParameters) DeepCopyInto(out *MongoTargetInitParameters
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -9384,12 +9384,12 @@ func (in *MongoTargetParameters) DeepCopyInto(out *MongoTargetParameters) {
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -9496,12 +9496,12 @@ func (in *MySQLSourceConnectionInitParameters) DeepCopyInto(out *MySQLSourceConn
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -9583,12 +9583,12 @@ func (in *MySQLSourceConnectionOnPremiseInitParameters) DeepCopyInto(out *MySQLS
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -9679,12 +9679,12 @@ func (in *MySQLSourceConnectionOnPremiseParameters) DeepCopyInto(out *MySQLSourc
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -9909,12 +9909,12 @@ func (in *MySQLSourceConnectionParameters) DeepCopyInto(out *MySQLSourceConnecti
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -9953,12 +9953,12 @@ func (in *MySQLSourceInitParameters) DeepCopyInto(out *MySQLSourceInitParameters
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExcludeTablesRegex != nil {
@@ -10010,14 +10010,14 @@ func (in *MySQLSourceInitParameters) DeepCopyInto(out *MySQLSourceInitParameters
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceDatabase != nil {
@@ -10037,12 +10037,12 @@ func (in *MySQLSourceInitParameters) DeepCopyInto(out *MySQLSourceInitParameters
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -10163,12 +10163,12 @@ func (in *MySQLSourceParameters) DeepCopyInto(out *MySQLSourceParameters) {
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExcludeTablesRegex != nil {
@@ -10220,14 +10220,14 @@ func (in *MySQLSourceParameters) DeepCopyInto(out *MySQLSourceParameters) {
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceDatabase != nil {
@@ -10247,12 +10247,12 @@ func (in *MySQLSourceParameters) DeepCopyInto(out *MySQLSourceParameters) {
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -10272,7 +10272,7 @@ func (in *MySQLSourcePasswordInitParameters) DeepCopyInto(out *MySQLSourcePasswo
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -10307,7 +10307,7 @@ func (in *MySQLSourcePasswordParameters) DeepCopyInto(out *MySQLSourcePasswordPa
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -10414,12 +10414,12 @@ func (in *MySQLTargetConnectionInitParameters) DeepCopyInto(out *MySQLTargetConn
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -10501,12 +10501,12 @@ func (in *MySQLTargetConnectionOnPremiseInitParameters) DeepCopyInto(out *MySQLT
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -10597,12 +10597,12 @@ func (in *MySQLTargetConnectionOnPremiseParameters) DeepCopyInto(out *MySQLTarge
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -10827,12 +10827,12 @@ func (in *MySQLTargetConnectionParameters) DeepCopyInto(out *MySQLTargetConnecti
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -10876,12 +10876,12 @@ func (in *MySQLTargetInitParameters) DeepCopyInto(out *MySQLTargetInitParameters
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IsSchemaMigrationDisabled != nil {
@@ -10914,14 +10914,14 @@ func (in *MySQLTargetInitParameters) DeepCopyInto(out *MySQLTargetInitParameters
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceDatabase != nil {
@@ -10946,12 +10946,12 @@ func (in *MySQLTargetInitParameters) DeepCopyInto(out *MySQLTargetInitParameters
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -11068,12 +11068,12 @@ func (in *MySQLTargetParameters) DeepCopyInto(out *MySQLTargetParameters) {
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IsSchemaMigrationDisabled != nil {
@@ -11106,14 +11106,14 @@ func (in *MySQLTargetParameters) DeepCopyInto(out *MySQLTargetParameters) {
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceDatabase != nil {
@@ -11138,12 +11138,12 @@ func (in *MySQLTargetParameters) DeepCopyInto(out *MySQLTargetParameters) {
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -11163,7 +11163,7 @@ func (in *MySQLTargetPasswordInitParameters) DeepCopyInto(out *MySQLTargetPasswo
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -11198,7 +11198,7 @@ func (in *MySQLTargetPasswordParameters) DeepCopyInto(out *MySQLTargetPasswordPa
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -12547,7 +12547,7 @@ func (in *PasswordInitParameters) DeepCopyInto(out *PasswordInitParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -12582,7 +12582,7 @@ func (in *PasswordParameters) DeepCopyInto(out *PasswordParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -12689,12 +12689,12 @@ func (in *PostgresSourceConnectionInitParameters) DeepCopyInto(out *PostgresSour
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -12776,12 +12776,12 @@ func (in *PostgresSourceConnectionOnPremiseInitParameters) DeepCopyInto(out *Pos
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -12872,12 +12872,12 @@ func (in *PostgresSourceConnectionOnPremiseParameters) DeepCopyInto(out *Postgre
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -13102,12 +13102,12 @@ func (in *PostgresSourceConnectionParameters) DeepCopyInto(out *PostgresSourceCo
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -13151,12 +13151,12 @@ func (in *PostgresSourceInitParameters) DeepCopyInto(out *PostgresSourceInitPara
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExcludeTables != nil {
@@ -13208,14 +13208,14 @@ func (in *PostgresSourceInitParameters) DeepCopyInto(out *PostgresSourceInitPara
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceSchema != nil {
@@ -13235,12 +13235,12 @@ func (in *PostgresSourceInitParameters) DeepCopyInto(out *PostgresSourceInitPara
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -13686,12 +13686,12 @@ func (in *PostgresSourceParameters) DeepCopyInto(out *PostgresSourceParameters) 
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ExcludeTables != nil {
@@ -13743,14 +13743,14 @@ func (in *PostgresSourceParameters) DeepCopyInto(out *PostgresSourceParameters) 
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.ServiceSchema != nil {
@@ -13770,12 +13770,12 @@ func (in *PostgresSourceParameters) DeepCopyInto(out *PostgresSourceParameters) 
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -13795,7 +13795,7 @@ func (in *PostgresSourcePasswordInitParameters) DeepCopyInto(out *PostgresSource
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -13830,7 +13830,7 @@ func (in *PostgresSourcePasswordParameters) DeepCopyInto(out *PostgresSourcePass
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -13937,12 +13937,12 @@ func (in *PostgresTargetConnectionInitParameters) DeepCopyInto(out *PostgresTarg
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -14024,12 +14024,12 @@ func (in *PostgresTargetConnectionOnPremiseInitParameters) DeepCopyInto(out *Pos
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -14120,12 +14120,12 @@ func (in *PostgresTargetConnectionOnPremiseParameters) DeepCopyInto(out *Postgre
 	}
 	if in.SubnetIDRef != nil {
 		in, out := &in.SubnetIDRef, &out.SubnetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SubnetIDSelector != nil {
 		in, out := &in.SubnetIDSelector, &out.SubnetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TLSMode != nil {
@@ -14350,12 +14350,12 @@ func (in *PostgresTargetConnectionParameters) DeepCopyInto(out *PostgresTargetCo
 	}
 	if in.MdbClusterIDRef != nil {
 		in, out := &in.MdbClusterIDRef, &out.MdbClusterIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.MdbClusterIDSelector != nil {
 		in, out := &in.MdbClusterIDSelector, &out.MdbClusterIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.OnPremise != nil {
@@ -14399,12 +14399,12 @@ func (in *PostgresTargetInitParameters) DeepCopyInto(out *PostgresTargetInitPara
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IsSchemaMigrationDisabled != nil {
@@ -14432,14 +14432,14 @@ func (in *PostgresTargetInitParameters) DeepCopyInto(out *PostgresTargetInitPara
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.User != nil {
@@ -14449,12 +14449,12 @@ func (in *PostgresTargetInitParameters) DeepCopyInto(out *PostgresTargetInitPara
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -14551,12 +14551,12 @@ func (in *PostgresTargetParameters) DeepCopyInto(out *PostgresTargetParameters) 
 	}
 	if in.DatabaseRef != nil {
 		in, out := &in.DatabaseRef, &out.DatabaseRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.DatabaseSelector != nil {
 		in, out := &in.DatabaseSelector, &out.DatabaseSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.IsSchemaMigrationDisabled != nil {
@@ -14584,14 +14584,14 @@ func (in *PostgresTargetParameters) DeepCopyInto(out *PostgresTargetParameters) 
 	}
 	if in.SecurityGroupsRefs != nil {
 		in, out := &in.SecurityGroupsRefs, &out.SecurityGroupsRefs
-		*out = make([]v1.NamespacedReference, len(*in))
+		*out = make([]v2.NamespacedReference, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
 		}
 	}
 	if in.SecurityGroupsSelector != nil {
 		in, out := &in.SecurityGroupsSelector, &out.SecurityGroupsSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.User != nil {
@@ -14601,12 +14601,12 @@ func (in *PostgresTargetParameters) DeepCopyInto(out *PostgresTargetParameters) 
 	}
 	if in.UserRef != nil {
 		in, out := &in.UserRef, &out.UserRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.UserSelector != nil {
 		in, out := &in.UserSelector, &out.UserSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 }
@@ -14626,7 +14626,7 @@ func (in *PostgresTargetPasswordInitParameters) DeepCopyInto(out *PostgresTarget
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -14661,7 +14661,7 @@ func (in *PostgresTargetPasswordParameters) DeepCopyInto(out *PostgresTargetPass
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -15776,7 +15776,7 @@ func (in *SaslPasswordInitParameters) DeepCopyInto(out *SaslPasswordInitParamete
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -15811,7 +15811,7 @@ func (in *SaslPasswordParameters) DeepCopyInto(out *SaslPasswordParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -18294,7 +18294,7 @@ func (in *TokenInitParameters) DeepCopyInto(out *TokenInitParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -18329,7 +18329,7 @@ func (in *TokenParameters) DeepCopyInto(out *TokenParameters) {
 	*out = *in
 	if in.RawSecretRef != nil {
 		in, out := &in.RawSecretRef, &out.RawSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 }
@@ -18594,12 +18594,12 @@ func (in *TransferInitParameters) DeepCopyInto(out *TransferInitParameters) {
 	}
 	if in.FolderIDRef != nil {
 		in, out := &in.FolderIDRef, &out.FolderIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.FolderIDSelector != nil {
 		in, out := &in.FolderIDSelector, &out.FolderIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Labels != nil {
@@ -18656,12 +18656,12 @@ func (in *TransferInitParameters) DeepCopyInto(out *TransferInitParameters) {
 	}
 	if in.SourceIDRef != nil {
 		in, out := &in.SourceIDRef, &out.SourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SourceIDSelector != nil {
 		in, out := &in.SourceIDSelector, &out.SourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetID != nil {
@@ -18671,12 +18671,12 @@ func (in *TransferInitParameters) DeepCopyInto(out *TransferInitParameters) {
 	}
 	if in.TargetIDRef != nil {
 		in, out := &in.TargetIDRef, &out.TargetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetIDSelector != nil {
 		in, out := &in.TargetIDSelector, &out.TargetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Timeouts != nil {
@@ -18888,12 +18888,12 @@ func (in *TransferParameters) DeepCopyInto(out *TransferParameters) {
 	}
 	if in.FolderIDRef != nil {
 		in, out := &in.FolderIDRef, &out.FolderIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.FolderIDSelector != nil {
 		in, out := &in.FolderIDSelector, &out.FolderIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Labels != nil {
@@ -18950,12 +18950,12 @@ func (in *TransferParameters) DeepCopyInto(out *TransferParameters) {
 	}
 	if in.SourceIDRef != nil {
 		in, out := &in.SourceIDRef, &out.SourceIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.SourceIDSelector != nil {
 		in, out := &in.SourceIDSelector, &out.SourceIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetID != nil {
@@ -18965,12 +18965,12 @@ func (in *TransferParameters) DeepCopyInto(out *TransferParameters) {
 	}
 	if in.TargetIDRef != nil {
 		in, out := &in.TargetIDRef, &out.TargetIDRef
-		*out = new(v1.NamespacedReference)
+		*out = new(v2.NamespacedReference)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.TargetIDSelector != nil {
 		in, out := &in.TargetIDSelector, &out.TargetIDSelector
-		*out = new(v1.NamespacedSelector)
+		*out = new(v2.NamespacedSelector)
 		(*in).DeepCopyInto(*out)
 	}
 	if in.Timeouts != nil {
@@ -19028,7 +19028,7 @@ func (in *TransferSpec) DeepCopy() *TransferSpec {
 // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
 func (in *TransferStatus) DeepCopyInto(out *TransferStatus) {
 	*out = *in
-	in.ResourceStatus.DeepCopyInto(&out.ResourceStatus)
+	in.ManagedResourceStatus.DeepCopyInto(&out.ManagedResourceStatus)
 	in.AtProvider.DeepCopyInto(&out.AtProvider)
 }
 
@@ -20681,7 +20681,7 @@ func (in *YdbSourceInitParameters) DeepCopyInto(out *YdbSourceInitParameters) {
 	}
 	if in.SaKeyContentSecretRef != nil {
 		in, out := &in.SaKeyContentSecretRef, &out.SaKeyContentSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SecurityGroups != nil {
@@ -20848,7 +20848,7 @@ func (in *YdbSourceParameters) DeepCopyInto(out *YdbSourceParameters) {
 	}
 	if in.SaKeyContentSecretRef != nil {
 		in, out := &in.SaKeyContentSecretRef, &out.SaKeyContentSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SecurityGroups != nil {
@@ -21004,7 +21004,7 @@ func (in *YdbTargetInitParameters) DeepCopyInto(out *YdbTargetInitParameters) {
 	}
 	if in.SaKeyContentSecretRef != nil {
 		in, out := &in.SaKeyContentSecretRef, &out.SaKeyContentSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SecurityGroups != nil {
@@ -21179,7 +21179,7 @@ func (in *YdbTargetParameters) DeepCopyInto(out *YdbTargetParameters) {
 	}
 	if in.SaKeyContentSecretRef != nil {
 		in, out := &in.SaKeyContentSecretRef, &out.SaKeyContentSecretRef
-		*out = new(v1.LocalSecretKeySelector)
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SecurityGroups != nil {

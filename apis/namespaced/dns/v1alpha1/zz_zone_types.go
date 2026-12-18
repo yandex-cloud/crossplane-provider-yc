@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ZoneInitParameters struct {
@@ -45,11 +44,11 @@ type ZoneInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -68,11 +67,11 @@ type ZoneInitParameters struct {
 
 	// References to Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksRefs []v1.NamespacedReference `json:"privateNetworksRefs,omitempty" tf:"-"`
+	PrivateNetworksRefs []v2.NamespacedReference `json:"privateNetworksRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksSelector *v1.NamespacedSelector `json:"privateNetworksSelector,omitempty" tf:"-"`
+	PrivateNetworksSelector *v2.NamespacedSelector `json:"privateNetworksSelector,omitempty" tf:"-"`
 
 	// (Bool). The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
 	// The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
@@ -147,11 +146,11 @@ type ZoneParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -173,11 +172,11 @@ type ZoneParameters struct {
 
 	// References to Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksRefs []v1.NamespacedReference `json:"privateNetworksRefs,omitempty" tf:"-"`
+	PrivateNetworksRefs []v2.NamespacedReference `json:"privateNetworksRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Network in vpc to populate privateNetworks.
 	// +kubebuilder:validation:Optional
-	PrivateNetworksSelector *v1.NamespacedSelector `json:"privateNetworksSelector,omitempty" tf:"-"`
+	PrivateNetworksSelector *v2.NamespacedSelector `json:"privateNetworksSelector,omitempty" tf:"-"`
 
 	// (Bool). The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
 	// The zone's visibility: public zones are exposed to the Internet, while private zones are visible only to Virtual Private Cloud resources.
@@ -209,8 +208,8 @@ type ZoneSpec struct {
 
 // ZoneStatus defines the observed state of Zone.
 type ZoneStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ZoneObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ZoneObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

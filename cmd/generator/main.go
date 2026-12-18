@@ -22,8 +22,10 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/crossplane/upjet/v2/pkg/pipeline"
+	"github.com/crossplane/upjet/v2/pkg/pipeline/templates"
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config"
 )
@@ -37,6 +39,20 @@ func main() {
 	if err != nil {
 		panic(fmt.Sprintf("cannot calculate the absolute path with %s", rootDir))
 	}
-	// Run pipeline with both cluster-scoped and namespaced providers
-	pipeline.Run(config.GetProvider(), config.GetProviderNamespaced(), absRootDir)
+	cluster := config.GetProvider()
+	namespaced := config.GetProviderNamespaced()
+	cluster.ControllerTemplate = controllerTemplate()
+	namespaced.ControllerTemplate = cluster.ControllerTemplate
+	pipeline.Run(cluster, namespaced, absRootDir)
+}
+
+// Upjet 2.5 does not pass a minimum to crossplane-runtime. Apply Crossplane's
+// one-second floor to per-resource poll annotations in both scopes.
+func controllerTemplate() string {
+	const poll = "managed.WithPollInterval(o.PollInterval),"
+	tmpl := templates.ControllerTemplate
+	if strings.Count(tmpl, poll) != 1 || strings.Contains(tmpl, "managed.WithMinPollInterval(") {
+		panic("Upjet controller template changed: review the minimum poll interval")
+	}
+	return strings.Replace(tmpl, poll, poll+"\n\t\tmanaged.WithMinPollInterval(time.Second),", 1)
 }

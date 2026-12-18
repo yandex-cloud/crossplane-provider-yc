@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AllRequestsInitParameters struct {
@@ -255,11 +254,11 @@ type GRPCRouteActionInitParameters struct {
 
 	// Reference to a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDRef *v1.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
+	BackendGroupIDRef *v2.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDSelector *v1.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
+	BackendGroupIDSelector *v2.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
 
 	// Host rewrite specifier.
 	HostRewrite *string `json:"hostRewrite,omitempty" tf:"host_rewrite,omitempty"`
@@ -312,11 +311,11 @@ type GRPCRouteActionParameters struct {
 
 	// Reference to a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDRef *v1.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
+	BackendGroupIDRef *v2.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDSelector *v1.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
+	BackendGroupIDSelector *v2.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
 
 	// Host rewrite specifier.
 	// +kubebuilder:validation:Optional
@@ -491,11 +490,11 @@ type HTTPRouteActionInitParameters struct {
 
 	// Reference to a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDRef *v1.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
+	BackendGroupIDRef *v2.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDSelector *v1.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
+	BackendGroupIDSelector *v2.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
 
 	// Host rewrite specifier.
 	HostRewrite *string `json:"hostRewrite,omitempty" tf:"host_rewrite,omitempty"`
@@ -568,11 +567,11 @@ type HTTPRouteActionParameters struct {
 
 	// Reference to a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDRef *v1.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
+	BackendGroupIDRef *v2.NamespacedReference `json:"backendGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a BackendGroup to populate backendGroupId.
 	// +kubebuilder:validation:Optional
-	BackendGroupIDSelector *v1.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
+	BackendGroupIDSelector *v2.NamespacedSelector `json:"backendGroupIdSelector,omitempty" tf:"-"`
 
 	// Host rewrite specifier.
 	// +kubebuilder:validation:Optional
@@ -1597,11 +1596,11 @@ type VirtualHostInitParameters struct {
 
 	// Reference to a HTTPRouter to populate httpRouterId.
 	// +kubebuilder:validation:Optional
-	HTTPRouterIDRef *v1.NamespacedReference `json:"httpRouterIdRef,omitempty" tf:"-"`
+	HTTPRouterIDRef *v2.NamespacedReference `json:"httpRouterIdRef,omitempty" tf:"-"`
 
 	// Selector for a HTTPRouter to populate httpRouterId.
 	// +kubebuilder:validation:Optional
-	HTTPRouterIDSelector *v1.NamespacedSelector `json:"httpRouterIdSelector,omitempty" tf:"-"`
+	HTTPRouterIDSelector *v2.NamespacedSelector `json:"httpRouterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Apply the following modifications to the Request/Response header.
 	// Apply the following modifications to the Request/Response header.
@@ -1695,11 +1694,11 @@ type VirtualHostParameters struct {
 
 	// Reference to a HTTPRouter to populate httpRouterId.
 	// +kubebuilder:validation:Optional
-	HTTPRouterIDRef *v1.NamespacedReference `json:"httpRouterIdRef,omitempty" tf:"-"`
+	HTTPRouterIDRef *v2.NamespacedReference `json:"httpRouterIdRef,omitempty" tf:"-"`
 
 	// Selector for a HTTPRouter to populate httpRouterId.
 	// +kubebuilder:validation:Optional
-	HTTPRouterIDSelector *v1.NamespacedSelector `json:"httpRouterIdSelector,omitempty" tf:"-"`
+	HTTPRouterIDSelector *v2.NamespacedSelector `json:"httpRouterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Apply the following modifications to the Request/Response header.
 	// Apply the following modifications to the Request/Response header.
@@ -1821,8 +1820,8 @@ type VirtualHostSpec struct {
 
 // VirtualHostStatus defines the observed state of VirtualHost.
 type VirtualHostStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VirtualHostObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VirtualHostObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SnapshotHardwareGenerationGeneration2FeaturesInitParameters struct {
@@ -107,11 +106,11 @@ type SnapshotInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Hardware generation and its features, which will be applied to the instance when this snapshot is used as a boot disk source. Provide this property if you wish to override this value, which otherwise is inherited from the source.
 	// Hardware generation and its features, which will be applied to the instance when this snapshot is used as a boot disk source. Provide this property if you wish to override this value, which otherwise is inherited from the source.
@@ -133,11 +132,11 @@ type SnapshotInitParameters struct {
 
 	// Reference to a Disk in compute to populate sourceDiskId.
 	// +kubebuilder:validation:Optional
-	SourceDiskIDRef *v1.NamespacedReference `json:"sourceDiskIdRef,omitempty" tf:"-"`
+	SourceDiskIDRef *v2.NamespacedReference `json:"sourceDiskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate sourceDiskId.
 	// +kubebuilder:validation:Optional
-	SourceDiskIDSelector *v1.NamespacedSelector `json:"sourceDiskIdSelector,omitempty" tf:"-"`
+	SourceDiskIDSelector *v2.NamespacedSelector `json:"sourceDiskIdSelector,omitempty" tf:"-"`
 }
 
 type SnapshotObservation struct {
@@ -198,11 +197,11 @@ type SnapshotParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Hardware generation and its features, which will be applied to the instance when this snapshot is used as a boot disk source. Provide this property if you wish to override this value, which otherwise is inherited from the source.
 	// Hardware generation and its features, which will be applied to the instance when this snapshot is used as a boot disk source. Provide this property if you wish to override this value, which otherwise is inherited from the source.
@@ -228,11 +227,11 @@ type SnapshotParameters struct {
 
 	// Reference to a Disk in compute to populate sourceDiskId.
 	// +kubebuilder:validation:Optional
-	SourceDiskIDRef *v1.NamespacedReference `json:"sourceDiskIdRef,omitempty" tf:"-"`
+	SourceDiskIDRef *v2.NamespacedReference `json:"sourceDiskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate sourceDiskId.
 	// +kubebuilder:validation:Optional
-	SourceDiskIDSelector *v1.NamespacedSelector `json:"sourceDiskIdSelector,omitempty" tf:"-"`
+	SourceDiskIDSelector *v2.NamespacedSelector `json:"sourceDiskIdSelector,omitempty" tf:"-"`
 }
 
 // SnapshotSpec defines the desired state of Snapshot
@@ -254,8 +253,8 @@ type SnapshotSpec struct {
 
 // SnapshotStatus defines the observed state of Snapshot.
 type SnapshotStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SnapshotObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SnapshotObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

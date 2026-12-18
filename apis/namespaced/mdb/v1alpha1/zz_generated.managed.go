@@ -19,604 +19,604 @@ limitations under the License.
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this ClickhouseCluster.
-func (mg *ClickhouseCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ClickhouseCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ClickhouseCluster.
-func (mg *ClickhouseCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ClickhouseCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ClickhouseCluster.
-func (mg *ClickhouseCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ClickhouseCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ClickhouseCluster.
-func (mg *ClickhouseCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ClickhouseCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ClickhouseCluster.
-func (mg *ClickhouseCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *ClickhouseCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ClickhouseCluster.
-func (mg *ClickhouseCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ClickhouseCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ClickhouseCluster.
-func (mg *ClickhouseCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ClickhouseCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ClickhouseCluster.
-func (mg *ClickhouseCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ClickhouseCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this KafkaCluster.
-func (mg *KafkaCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *KafkaCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this KafkaCluster.
-func (mg *KafkaCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *KafkaCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this KafkaCluster.
-func (mg *KafkaCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *KafkaCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this KafkaCluster.
-func (mg *KafkaCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *KafkaCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this KafkaCluster.
-func (mg *KafkaCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *KafkaCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this KafkaCluster.
-func (mg *KafkaCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *KafkaCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this KafkaCluster.
-func (mg *KafkaCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *KafkaCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this KafkaCluster.
-func (mg *KafkaCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *KafkaCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this KafkaConnector.
-func (mg *KafkaConnector) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *KafkaConnector) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this KafkaConnector.
-func (mg *KafkaConnector) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *KafkaConnector) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this KafkaConnector.
-func (mg *KafkaConnector) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *KafkaConnector) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this KafkaConnector.
-func (mg *KafkaConnector) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *KafkaConnector) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this KafkaConnector.
-func (mg *KafkaConnector) SetConditions(c ...xpv1.Condition) {
+func (mg *KafkaConnector) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this KafkaConnector.
-func (mg *KafkaConnector) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *KafkaConnector) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this KafkaConnector.
-func (mg *KafkaConnector) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *KafkaConnector) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this KafkaConnector.
-func (mg *KafkaConnector) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *KafkaConnector) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this KafkaTopic.
-func (mg *KafkaTopic) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *KafkaTopic) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this KafkaTopic.
-func (mg *KafkaTopic) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *KafkaTopic) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this KafkaTopic.
-func (mg *KafkaTopic) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *KafkaTopic) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this KafkaTopic.
-func (mg *KafkaTopic) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *KafkaTopic) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this KafkaTopic.
-func (mg *KafkaTopic) SetConditions(c ...xpv1.Condition) {
+func (mg *KafkaTopic) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this KafkaTopic.
-func (mg *KafkaTopic) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *KafkaTopic) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this KafkaTopic.
-func (mg *KafkaTopic) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *KafkaTopic) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this KafkaTopic.
-func (mg *KafkaTopic) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *KafkaTopic) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this KafkaUser.
-func (mg *KafkaUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *KafkaUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this KafkaUser.
-func (mg *KafkaUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *KafkaUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this KafkaUser.
-func (mg *KafkaUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *KafkaUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this KafkaUser.
-func (mg *KafkaUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *KafkaUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this KafkaUser.
-func (mg *KafkaUser) SetConditions(c ...xpv1.Condition) {
+func (mg *KafkaUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this KafkaUser.
-func (mg *KafkaUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *KafkaUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this KafkaUser.
-func (mg *KafkaUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *KafkaUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this KafkaUser.
-func (mg *KafkaUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *KafkaUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MongodbCluster.
-func (mg *MongodbCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MongodbCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MongodbCluster.
-func (mg *MongodbCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MongodbCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MongodbCluster.
-func (mg *MongodbCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MongodbCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MongodbCluster.
-func (mg *MongodbCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MongodbCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MongodbCluster.
-func (mg *MongodbCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *MongodbCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MongodbCluster.
-func (mg *MongodbCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MongodbCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MongodbCluster.
-func (mg *MongodbCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MongodbCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MongodbCluster.
-func (mg *MongodbCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MongodbCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MongodbDatabase.
-func (mg *MongodbDatabase) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MongodbDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MongodbDatabase.
-func (mg *MongodbDatabase) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MongodbDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MongodbDatabase.
-func (mg *MongodbDatabase) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MongodbDatabase) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MongodbDatabase.
-func (mg *MongodbDatabase) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MongodbDatabase) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MongodbDatabase.
-func (mg *MongodbDatabase) SetConditions(c ...xpv1.Condition) {
+func (mg *MongodbDatabase) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MongodbDatabase.
-func (mg *MongodbDatabase) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MongodbDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MongodbDatabase.
-func (mg *MongodbDatabase) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MongodbDatabase) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MongodbDatabase.
-func (mg *MongodbDatabase) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MongodbDatabase) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MongodbUser.
-func (mg *MongodbUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MongodbUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MongodbUser.
-func (mg *MongodbUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MongodbUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MongodbUser.
-func (mg *MongodbUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MongodbUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MongodbUser.
-func (mg *MongodbUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MongodbUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MongodbUser.
-func (mg *MongodbUser) SetConditions(c ...xpv1.Condition) {
+func (mg *MongodbUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MongodbUser.
-func (mg *MongodbUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MongodbUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MongodbUser.
-func (mg *MongodbUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MongodbUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MongodbUser.
-func (mg *MongodbUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MongodbUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MySQLCluster.
-func (mg *MySQLCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MySQLCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MySQLCluster.
-func (mg *MySQLCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MySQLCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MySQLCluster.
-func (mg *MySQLCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MySQLCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MySQLCluster.
-func (mg *MySQLCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MySQLCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MySQLCluster.
-func (mg *MySQLCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *MySQLCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MySQLCluster.
-func (mg *MySQLCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MySQLCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MySQLCluster.
-func (mg *MySQLCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MySQLCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MySQLCluster.
-func (mg *MySQLCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MySQLCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MySQLDatabase.
-func (mg *MySQLDatabase) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MySQLDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MySQLDatabase.
-func (mg *MySQLDatabase) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MySQLDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MySQLDatabase.
-func (mg *MySQLDatabase) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MySQLDatabase) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MySQLDatabase.
-func (mg *MySQLDatabase) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MySQLDatabase) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MySQLDatabase.
-func (mg *MySQLDatabase) SetConditions(c ...xpv1.Condition) {
+func (mg *MySQLDatabase) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MySQLDatabase.
-func (mg *MySQLDatabase) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MySQLDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MySQLDatabase.
-func (mg *MySQLDatabase) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MySQLDatabase) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MySQLDatabase.
-func (mg *MySQLDatabase) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MySQLDatabase) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this MySQLUser.
-func (mg *MySQLUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *MySQLUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this MySQLUser.
-func (mg *MySQLUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *MySQLUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this MySQLUser.
-func (mg *MySQLUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *MySQLUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this MySQLUser.
-func (mg *MySQLUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *MySQLUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this MySQLUser.
-func (mg *MySQLUser) SetConditions(c ...xpv1.Condition) {
+func (mg *MySQLUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this MySQLUser.
-func (mg *MySQLUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *MySQLUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this MySQLUser.
-func (mg *MySQLUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *MySQLUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this MySQLUser.
-func (mg *MySQLUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *MySQLUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this PostgresqlCluster.
-func (mg *PostgresqlCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *PostgresqlCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this PostgresqlCluster.
-func (mg *PostgresqlCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *PostgresqlCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this PostgresqlCluster.
-func (mg *PostgresqlCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *PostgresqlCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this PostgresqlCluster.
-func (mg *PostgresqlCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *PostgresqlCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this PostgresqlCluster.
-func (mg *PostgresqlCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *PostgresqlCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this PostgresqlCluster.
-func (mg *PostgresqlCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *PostgresqlCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this PostgresqlCluster.
-func (mg *PostgresqlCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *PostgresqlCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this PostgresqlCluster.
-func (mg *PostgresqlCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *PostgresqlCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *PostgresqlDatabase) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *PostgresqlDatabase) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *PostgresqlDatabase) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *PostgresqlDatabase) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) SetConditions(c ...xpv1.Condition) {
+func (mg *PostgresqlDatabase) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *PostgresqlDatabase) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *PostgresqlDatabase) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this PostgresqlDatabase.
-func (mg *PostgresqlDatabase) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *PostgresqlDatabase) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this PostgresqlUser.
-func (mg *PostgresqlUser) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *PostgresqlUser) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this PostgresqlUser.
-func (mg *PostgresqlUser) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *PostgresqlUser) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this PostgresqlUser.
-func (mg *PostgresqlUser) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *PostgresqlUser) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this PostgresqlUser.
-func (mg *PostgresqlUser) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *PostgresqlUser) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this PostgresqlUser.
-func (mg *PostgresqlUser) SetConditions(c ...xpv1.Condition) {
+func (mg *PostgresqlUser) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this PostgresqlUser.
-func (mg *PostgresqlUser) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *PostgresqlUser) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this PostgresqlUser.
-func (mg *PostgresqlUser) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *PostgresqlUser) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this PostgresqlUser.
-func (mg *PostgresqlUser) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *PostgresqlUser) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this RedisCluster.
-func (mg *RedisCluster) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *RedisCluster) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this RedisCluster.
-func (mg *RedisCluster) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *RedisCluster) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this RedisCluster.
-func (mg *RedisCluster) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *RedisCluster) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this RedisCluster.
-func (mg *RedisCluster) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *RedisCluster) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this RedisCluster.
-func (mg *RedisCluster) SetConditions(c ...xpv1.Condition) {
+func (mg *RedisCluster) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this RedisCluster.
-func (mg *RedisCluster) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *RedisCluster) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this RedisCluster.
-func (mg *RedisCluster) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *RedisCluster) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this RedisCluster.
-func (mg *RedisCluster) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *RedisCluster) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

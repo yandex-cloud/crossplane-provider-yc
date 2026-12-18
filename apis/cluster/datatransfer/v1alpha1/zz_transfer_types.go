@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ColumnsInitParameters struct {
@@ -1433,11 +1433,11 @@ type TransferInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Transfer labels as key:value pairs.
 	// Transfer labels as `key:value` pairs.
@@ -1476,11 +1476,11 @@ type TransferInitParameters struct {
 
 	// Reference to a Endpoint to populate sourceId.
 	// +kubebuilder:validation:Optional
-	SourceIDRef *v1.Reference `json:"sourceIdRef,omitempty" tf:"-"`
+	SourceIDRef *v2.Reference `json:"sourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint to populate sourceId.
 	// +kubebuilder:validation:Optional
-	SourceIDSelector *v1.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
+	SourceIDSelector *v2.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
 
 	// (String). Identifier of the target endpoint.
 	// Identifier of the target endpoint.
@@ -1489,11 +1489,11 @@ type TransferInitParameters struct {
 
 	// Reference to a Endpoint to populate targetId.
 	// +kubebuilder:validation:Optional
-	TargetIDRef *v1.Reference `json:"targetIdRef,omitempty" tf:"-"`
+	TargetIDRef *v2.Reference `json:"targetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint to populate targetId.
 	// +kubebuilder:validation:Optional
-	TargetIDSelector *v1.Selector `json:"targetIdSelector,omitempty" tf:"-"`
+	TargetIDSelector *v2.Selector `json:"targetIdSelector,omitempty" tf:"-"`
 
 	// [Block].
 	Timeouts *TransferTimeoutsInitParameters `json:"timeouts,omitempty" tf:"timeouts,omitempty"`
@@ -1624,11 +1624,11 @@ type TransferParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Transfer labels as key:value pairs.
 	// Transfer labels as `key:value` pairs.
@@ -1674,11 +1674,11 @@ type TransferParameters struct {
 
 	// Reference to a Endpoint to populate sourceId.
 	// +kubebuilder:validation:Optional
-	SourceIDRef *v1.Reference `json:"sourceIdRef,omitempty" tf:"-"`
+	SourceIDRef *v2.Reference `json:"sourceIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint to populate sourceId.
 	// +kubebuilder:validation:Optional
-	SourceIDSelector *v1.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
+	SourceIDSelector *v2.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
 
 	// (String). Identifier of the target endpoint.
 	// Identifier of the target endpoint.
@@ -1688,11 +1688,11 @@ type TransferParameters struct {
 
 	// Reference to a Endpoint to populate targetId.
 	// +kubebuilder:validation:Optional
-	TargetIDRef *v1.Reference `json:"targetIdRef,omitempty" tf:"-"`
+	TargetIDRef *v2.Reference `json:"targetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Endpoint to populate targetId.
 	// +kubebuilder:validation:Optional
-	TargetIDSelector *v1.Selector `json:"targetIdSelector,omitempty" tf:"-"`
+	TargetIDSelector *v2.Selector `json:"targetIdSelector,omitempty" tf:"-"`
 
 	// [Block].
 	// +kubebuilder:validation:Optional
@@ -2085,8 +2085,8 @@ type YcRuntimeUploadShardParamsParameters struct {
 
 // TransferSpec defines the desired state of Transfer
 type TransferSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     TransferParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   TransferParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -2102,8 +2102,8 @@ type TransferSpec struct {
 
 // TransferStatus defines the observed state of Transfer.
 type TransferStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        TransferObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               TransferObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

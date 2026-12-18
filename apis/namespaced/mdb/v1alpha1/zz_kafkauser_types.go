@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type KafkaUserInitParameters struct {
@@ -37,11 +36,11 @@ type KafkaUserInitParameters struct {
 
 	// Reference to a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -49,11 +48,11 @@ type KafkaUserInitParameters struct {
 
 	// (String). The password of the user.
 	// The password of the user.
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 or higher.
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 or higher.
-	PasswordWoSecretRef *v1.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -96,11 +95,11 @@ type KafkaUserParameters struct {
 
 	// Reference to a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.NamespacedReference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.NamespacedSelector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -110,12 +109,12 @@ type KafkaUserParameters struct {
 	// (String). The password of the user.
 	// The password of the user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 or higher.
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 or higher.
 	// +kubebuilder:validation:Optional
-	PasswordWoSecretRef *v1.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -198,8 +197,8 @@ type KafkaUserSpec struct {
 
 // KafkaUserStatus defines the observed state of KafkaUser.
 type KafkaUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KafkaUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KafkaUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type CloudIAMBindingInitParameters struct {
@@ -52,11 +51,11 @@ type CloudIAMBindingInitParameters struct {
 
 	// References to ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountRef []v1.NamespacedReference `json:"serviceAccountRef,omitempty" tf:"-"`
+	ServiceAccountRef []v2.NamespacedReference `json:"serviceAccountRef,omitempty" tf:"-"`
 
 	// Selector for a list of ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountSelector *v1.NamespacedSelector `json:"serviceAccountSelector,omitempty" tf:"-"`
+	ServiceAccountSelector *v2.NamespacedSelector `json:"serviceAccountSelector,omitempty" tf:"-"`
 
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
@@ -132,11 +131,11 @@ type CloudIAMBindingParameters struct {
 
 	// References to ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountRef []v1.NamespacedReference `json:"serviceAccountRef,omitempty" tf:"-"`
+	ServiceAccountRef []v2.NamespacedReference `json:"serviceAccountRef,omitempty" tf:"-"`
 
 	// Selector for a list of ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountSelector *v1.NamespacedSelector `json:"serviceAccountSelector,omitempty" tf:"-"`
+	ServiceAccountSelector *v2.NamespacedSelector `json:"serviceAccountSelector,omitempty" tf:"-"`
 
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
@@ -163,8 +162,8 @@ type CloudIAMBindingSpec struct {
 
 // CloudIAMBindingStatus defines the observed state of CloudIAMBinding.
 type CloudIAMBindingStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        CloudIAMBindingObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               CloudIAMBindingObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

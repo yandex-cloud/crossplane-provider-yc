@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type GroupIAMMemberInitParameters struct {
@@ -99,11 +99,11 @@ type GroupIAMMemberParameters struct {
 
 	// Reference to a ServiceAccount to populate member.
 	// +kubebuilder:validation:Optional
-	ServiceAccountRef *v1.Reference `json:"serviceAccountRef,omitempty" tf:"-"`
+	ServiceAccountRef *v2.Reference `json:"serviceAccountRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount to populate member.
 	// +kubebuilder:validation:Optional
-	ServiceAccountSelector *v1.Selector `json:"serviceAccountSelector,omitempty" tf:"-"`
+	ServiceAccountSelector *v2.Selector `json:"serviceAccountSelector,omitempty" tf:"-"`
 
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
@@ -113,8 +113,8 @@ type GroupIAMMemberParameters struct {
 
 // GroupIAMMemberSpec defines the desired state of GroupIAMMember
 type GroupIAMMemberSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     GroupIAMMemberParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   GroupIAMMemberParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -130,8 +130,8 @@ type GroupIAMMemberSpec struct {
 
 // GroupIAMMemberStatus defines the observed state of GroupIAMMember.
 type GroupIAMMemberStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        GroupIAMMemberObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               GroupIAMMemberObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

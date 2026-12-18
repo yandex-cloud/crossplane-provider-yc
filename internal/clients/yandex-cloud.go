@@ -23,8 +23,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/crossplane/upjet/v2/pkg/config"
 	tjresource "github.com/crossplane/upjet/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
@@ -113,8 +113,8 @@ func TerraformSetupBuilder(providerCtx context.Context, version, providerSource,
 
 		// Handle storage credentials from separate secrets
 		if pcSpec.Credentials.StorageAccessKeySecretRef != nil {
-			data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, client, xpv1.CommonCredentialSelectors{
-				SecretRef: &xpv1.SecretKeySelector{
+			data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, client, xpv2.CommonCredentialSelectors{
+				SecretRef: &xpv2.SecretKeySelector{
 					SecretReference: pcSpec.Credentials.StorageAccessKeySecretRef.SecretReference,
 					Key:             pcSpec.Credentials.StorageAccessKeySecretRef.Key,
 				},
@@ -126,8 +126,8 @@ func TerraformSetupBuilder(providerCtx context.Context, version, providerSource,
 		}
 
 		if pcSpec.Credentials.StorageSecretKeySecretRef != nil {
-			data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, client, xpv1.CommonCredentialSelectors{
-				SecretRef: &xpv1.SecretKeySelector{
+			data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, client, xpv2.CommonCredentialSelectors{
+				SecretRef: &xpv2.SecretKeySelector{
 					SecretReference: pcSpec.Credentials.StorageSecretKeySecretRef.SecretReference,
 					Key:             pcSpec.Credentials.StorageSecretKeySecretRef.Key,
 				},
@@ -148,8 +148,8 @@ func TerraformSetupBuilder(providerCtx context.Context, version, providerSource,
 			ps.Configuration[serviceAccountKeyFile] = *pcSpec.Credentials.ServiceAccountKeyFile
 		case pcSpec.Credentials.ServiceAccountKeySecretRef != nil:
 			// Use service account key from separate secret
-			data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, client, xpv1.CommonCredentialSelectors{
-				SecretRef: &xpv1.SecretKeySelector{
+			data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, client, xpv2.CommonCredentialSelectors{
+				SecretRef: &xpv2.SecretKeySelector{
 					SecretReference: pcSpec.Credentials.ServiceAccountKeySecretRef.SecretReference,
 					Key:             pcSpec.Credentials.ServiceAccountKeySecretRef.Key,
 				},

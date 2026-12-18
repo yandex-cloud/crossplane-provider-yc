@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type TargetGroupInitParameters struct {
@@ -40,11 +40,11 @@ type TargetGroupInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
 	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
@@ -139,11 +139,11 @@ type TargetGroupParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
 	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
@@ -189,11 +189,11 @@ type TargetInitParameters struct {
 
 	// Reference to a Instance in compute to populate address.
 	// +kubebuilder:validation:Optional
-	AddressRef *v1.Reference `json:"addressRef,omitempty" tf:"-"`
+	AddressRef *v2.Reference `json:"addressRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in compute to populate address.
 	// +kubebuilder:validation:Optional
-	AddressSelector *v1.Selector `json:"addressSelector,omitempty" tf:"-"`
+	AddressSelector *v2.Selector `json:"addressSelector,omitempty" tf:"-"`
 
 	// (String). ID of the subnet that targets are connected to.
 	// All targets in the target group must be connected to the same subnet within a single availability zone.
@@ -206,11 +206,11 @@ type TargetInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type TargetObservation struct {
@@ -239,11 +239,11 @@ type TargetParameters struct {
 
 	// Reference to a Instance in compute to populate address.
 	// +kubebuilder:validation:Optional
-	AddressRef *v1.Reference `json:"addressRef,omitempty" tf:"-"`
+	AddressRef *v2.Reference `json:"addressRef,omitempty" tf:"-"`
 
 	// Selector for a Instance in compute to populate address.
 	// +kubebuilder:validation:Optional
-	AddressSelector *v1.Selector `json:"addressSelector,omitempty" tf:"-"`
+	AddressSelector *v2.Selector `json:"addressSelector,omitempty" tf:"-"`
 
 	// (String). ID of the subnet that targets are connected to.
 	// All targets in the target group must be connected to the same subnet within a single availability zone.
@@ -257,17 +257,17 @@ type TargetParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 // TargetGroupSpec defines the desired state of TargetGroup
 type TargetGroupSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     TargetGroupParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   TargetGroupParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -283,8 +283,8 @@ type TargetGroupSpec struct {
 
 // TargetGroupStatus defines the observed state of TargetGroup.
 type TargetGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        TargetGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               TargetGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

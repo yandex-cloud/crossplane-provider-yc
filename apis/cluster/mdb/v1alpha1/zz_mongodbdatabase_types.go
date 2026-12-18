@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MongodbDatabaseInitParameters struct {
@@ -36,11 +36,11 @@ type MongodbDatabaseInitParameters struct {
 
 	// Reference to a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Inhibits deletion of the database.
 	// Inhibits deletion of the database.
@@ -85,11 +85,11 @@ type MongodbDatabaseParameters struct {
 
 	// Reference to a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Inhibits deletion of the database.
 	// Inhibits deletion of the database.
@@ -156,8 +156,8 @@ type TimeoutsParameters struct {
 
 // MongodbDatabaseSpec defines the desired state of MongodbDatabase
 type MongodbDatabaseSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     MongodbDatabaseParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   MongodbDatabaseParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -173,8 +173,8 @@ type MongodbDatabaseSpec struct {
 
 // MongodbDatabaseStatus defines the observed state of MongodbDatabase.
 type MongodbDatabaseStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MongodbDatabaseObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MongodbDatabaseObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

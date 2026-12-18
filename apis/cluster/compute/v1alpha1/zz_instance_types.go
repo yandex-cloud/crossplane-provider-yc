@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BootDiskInitParameters struct {
@@ -44,11 +44,11 @@ type BootDiskInitParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.Reference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.Reference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.Selector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.Selector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for a new disk that will be created alongside the new instance. Either initialize_params or disk_id must be set. Either image_id or snapshot_id must be specified.
 	// Parameters for a new disk that will be created alongside the new instance. Either `initialize_params` or `disk_id` must be set. Either `image_id` or `snapshot_id` must be specified.
@@ -102,11 +102,11 @@ type BootDiskParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.Reference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.Reference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.Selector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.Selector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for a new disk that will be created alongside the new instance. Either initialize_params or disk_id must be set. Either image_id or snapshot_id must be specified.
 	// Parameters for a new disk that will be created alongside the new instance. Either `initialize_params` or `disk_id` must be set. Either `image_id` or `snapshot_id` must be specified.
@@ -395,11 +395,11 @@ type InstanceFilesystemInitParameters struct {
 
 	// Reference to a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDRef *v1.Reference `json:"filesystemIdRef,omitempty" tf:"-"`
+	FilesystemIDRef *v2.Reference `json:"filesystemIdRef,omitempty" tf:"-"`
 
 	// Selector for a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDSelector *v1.Selector `json:"filesystemIdSelector,omitempty" tf:"-"`
+	FilesystemIDSelector *v2.Selector `json:"filesystemIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of access to the disk resource. By default, a disk is attached in READ_WRITE mode.
 	// Mode of access to the filesystem that should be attached. By default, filesystem is attached in `READ_WRITE` mode.
@@ -436,11 +436,11 @@ type InstanceFilesystemParameters struct {
 
 	// Reference to a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDRef *v1.Reference `json:"filesystemIdRef,omitempty" tf:"-"`
+	FilesystemIDRef *v2.Reference `json:"filesystemIdRef,omitempty" tf:"-"`
 
 	// Selector for a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDSelector *v1.Selector `json:"filesystemIdSelector,omitempty" tf:"-"`
+	FilesystemIDSelector *v2.Selector `json:"filesystemIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of access to the disk resource. By default, a disk is attached in READ_WRITE mode.
 	// Mode of access to the filesystem that should be attached. By default, filesystem is attached in `READ_WRITE` mode.
@@ -511,11 +511,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (String). ID of the GPU cluster to attach this instance to.
 	// ID of the GPU cluster to attach this instance to.
@@ -598,11 +598,11 @@ type InstanceInitParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// (String). The availability zone where resource is located. If it is not provided, the default provider zone will be used.
 	// The [availability zone](https://yandex.cloud/docs/overview/concepts/geo-scope) where resource is located. If it is not provided, the default provider zone will be used.
@@ -767,11 +767,11 @@ type InstanceParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (String). ID of the GPU cluster to attach this instance to.
 	// ID of the GPU cluster to attach this instance to.
@@ -872,11 +872,11 @@ type InstanceParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.Reference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.Selector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// (String). The availability zone where resource is located. If it is not provided, the default provider zone will be used.
 	// The [availability zone](https://yandex.cloud/docs/overview/concepts/geo-scope) where resource is located. If it is not provided, the default provider zone will be used.
@@ -1103,11 +1103,11 @@ type NetworkInterfaceInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (String). ID of the subnet to attach this interface to. The subnet must exist in the same zone where this instance will be created.
 	// ID of the subnet to attach this interface to. The subnet must exist in the same zone where this instance will be created.
@@ -1116,11 +1116,11 @@ type NetworkInterfaceInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type NetworkInterfaceObservation struct {
@@ -1242,11 +1242,11 @@ type NetworkInterfaceParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.Reference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.Selector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (String). ID of the subnet to attach this interface to. The subnet must exist in the same zone where this instance will be created.
 	// ID of the subnet to attach this interface to. The subnet must exist in the same zone where this instance will be created.
@@ -1256,11 +1256,11 @@ type NetworkInterfaceParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type PlacementPolicyInitParameters struct {
@@ -1281,11 +1281,11 @@ type PlacementPolicyInitParameters struct {
 
 	// Reference to a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDRef *v1.Reference `json:"placementGroupIdRef,omitempty" tf:"-"`
+	PlacementGroupIDRef *v2.Reference `json:"placementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDSelector *v1.Selector `json:"placementGroupIdSelector,omitempty" tf:"-"`
+	PlacementGroupIDSelector *v2.Selector `json:"placementGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number).
 	PlacementGroupPartition *float64 `json:"placementGroupPartition,omitempty" tf:"placement_group_partition,omitempty"`
@@ -1330,11 +1330,11 @@ type PlacementPolicyParameters struct {
 
 	// Reference to a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDRef *v1.Reference `json:"placementGroupIdRef,omitempty" tf:"-"`
+	PlacementGroupIDRef *v2.Reference `json:"placementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDSelector *v1.Selector `json:"placementGroupIdSelector,omitempty" tf:"-"`
+	PlacementGroupIDSelector *v2.Selector `json:"placementGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number).
 	// +kubebuilder:validation:Optional
@@ -1441,11 +1441,11 @@ type SecondaryDiskInitParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.Reference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.Reference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.Selector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.Selector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of access to the disk resource. By default, a disk is attached in READ_WRITE mode.
 	// Type of access to the disk resource. By default, a disk is attached in `READ_WRITE` mode.
@@ -1491,11 +1491,11 @@ type SecondaryDiskParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.Reference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.Reference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.Selector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.Selector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of access to the disk resource. By default, a disk is attached in READ_WRITE mode.
 	// Type of access to the disk resource. By default, a disk is attached in `READ_WRITE` mode.
@@ -1505,8 +1505,8 @@ type SecondaryDiskParameters struct {
 
 // InstanceSpec defines the desired state of Instance
 type InstanceSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     InstanceParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   InstanceParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -1522,8 +1522,8 @@ type InstanceSpec struct {
 
 // InstanceStatus defines the observed state of Instance.
 type InstanceStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

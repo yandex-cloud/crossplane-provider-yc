@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AndInitParameters struct {
@@ -184,11 +184,11 @@ type BucketInitParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.Reference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.Reference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.Selector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.Selector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// [Block]. Provides various access to objects. See Bucket Availability for more information.
 	// Provides various access to objects. See [Bucket Availability](https://yandex.cloud/docs/storage/operations/buckets/bucket-availability) for more information.
@@ -223,11 +223,11 @@ type BucketInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Bool).  A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Default is false.
 	// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are *not* recoverable. Default is `false`.
@@ -265,7 +265,7 @@ type BucketInitParameters struct {
 
 	// (String). The secret key to use when applying changes. This value can also be provided as storage_secret_key specified in provider config (explicitly or within shared_credentials_file) is used.
 	// The secret key to use when applying changes. This value can also be provided as `storage_secret_key` specified in provider config (explicitly or within `shared_credentials_file`) is used.
-	SecretKeySecretRef *v1.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// side encryption for the bucket.
 	// A configuration of server-side encryption for the bucket.
@@ -424,11 +424,11 @@ type BucketParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.Reference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.Reference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.Selector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.Selector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// [Block]. Provides various access to objects. See Bucket Availability for more information.
 	// Provides various access to objects. See [Bucket Availability](https://yandex.cloud/docs/storage/operations/buckets/bucket-availability) for more information.
@@ -470,11 +470,11 @@ type BucketParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Bool).  A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are not recoverable. Default is false.
 	// A boolean that indicates all objects should be deleted from the bucket so that the bucket can be destroyed without error. These objects are *not* recoverable. Default is `false`.
@@ -521,7 +521,7 @@ type BucketParameters struct {
 	// (String). The secret key to use when applying changes. This value can also be provided as storage_secret_key specified in provider config (explicitly or within shared_credentials_file) is used.
 	// The secret key to use when applying changes. This value can also be provided as `storage_secret_key` specified in provider config (explicitly or within `shared_credentials_file`) is used.
 	// +kubebuilder:validation:Optional
-	SecretKeySecretRef *v1.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// side encryption for the bucket.
 	// A configuration of server-side encryption for the bucket.
@@ -798,11 +798,11 @@ type GrantInitParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate id.
 	// +kubebuilder:validation:Optional
-	IDRef *v1.Reference `json:"idRef,omitempty" tf:"-"`
+	IDRef *v2.Reference `json:"idRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate id.
 	// +kubebuilder:validation:Optional
-	IDSelector *v1.Selector `json:"idSelector,omitempty" tf:"-"`
+	IDSelector *v2.Selector `json:"idSelector,omitempty" tf:"-"`
 
 	// (Set Of String). List of permissions to apply for grantee. Valid values are READ, WRITE, FULL_CONTROL.
 	// List of permissions to apply for grantee. Valid values are `READ`, `WRITE`, `FULL_CONTROL`.
@@ -848,11 +848,11 @@ type GrantParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate id.
 	// +kubebuilder:validation:Optional
-	IDRef *v1.Reference `json:"idRef,omitempty" tf:"-"`
+	IDRef *v2.Reference `json:"idRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate id.
 	// +kubebuilder:validation:Optional
-	IDSelector *v1.Selector `json:"idSelector,omitempty" tf:"-"`
+	IDSelector *v2.Selector `json:"idSelector,omitempty" tf:"-"`
 
 	// (Set Of String). List of permissions to apply for grantee. Valid values are READ, WRITE, FULL_CONTROL.
 	// List of permissions to apply for grantee. Valid values are `READ`, `WRITE`, `FULL_CONTROL`.
@@ -1406,8 +1406,8 @@ type WebsiteParameters struct {
 
 // BucketSpec defines the desired state of Bucket
 type BucketSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     BucketParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   BucketParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -1423,8 +1423,8 @@ type BucketSpec struct {
 
 // BucketStatus defines the observed state of Bucket.
 type BucketStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        BucketObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               BucketObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -77,6 +77,7 @@ func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
 		managed.WithTimeout(3 * time.Minute),
 		managed.WithInitializers(initializers),
 		managed.WithPollInterval(o.PollInterval),
+		managed.WithMinPollInterval(time.Second),
 	}
 	if o.PollJitter != 0 {
 		opts = append(opts, managed.WithPollJitterHook(o.PollJitter))

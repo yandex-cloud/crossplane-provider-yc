@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SecurityGroupRuleInitParameters struct {
@@ -66,11 +65,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingRef *v1.NamespacedReference `json:"securityGroupBindingRef,omitempty" tf:"-"`
+	SecurityGroupBindingRef *v2.NamespacedReference `json:"securityGroupBindingRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingSelector *v1.NamespacedSelector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
+	SecurityGroupBindingSelector *v2.NamespacedSelector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
 
 	// (String). Target security group ID for this Security group rule.
 	// Target security group ID for this Security group rule.
@@ -79,11 +78,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number). Maximum port number. Applicable for TCP and UDP protocols.
 	// Maximum port number. Applicable for TCP and UDP protocols.
@@ -199,11 +198,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingRef *v1.NamespacedReference `json:"securityGroupBindingRef,omitempty" tf:"-"`
+	SecurityGroupBindingRef *v2.NamespacedReference `json:"securityGroupBindingRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingSelector *v1.NamespacedSelector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
+	SecurityGroupBindingSelector *v2.NamespacedSelector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
 
 	// (String). Target security group ID for this Security group rule.
 	// Target security group ID for this Security group rule.
@@ -213,11 +212,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number). Maximum port number. Applicable for TCP and UDP protocols.
 	// Maximum port number. Applicable for TCP and UDP protocols.
@@ -254,8 +253,8 @@ type SecurityGroupRuleSpec struct {
 
 // SecurityGroupRuleStatus defines the observed state of SecurityGroupRule.
 type SecurityGroupRuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecurityGroupRuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecurityGroupRuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

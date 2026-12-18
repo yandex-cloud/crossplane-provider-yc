@@ -20,8 +20,8 @@ import (
 	"context"
 	"testing"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -67,11 +67,11 @@ func TestTerraformSetupStorageEndpoint(t *testing.T) {
 				StorageEndpoint: endpointCase.storage,
 			}
 			legacy := &clusterstorage.Bucket{ObjectMeta: metav1.ObjectMeta{Name: "test", UID: "legacy"}}
-			legacy.SetProviderConfigReference(&xpv1.Reference{Name: "test"})
+			legacy.SetProviderConfigReference(&xpv2.Reference{Name: "test"})
 			namespaced := &namespacedstorage.Bucket{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: "default", UID: "namespaced"}}
-			namespaced.SetProviderConfigReference(&xpv1.ProviderConfigReference{Name: "test", Kind: "ProviderConfig"})
+			namespaced.SetProviderConfigReference(&xpv2.ProviderConfigReference{Name: "test", Kind: "ProviderConfig"})
 			cluster := &namespacedstorage.Bucket{ObjectMeta: metav1.ObjectMeta{Name: "test", Namespace: "default", UID: "cluster"}}
-			cluster.SetProviderConfigReference(&xpv1.ProviderConfigReference{Name: "test", Kind: "ClusterProviderConfig"})
+			cluster.SetProviderConfigReference(&xpv2.ProviderConfigReference{Name: "test", Kind: "ClusterProviderConfig"})
 
 			for _, tc := range []struct {
 				name string

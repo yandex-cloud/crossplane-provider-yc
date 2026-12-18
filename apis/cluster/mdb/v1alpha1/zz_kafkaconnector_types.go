@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ConnectorConfigIcebergSinkInitParameters struct {
@@ -482,11 +482,11 @@ type ExternalClusterInitParameters struct {
 
 	// (String). Password to use in SASL authentification mechanism
 	// Password to use in SASL authentification mechanism
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires sasl_password_wo_version to trigger updates.11 or higher.
 	// Password to use in SASL authentification mechanism. This attribute is write-only and is not stored in state. Requires `sasl_password_wo_version` to trigger updates.11 or higher.
-	SaslPasswordWoSecretRef *v1.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
+	SaslPasswordWoSecretRef *v2.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only SASL password. Increment this to trigger a password update.
 	// A version number for the write-only SASL password. Increment this to trigger a password update.
@@ -539,12 +539,12 @@ type ExternalClusterParameters struct {
 	// (String). Password to use in SASL authentification mechanism
 	// Password to use in SASL authentification mechanism
 	// +kubebuilder:validation:Optional
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires sasl_password_wo_version to trigger updates.11 or higher.
 	// Password to use in SASL authentification mechanism. This attribute is write-only and is not stored in state. Requires `sasl_password_wo_version` to trigger updates.11 or higher.
 	// +kubebuilder:validation:Optional
-	SaslPasswordWoSecretRef *v1.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
+	SaslPasswordWoSecretRef *v2.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only SASL password. Increment this to trigger a password update.
 	// A version number for the write-only SASL password. Increment this to trigger a password update.
@@ -578,7 +578,7 @@ type ExternalS3InitParameters struct {
 
 	// compatible static key.
 	// Secret key of aws-compatible static key.
-	SecretAccessKeySecretRef *v1.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
+	SecretAccessKeySecretRef *v2.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
 }
 
 type ExternalS3Observation struct {
@@ -616,7 +616,7 @@ type ExternalS3Parameters struct {
 	// compatible static key.
 	// Secret key of aws-compatible static key.
 	// +kubebuilder:validation:Optional
-	SecretAccessKeySecretRef *v1.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
+	SecretAccessKeySecretRef *v2.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
 }
 
 type KafkaConnectorInitParameters struct {
@@ -628,11 +628,11 @@ type KafkaConnectorInitParameters struct {
 
 	// Reference to a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Settings for Iceberg Sink connector.
 	// Settings for Iceberg Sink connector.
@@ -713,11 +713,11 @@ type KafkaConnectorParameters struct {
 
 	// Reference to a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a KafkaCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Settings for Iceberg Sink connector.
 	// Settings for Iceberg Sink connector.
@@ -807,7 +807,7 @@ type S3ConnectionExternalS3InitParameters struct {
 
 	// compatible static key.
 	// Secret key of aws-compatible static key.
-	SecretAccessKeySecretRef *v1.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
+	SecretAccessKeySecretRef *v2.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
 }
 
 type S3ConnectionExternalS3Observation struct {
@@ -845,7 +845,7 @@ type S3ConnectionExternalS3Parameters struct {
 	// compatible static key.
 	// Secret key of aws-compatible static key.
 	// +kubebuilder:validation:Optional
-	SecretAccessKeySecretRef *v1.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
+	SecretAccessKeySecretRef *v2.SecretKeySelector `json:"secretAccessKeySecretRef,omitempty" tf:"-"`
 }
 
 type S3ConnectionInitParameters struct {
@@ -1039,11 +1039,11 @@ type TargetClusterExternalClusterInitParameters struct {
 
 	// (String). Password to use in SASL authentification mechanism
 	// Password to use in SASL authentification mechanism
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires sasl_password_wo_version to trigger updates.11 or higher.
 	// Password to use in SASL authentification mechanism. This attribute is write-only and is not stored in state. Requires `sasl_password_wo_version` to trigger updates.11 or higher.
-	SaslPasswordWoSecretRef *v1.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
+	SaslPasswordWoSecretRef *v2.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only SASL password. Increment this to trigger a password update.
 	// A version number for the write-only SASL password. Increment this to trigger a password update.
@@ -1096,12 +1096,12 @@ type TargetClusterExternalClusterParameters struct {
 	// (String). Password to use in SASL authentification mechanism
 	// Password to use in SASL authentification mechanism
 	// +kubebuilder:validation:Optional
-	SaslPasswordSecretRef *v1.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
+	SaslPasswordSecretRef *v2.SecretKeySelector `json:"saslPasswordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires sasl_password_wo_version to trigger updates.11 or higher.
 	// Password to use in SASL authentification mechanism. This attribute is write-only and is not stored in state. Requires `sasl_password_wo_version` to trigger updates.11 or higher.
 	// +kubebuilder:validation:Optional
-	SaslPasswordWoSecretRef *v1.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
+	SaslPasswordWoSecretRef *v2.SecretKeySelector `json:"saslPasswordWoSecretRef,omitempty" tf:"-"`
 
 	// only SASL password. Increment this to trigger a password update.
 	// A version number for the write-only SASL password. Increment this to trigger a password update.
@@ -1187,8 +1187,8 @@ type ThisClusterParameters struct {
 
 // KafkaConnectorSpec defines the desired state of KafkaConnector
 type KafkaConnectorSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     KafkaConnectorParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   KafkaConnectorParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -1204,8 +1204,8 @@ type KafkaConnectorSpec struct {
 
 // KafkaConnectorStatus defines the observed state of KafkaConnector.
 type KafkaConnectorStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        KafkaConnectorObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               KafkaConnectorObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

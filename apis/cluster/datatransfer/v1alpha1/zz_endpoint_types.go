@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AltNamesInitParameters struct {
@@ -113,7 +113,7 @@ type AuthBasicPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type AuthBasicPasswordObservation struct {
@@ -124,7 +124,7 @@ type AuthBasicPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type AuthInitParameters struct {
@@ -229,7 +229,7 @@ type AuthSaslPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type AuthSaslPasswordObservation struct {
@@ -240,7 +240,7 @@ type AuthSaslPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type AuthenticationInitParameters struct {
@@ -335,7 +335,7 @@ type BasicPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type BasicPasswordObservation struct {
@@ -346,7 +346,7 @@ type BasicPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ClickhouseSourceInitParameters struct {
@@ -391,11 +391,11 @@ type ClickhouseSourceInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type ClickhouseSourceObservation struct {
@@ -486,11 +486,11 @@ type ClickhouseSourceParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type ClickhouseTargetConnectionInitParameters struct {
@@ -567,11 +567,11 @@ type ClickhouseTargetInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type ClickhouseTargetObservation struct {
@@ -672,11 +672,11 @@ type ClickhouseTargetParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type CloudLoggingParserInitParameters struct {
@@ -1553,7 +1553,7 @@ type ConnectionConnectionOptionsPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ConnectionConnectionOptionsPasswordObservation struct {
@@ -1564,7 +1564,7 @@ type ConnectionConnectionOptionsPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ConnectionInitParameters struct {
@@ -2071,7 +2071,7 @@ type ConnectionOptionsPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ConnectionOptionsPasswordObservation struct {
@@ -2082,7 +2082,7 @@ type ConnectionOptionsPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ConnectionParameters struct {
@@ -2382,11 +2382,11 @@ type EndpointInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Endpoint labels as key:value pairs.
 	// Endpoint labels as `key:value` pairs.
@@ -2479,11 +2479,11 @@ type EndpointParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Endpoint labels as key:value pairs.
 	// Endpoint labels as `key:value` pairs.
@@ -3542,11 +3542,11 @@ type MongoSourceConnectionConnectionOptionsInitParameters struct {
 
 	// Reference to a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -3616,11 +3616,11 @@ type MongoSourceConnectionConnectionOptionsParameters struct {
 
 	// Reference to a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -3708,11 +3708,11 @@ type MongoSourceInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type MongoSourceObservation struct {
@@ -3799,11 +3799,11 @@ type MongoSourceParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type MongoTargetConnectionConnectionOptionsConnectionManagerConnectionInitParameters struct {
@@ -3863,11 +3863,11 @@ type MongoTargetConnectionConnectionOptionsInitParameters struct {
 
 	// Reference to a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -4001,11 +4001,11 @@ type MongoTargetConnectionConnectionOptionsParameters struct {
 
 	// Reference to a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -4029,7 +4029,7 @@ type MongoTargetConnectionConnectionOptionsPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type MongoTargetConnectionConnectionOptionsPasswordObservation struct {
@@ -4040,7 +4040,7 @@ type MongoTargetConnectionConnectionOptionsPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type MongoTargetConnectionInitParameters struct {
@@ -4105,11 +4105,11 @@ type MongoTargetInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type MongoTargetObservation struct {
@@ -4183,11 +4183,11 @@ type MongoTargetParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 }
 
 type MySQLSourceConnectionConnectionManagerConnectionInitParameters struct {
@@ -4247,11 +4247,11 @@ type MySQLSourceConnectionInitParameters struct {
 
 	// Reference to a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -4296,11 +4296,11 @@ type MySQLSourceConnectionOnPremiseInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -4354,11 +4354,11 @@ type MySQLSourceConnectionOnPremiseParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -4465,11 +4465,11 @@ type MySQLSourceConnectionParameters struct {
 
 	// Reference to a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -4495,11 +4495,11 @@ type MySQLSourceInitParameters struct {
 
 	// Reference to a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// Opposite of `include_table_regex`. The tables matching the specified regular
 	// expressions will not be transferred
@@ -4534,11 +4534,11 @@ type MySQLSourceInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Database for service tables
 	// Default: data source database. Here created technical tables (__tm_keeper,
@@ -4559,11 +4559,11 @@ type MySQLSourceInitParameters struct {
 
 	// Reference to a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type MySQLSourceObservation struct {
@@ -4644,11 +4644,11 @@ type MySQLSourceParameters struct {
 
 	// Reference to a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// Opposite of `include_table_regex`. The tables matching the specified regular
 	// expressions will not be transferred
@@ -4688,11 +4688,11 @@ type MySQLSourceParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Database for service tables
 	// Default: data source database. Here created technical tables (__tm_keeper,
@@ -4716,18 +4716,18 @@ type MySQLSourceParameters struct {
 
 	// Reference to a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type MySQLSourcePasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type MySQLSourcePasswordObservation struct {
@@ -4738,7 +4738,7 @@ type MySQLSourcePasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type MySQLTargetConnectionConnectionManagerConnectionInitParameters struct {
@@ -4798,11 +4798,11 @@ type MySQLTargetConnectionInitParameters struct {
 
 	// Reference to a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -4847,11 +4847,11 @@ type MySQLTargetConnectionOnPremiseInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -4905,11 +4905,11 @@ type MySQLTargetConnectionOnPremiseParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -5016,11 +5016,11 @@ type MySQLTargetConnectionParameters struct {
 
 	// Reference to a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -5053,11 +5053,11 @@ type MySQLTargetInitParameters struct {
 
 	// Reference to a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (Bool). Whether can change table schema if schema changed on source
 	// Whether can change table schema if schema changed on source
@@ -5081,11 +5081,11 @@ type MySQLTargetInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Database schema for service table
 	// Default: db name. Here created technical tables (__tm_keeper, __tm_gtid_keeper).
@@ -5113,11 +5113,11 @@ type MySQLTargetInitParameters struct {
 
 	// Reference to a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type MySQLTargetObservation struct {
@@ -5209,11 +5209,11 @@ type MySQLTargetParameters struct {
 
 	// Reference to a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (Bool). Whether can change table schema if schema changed on source
 	// Whether can change table schema if schema changed on source
@@ -5241,11 +5241,11 @@ type MySQLTargetParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Database schema for service table
 	// Default: db name. Here created technical tables (__tm_keeper, __tm_gtid_keeper).
@@ -5277,18 +5277,18 @@ type MySQLTargetParameters struct {
 
 	// Reference to a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a MySQLUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type MySQLTargetPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type MySQLTargetPasswordObservation struct {
@@ -5299,7 +5299,7 @@ type MySQLTargetPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type NoAuthInitParameters struct {
@@ -5901,7 +5901,7 @@ type PasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type PasswordObservation struct {
@@ -5912,7 +5912,7 @@ type PasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type PostgresSourceConnectionConnectionManagerConnectionInitParameters struct {
@@ -5972,11 +5972,11 @@ type PostgresSourceConnectionInitParameters struct {
 
 	// Reference to a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -6021,11 +6021,11 @@ type PostgresSourceConnectionOnPremiseInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -6079,11 +6079,11 @@ type PostgresSourceConnectionOnPremiseParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -6190,11 +6190,11 @@ type PostgresSourceConnectionParameters struct {
 
 	// Reference to a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -6221,11 +6221,11 @@ type PostgresSourceInitParameters struct {
 
 	// Reference to a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (List Of String). List of tables which will not be transfered, formatted as schemaname.tablename
 	// If omitted or empty list is specified, all tables are replicated.
@@ -6266,11 +6266,11 @@ type PostgresSourceInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// (String). Name of the database schema in which auxiliary tables needed for the transfer
 	// will be created (__consumer_keeper, __data_transfer_mole_finder).
@@ -6291,11 +6291,11 @@ type PostgresSourceInitParameters struct {
 
 	// Reference to a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type PostgresSourceObjectTransferSettingsInitParameters struct {
@@ -6691,11 +6691,11 @@ type PostgresSourceParameters struct {
 
 	// Reference to a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (List Of String). List of tables which will not be transfered, formatted as schemaname.tablename
 	// If omitted or empty list is specified, all tables are replicated.
@@ -6741,11 +6741,11 @@ type PostgresSourceParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// (String). Name of the database schema in which auxiliary tables needed for the transfer
 	// will be created (__consumer_keeper, __data_transfer_mole_finder).
@@ -6769,18 +6769,18 @@ type PostgresSourceParameters struct {
 
 	// Reference to a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type PostgresSourcePasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type PostgresSourcePasswordObservation struct {
@@ -6791,7 +6791,7 @@ type PostgresSourcePasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type PostgresTargetConnectionConnectionManagerConnectionInitParameters struct {
@@ -6851,11 +6851,11 @@ type PostgresTargetConnectionInitParameters struct {
 
 	// Reference to a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -6900,11 +6900,11 @@ type PostgresTargetConnectionOnPremiseInitParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -6958,11 +6958,11 @@ type PostgresTargetConnectionOnPremiseParameters struct {
 
 	// Reference to a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDRef *v1.Reference `json:"subnetIdRef,omitempty" tf:"-"`
+	SubnetIDRef *v2.Reference `json:"subnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a Subnet in vpc to populate subnetId.
 	// +kubebuilder:validation:Optional
-	SubnetIDSelector *v1.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
+	SubnetIDSelector *v2.Selector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// [Block]. TLS settings for server connection. Disabled by default
 	// TLS settings for server connection. Disabled by default.
@@ -7069,11 +7069,11 @@ type PostgresTargetConnectionParameters struct {
 
 	// Reference to a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDRef *v1.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
+	MdbClusterIDRef *v2.Reference `json:"mdbClusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlCluster in mdb to populate mdbClusterId.
 	// +kubebuilder:validation:Optional
-	MdbClusterIDSelector *v1.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
+	MdbClusterIDSelector *v2.Selector `json:"mdbClusterIdSelector,omitempty" tf:"-"`
 
 	// [Block]. package: yandex.cloud.datatransfer.v1.endpoint
 	// filename: yandex/cloud/datatransfer/v1/endpoint/ydb.proto
@@ -7102,11 +7102,11 @@ type PostgresTargetInitParameters struct {
 
 	// Reference to a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (Bool). Whether can change table schema if schema changed on source
 	// Whether can change table schema if schema changed on source
@@ -7125,11 +7125,11 @@ type PostgresTargetInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// (String). User name
 	// User for database access. Required unless Connection Manager connection is used
@@ -7139,11 +7139,11 @@ type PostgresTargetInitParameters struct {
 
 	// Reference to a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type PostgresTargetObservation struct {
@@ -7204,11 +7204,11 @@ type PostgresTargetParameters struct {
 
 	// Reference to a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseRef *v1.Reference `json:"databaseRef,omitempty" tf:"-"`
+	DatabaseRef *v2.Reference `json:"databaseRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlDatabase in mdb to populate database.
 	// +kubebuilder:validation:Optional
-	DatabaseSelector *v1.Selector `json:"databaseSelector,omitempty" tf:"-"`
+	DatabaseSelector *v2.Selector `json:"databaseSelector,omitempty" tf:"-"`
 
 	// (Bool). Whether can change table schema if schema changed on source
 	// Whether can change table schema if schema changed on source
@@ -7230,11 +7230,11 @@ type PostgresTargetParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// (String). User name
 	// User for database access. Required unless Connection Manager connection is used
@@ -7245,18 +7245,18 @@ type PostgresTargetParameters struct {
 
 	// Reference to a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserRef *v1.Reference `json:"userRef,omitempty" tf:"-"`
+	UserRef *v2.Reference `json:"userRef,omitempty" tf:"-"`
 
 	// Selector for a PostgresqlUser in mdb to populate user.
 	// +kubebuilder:validation:Optional
-	UserSelector *v1.Selector `json:"userSelector,omitempty" tf:"-"`
+	UserSelector *v2.Selector `json:"userSelector,omitempty" tf:"-"`
 }
 
 type PostgresTargetPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type PostgresTargetPasswordObservation struct {
@@ -7267,7 +7267,7 @@ type PostgresTargetPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type RoundRobinInitParameters struct {
@@ -7337,7 +7337,7 @@ type SaslPasswordInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type SaslPasswordObservation struct {
@@ -7348,7 +7348,7 @@ type SaslPasswordParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type SerializerAutoInitParameters struct {
@@ -8273,7 +8273,7 @@ type TokenInitParameters struct {
 
 	// (String). Raw secret value
 	// Raw secret value
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type TokenObservation struct {
@@ -8284,7 +8284,7 @@ type TokenParameters struct {
 	// (String). Raw secret value
 	// Raw secret value
 	// +kubebuilder:validation:Optional
-	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+	RawSecretRef *v2.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type TopicInitParameters struct {
@@ -8951,7 +8951,7 @@ type YdbSourceInitParameters struct {
 
 	// (String). Authentication key
 	// Authorization Key
-	SaKeyContentSecretRef *v1.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
+	SaKeyContentSecretRef *v2.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
 
 	// (List Of String). List of security groups that the transfer associated with this endpoint should
 	// use
@@ -9070,7 +9070,7 @@ type YdbSourceParameters struct {
 	// (String). Authentication key
 	// Authorization Key
 	// +kubebuilder:validation:Optional
-	SaKeyContentSecretRef *v1.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
+	SaKeyContentSecretRef *v2.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
 
 	// (List Of String). List of security groups that the transfer associated with this endpoint should
 	// use
@@ -9174,7 +9174,7 @@ type YdbTargetInitParameters struct {
 
 	// (String). Authentication key
 	// Authentication key
-	SaKeyContentSecretRef *v1.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
+	SaKeyContentSecretRef *v2.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
 
 	// (List Of String). List of security groups that the transfer associated with this endpoint should
 	// use
@@ -9325,7 +9325,7 @@ type YdbTargetParameters struct {
 	// (String). Authentication key
 	// Authentication key
 	// +kubebuilder:validation:Optional
-	SaKeyContentSecretRef *v1.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
+	SaKeyContentSecretRef *v2.SecretKeySelector `json:"saKeyContentSecretRef,omitempty" tf:"-"`
 
 	// (List Of String). List of security groups that the transfer associated with this endpoint should
 	// use
@@ -10552,8 +10552,8 @@ type YdsTargetYdbConnectionParameters struct {
 
 // EndpointSpec defines the desired state of Endpoint
 type EndpointSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     EndpointParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   EndpointParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -10569,8 +10569,8 @@ type EndpointSpec struct {
 
 // EndpointStatus defines the observed state of Endpoint.
 type EndpointStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EndpointObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EndpointObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

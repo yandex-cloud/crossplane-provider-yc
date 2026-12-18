@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ObjectInitParameters struct {
@@ -44,11 +43,11 @@ type ObjectInitParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.NamespacedReference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.NamespacedReference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.NamespacedSelector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.NamespacedSelector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// (String). The name of the containing bucket.
 	// The name of the containing bucket.
@@ -57,11 +56,11 @@ type ObjectInitParameters struct {
 
 	// Reference to a Bucket to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// 8-encoded text. Conflicts with source and content_base64.
 	// Literal string value to use as the object content, which will be uploaded as UTF-8-encoded text. Conflicts with `source` and `content_base64`.
@@ -93,7 +92,7 @@ type ObjectInitParameters struct {
 
 	// (String). The secret key to use when applying changes. This value can also be provided as storage_secret_key specified in provider config (explicitly or within shared_credentials_file) is used.
 	// The secret key to use when applying changes. This value can also be provided as `storage_secret_key` specified in provider config (explicitly or within `shared_credentials_file`) is used.
-	SecretKeySecretRef *v1.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// (String). The path to a file that will be read and uploaded as raw bytes for the object content. Conflicts with content and content_base64.
 	// The path to a file that will be read and uploaded as raw bytes for the object content. Conflicts with `content` and `content_base64`.
@@ -188,11 +187,11 @@ type ObjectParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.NamespacedReference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.NamespacedReference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.NamespacedSelector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.NamespacedSelector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// (String). The name of the containing bucket.
 	// The name of the containing bucket.
@@ -202,11 +201,11 @@ type ObjectParameters struct {
 
 	// Reference to a Bucket to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketRef *v1.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
+	BucketRef *v2.NamespacedReference `json:"bucketRef,omitempty" tf:"-"`
 
 	// Selector for a Bucket to populate bucket.
 	// +kubebuilder:validation:Optional
-	BucketSelector *v1.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
+	BucketSelector *v2.NamespacedSelector `json:"bucketSelector,omitempty" tf:"-"`
 
 	// 8-encoded text. Conflicts with source and content_base64.
 	// Literal string value to use as the object content, which will be uploaded as UTF-8-encoded text. Conflicts with `source` and `content_base64`.
@@ -246,7 +245,7 @@ type ObjectParameters struct {
 	// (String). The secret key to use when applying changes. This value can also be provided as storage_secret_key specified in provider config (explicitly or within shared_credentials_file) is used.
 	// The secret key to use when applying changes. This value can also be provided as `storage_secret_key` specified in provider config (explicitly or within `shared_credentials_file`) is used.
 	// +kubebuilder:validation:Optional
-	SecretKeySecretRef *v1.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// (String). The path to a file that will be read and uploaded as raw bytes for the object content. Conflicts with content and content_base64.
 	// The path to a file that will be read and uploaded as raw bytes for the object content. Conflicts with `content` and `content_base64`.
@@ -284,8 +283,8 @@ type ObjectSpec struct {
 
 // ObjectStatus defines the observed state of Object.
 type ObjectStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ObjectObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ObjectObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

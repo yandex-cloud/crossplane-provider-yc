@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RouteTableInitParameters struct {
@@ -40,11 +40,11 @@ type RouteTableInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -62,11 +62,11 @@ type RouteTableInitParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of static route records for the route table.
 	// A list of static route records for the route table.
@@ -127,11 +127,11 @@ type RouteTableParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -152,11 +152,11 @@ type RouteTableParameters struct {
 
 	// Reference to a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// [Block]. A list of static route records for the route table.
 	// A list of static route records for the route table.
@@ -179,11 +179,11 @@ type StaticRouteInitParameters struct {
 
 	// Reference to a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.Reference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.Reference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.Selector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.Selector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (String). Address of the next hop.
 	// Address of the next hop.
@@ -220,11 +220,11 @@ type StaticRouteParameters struct {
 
 	// Reference to a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDRef *v1.Reference `json:"gatewayIdRef,omitempty" tf:"-"`
+	GatewayIDRef *v2.Reference `json:"gatewayIdRef,omitempty" tf:"-"`
 
 	// Selector for a Gateway to populate gatewayId.
 	// +kubebuilder:validation:Optional
-	GatewayIDSelector *v1.Selector `json:"gatewayIdSelector,omitempty" tf:"-"`
+	GatewayIDSelector *v2.Selector `json:"gatewayIdSelector,omitempty" tf:"-"`
 
 	// (String). Address of the next hop.
 	// Address of the next hop.
@@ -234,8 +234,8 @@ type StaticRouteParameters struct {
 
 // RouteTableSpec defines the desired state of RouteTable
 type RouteTableSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     RouteTableParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   RouteTableParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -251,8 +251,8 @@ type RouteTableSpec struct {
 
 // RouteTableStatus defines the observed state of RouteTable.
 type RouteTableStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RouteTableObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RouteTableObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

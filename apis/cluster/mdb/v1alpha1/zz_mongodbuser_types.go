@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MongodbUserInitParameters struct {
@@ -40,11 +40,11 @@ type MongodbUserInitParameters struct {
 
 	// Reference to a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Inhibits deletion of the user.
 	// Inhibits deletion of the user.
@@ -56,11 +56,11 @@ type MongodbUserInitParameters struct {
 
 	// (String). The password of the user. Either password or password_wo is required for users with PASSWORD authentication and both must be omitted for users with IAM authentication.
 	// The password of the user. Either `password` or `password_wo` is required for users with `PASSWORD` authentication and both must be omitted for users with `IAM` authentication.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 and later. Must be omitted for users with IAM authentication.
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 and later. Must be omitted for users with `IAM` authentication.
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -122,11 +122,11 @@ type MongodbUserParameters struct {
 
 	// Reference to a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDRef *v1.Reference `json:"clusterIdRef,omitempty" tf:"-"`
+	ClusterIDRef *v2.Reference `json:"clusterIdRef,omitempty" tf:"-"`
 
 	// Selector for a MongodbCluster to populate clusterId.
 	// +kubebuilder:validation:Optional
-	ClusterIDSelector *v1.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
+	ClusterIDSelector *v2.Selector `json:"clusterIdSelector,omitempty" tf:"-"`
 
 	// (Bool). Inhibits deletion of the user.
 	// Inhibits deletion of the user.
@@ -141,12 +141,12 @@ type MongodbUserParameters struct {
 	// (String). The password of the user. Either password or password_wo is required for users with PASSWORD authentication and both must be omitted for users with IAM authentication.
 	// The password of the user. Either `password` or `password_wo` is required for users with `PASSWORD` authentication and both must be omitted for users with `IAM` authentication.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// only and is not stored in state. Requires password_wo_version to trigger updates.11 and later. Must be omitted for users with IAM authentication.
 	// The password of the user. This attribute is write-only and is not stored in state. Requires `password_wo_version` to trigger updates.11 and later. Must be omitted for users with `IAM` authentication.
 	// +kubebuilder:validation:Optional
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// only password. Increment this to trigger a password update.
 	// A version number for the write-only password. Increment this to trigger a password update.
@@ -251,8 +251,8 @@ type MongodbUserTimeoutsParameters struct {
 
 // MongodbUserSpec defines the desired state of MongodbUser
 type MongodbUserSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     MongodbUserParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   MongodbUserParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -268,8 +268,8 @@ type MongodbUserSpec struct {
 
 // MongodbUserStatus defines the observed state of MongodbUser.
 type MongodbUserStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MongodbUserObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MongodbUserObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

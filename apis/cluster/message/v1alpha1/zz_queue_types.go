@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QueueInitParameters struct {
@@ -37,11 +37,11 @@ type QueueInitParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.Reference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.Reference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.Selector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.Selector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// based deduplication. Can be used only if queue is FIFO.
 	// Enables [content-based deduplication](https://yandex.cloud/docs/message-queue/concepts/deduplication#content-based-deduplication). Can be used only if queue is [FIFO](https://yandex.cloud/docs/message-queue/concepts/queue#fifo-queues).
@@ -85,7 +85,7 @@ type QueueInitParameters struct {
 
 	// (String). The secret key to use when applying changes. If omitted, ymq_secret_key specified in provider config is used. For more information see documentation.
 	// The [secret key](https://yandex.cloud/docs/iam/operations/sa/create-access-key) to use when applying changes. If omitted, `ymq_secret_key` specified in provider config is used. For more information see [documentation](https://yandex.cloud/docs/message-queue/quickstart).
-	SecretKeySecretRef *v1.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// (Map Of String). SQS tags
 	// SQS tags
@@ -171,11 +171,11 @@ type QueueParameters struct {
 
 	// Reference to a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeyRef *v1.Reference `json:"accessKeyRef,omitempty" tf:"-"`
+	AccessKeyRef *v2.Reference `json:"accessKeyRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccountStaticAccessKey in iam to populate accessKey.
 	// +kubebuilder:validation:Optional
-	AccessKeySelector *v1.Selector `json:"accessKeySelector,omitempty" tf:"-"`
+	AccessKeySelector *v2.Selector `json:"accessKeySelector,omitempty" tf:"-"`
 
 	// based deduplication. Can be used only if queue is FIFO.
 	// Enables [content-based deduplication](https://yandex.cloud/docs/message-queue/concepts/deduplication#content-based-deduplication). Can be used only if queue is [FIFO](https://yandex.cloud/docs/message-queue/concepts/queue#fifo-queues).
@@ -230,7 +230,7 @@ type QueueParameters struct {
 	// (String). The secret key to use when applying changes. If omitted, ymq_secret_key specified in provider config is used. For more information see documentation.
 	// The [secret key](https://yandex.cloud/docs/iam/operations/sa/create-access-key) to use when applying changes. If omitted, `ymq_secret_key` specified in provider config is used. For more information see [documentation](https://yandex.cloud/docs/message-queue/quickstart).
 	// +kubebuilder:validation:Optional
-	SecretKeySecretRef *v1.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
 	// (Map Of String). SQS tags
 	// SQS tags
@@ -246,8 +246,8 @@ type QueueParameters struct {
 
 // QueueSpec defines the desired state of Queue
 type QueueSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     QueueParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   QueueParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -263,8 +263,8 @@ type QueueSpec struct {
 
 // QueueStatus defines the observed state of Queue.
 type QueueStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QueueObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QueueObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

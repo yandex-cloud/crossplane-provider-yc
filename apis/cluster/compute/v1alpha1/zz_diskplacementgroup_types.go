@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DiskPlacementGroupInitParameters struct {
@@ -50,11 +50,11 @@ type DiskPlacementGroupInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs.
 	// Resource labels as `key:value` pairs.
@@ -148,11 +148,11 @@ type DiskPlacementGroupParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs.
 	// Resource labels as `key:value` pairs.
@@ -175,8 +175,8 @@ type DiskPlacementGroupParameters struct {
 
 // DiskPlacementGroupSpec defines the desired state of DiskPlacementGroup
 type DiskPlacementGroupSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     DiskPlacementGroupParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   DiskPlacementGroupParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -192,8 +192,8 @@ type DiskPlacementGroupSpec struct {
 
 // DiskPlacementGroupStatus defines the observed state of DiskPlacementGroup.
 type DiskPlacementGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DiskPlacementGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DiskPlacementGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

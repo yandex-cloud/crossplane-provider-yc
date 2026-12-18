@@ -20,8 +20,8 @@ import (
 	"context"
 	"testing"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/google/go-cmp/cmp"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -181,9 +181,9 @@ func TestSeparateSecrets(t *testing.T) {
 					ObjectMeta: metav1.ObjectMeta{Name: "test-pc"},
 					Spec: v1beta1.ProviderConfigSpec{
 						Credentials: v1beta1.ProviderCredentials{
-							Source: xpv1.CredentialsSourceSecret,
-							ServiceAccountKeySecretRef: &xpv1.SecretKeySelector{
-								SecretReference: xpv1.SecretReference{
+							Source: xpv2.CredentialsSourceSecret,
+							ServiceAccountKeySecretRef: &xpv2.SecretKeySelector{
+								SecretReference: xpv2.SecretReference{
 									Name:      "sa-secret",
 									Namespace: "default",
 								},
@@ -218,23 +218,23 @@ func TestSeparateSecrets(t *testing.T) {
 					ObjectMeta: metav1.ObjectMeta{Name: "test-pc"},
 					Spec: v1beta1.ProviderConfigSpec{
 						Credentials: v1beta1.ProviderCredentials{
-							Source: xpv1.CredentialsSourceSecret,
-							ServiceAccountKeySecretRef: &xpv1.SecretKeySelector{
-								SecretReference: xpv1.SecretReference{
+							Source: xpv2.CredentialsSourceSecret,
+							ServiceAccountKeySecretRef: &xpv2.SecretKeySelector{
+								SecretReference: xpv2.SecretReference{
 									Name:      "sa-secret",
 									Namespace: "default",
 								},
 								Key: "sa-key",
 							},
-							StorageAccessKeySecretRef: &xpv1.SecretKeySelector{
-								SecretReference: xpv1.SecretReference{
+							StorageAccessKeySecretRef: &xpv2.SecretKeySelector{
+								SecretReference: xpv2.SecretReference{
 									Name:      "storage-access-secret",
 									Namespace: "default",
 								},
 								Key: "access-key",
 							},
-							StorageSecretKeySecretRef: &xpv1.SecretKeySelector{
-								SecretReference: xpv1.SecretReference{
+							StorageSecretKeySecretRef: &xpv2.SecretKeySelector{
+								SecretReference: xpv2.SecretReference{
 									Name:      "storage-secret-secret",
 									Namespace: "default",
 								},
@@ -287,9 +287,9 @@ func TestSeparateSecrets(t *testing.T) {
 					ObjectMeta: metav1.ObjectMeta{Name: "test-pc"},
 					Spec: v1beta1.ProviderConfigSpec{
 						Credentials: v1beta1.ProviderCredentials{
-							Source: xpv1.CredentialsSourceSecret,
-							ServiceAccountKeySecretRef: &xpv1.SecretKeySelector{
-								SecretReference: xpv1.SecretReference{
+							Source: xpv2.CredentialsSourceSecret,
+							ServiceAccountKeySecretRef: &xpv2.SecretKeySelector{
+								SecretReference: xpv2.SecretReference{
 									Name:      "sa-secret",
 									Namespace: "default",
 								},
@@ -339,8 +339,8 @@ func TestSeparateSecrets(t *testing.T) {
 
 			// Test service account key extraction
 			if tc.args.pc.Spec.Credentials.ServiceAccountKeySecretRef != nil {
-				data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, fakeClient, xpv1.CommonCredentialSelectors{
-					SecretRef: &xpv1.SecretKeySelector{
+				data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, fakeClient, xpv2.CommonCredentialSelectors{
+					SecretRef: &xpv2.SecretKeySelector{
 						SecretReference: tc.args.pc.Spec.Credentials.ServiceAccountKeySecretRef.SecretReference,
 						Key:             tc.args.pc.Spec.Credentials.ServiceAccountKeySecretRef.Key,
 					},
@@ -364,8 +364,8 @@ func TestSeparateSecrets(t *testing.T) {
 
 			// Test storage access key extraction
 			if tc.args.pc.Spec.Credentials.StorageAccessKeySecretRef != nil {
-				data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, fakeClient, xpv1.CommonCredentialSelectors{
-					SecretRef: &xpv1.SecretKeySelector{
+				data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, fakeClient, xpv2.CommonCredentialSelectors{
+					SecretRef: &xpv2.SecretKeySelector{
 						SecretReference: tc.args.pc.Spec.Credentials.StorageAccessKeySecretRef.SecretReference,
 						Key:             tc.args.pc.Spec.Credentials.StorageAccessKeySecretRef.Key,
 					},
@@ -382,8 +382,8 @@ func TestSeparateSecrets(t *testing.T) {
 
 			// Test storage secret key extraction
 			if tc.args.pc.Spec.Credentials.StorageSecretKeySecretRef != nil {
-				data, err := resource.CommonCredentialExtractor(ctx, xpv1.CredentialsSourceSecret, fakeClient, xpv1.CommonCredentialSelectors{
-					SecretRef: &xpv1.SecretKeySelector{
+				data, err := resource.CommonCredentialExtractor(ctx, xpv2.CredentialsSourceSecret, fakeClient, xpv2.CommonCredentialSelectors{
+					SecretRef: &xpv2.SecretKeySelector{
 						SecretReference: tc.args.pc.Spec.Credentials.StorageSecretKeySecretRef.SecretReference,
 						Key:             tc.args.pc.Spec.Credentials.StorageSecretKeySecretRef.Key,
 					},

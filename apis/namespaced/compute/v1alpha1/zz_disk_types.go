@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DiskInitParameters struct {
@@ -52,11 +51,11 @@ type DiskInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Hardware generation and its features, which will be applied to the instance when this disk is used as a boot disk. Provide this property if you wish to override this value, which otherwise is inherited from the source.
 	// Hardware generation and its features, which will be applied to the instance when this disk is used as a boot disk. Provide this property if you wish to override this value, which otherwise is inherited from the source.
@@ -198,11 +197,11 @@ type DiskParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Hardware generation and its features, which will be applied to the instance when this disk is used as a boot disk. Provide this property if you wish to override this value, which otherwise is inherited from the source.
 	// Hardware generation and its features, which will be applied to the instance when this disk is used as a boot disk. Provide this property if you wish to override this value, which otherwise is inherited from the source.
@@ -260,11 +259,11 @@ type DiskPlacementPolicyInitParameters struct {
 
 	// Reference to a DiskPlacementGroup in compute to populate diskPlacementGroupId.
 	// +kubebuilder:validation:Optional
-	DiskPlacementGroupIDRef *v1.NamespacedReference `json:"diskPlacementGroupIdRef,omitempty" tf:"-"`
+	DiskPlacementGroupIDRef *v2.NamespacedReference `json:"diskPlacementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a DiskPlacementGroup in compute to populate diskPlacementGroupId.
 	// +kubebuilder:validation:Optional
-	DiskPlacementGroupIDSelector *v1.NamespacedSelector `json:"diskPlacementGroupIdSelector,omitempty" tf:"-"`
+	DiskPlacementGroupIDSelector *v2.NamespacedSelector `json:"diskPlacementGroupIdSelector,omitempty" tf:"-"`
 }
 
 type DiskPlacementPolicyObservation struct {
@@ -284,11 +283,11 @@ type DiskPlacementPolicyParameters struct {
 
 	// Reference to a DiskPlacementGroup in compute to populate diskPlacementGroupId.
 	// +kubebuilder:validation:Optional
-	DiskPlacementGroupIDRef *v1.NamespacedReference `json:"diskPlacementGroupIdRef,omitempty" tf:"-"`
+	DiskPlacementGroupIDRef *v2.NamespacedReference `json:"diskPlacementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a DiskPlacementGroup in compute to populate diskPlacementGroupId.
 	// +kubebuilder:validation:Optional
-	DiskPlacementGroupIDSelector *v1.NamespacedSelector `json:"diskPlacementGroupIdSelector,omitempty" tf:"-"`
+	DiskPlacementGroupIDSelector *v2.NamespacedSelector `json:"diskPlacementGroupIdSelector,omitempty" tf:"-"`
 }
 
 type Generation2FeaturesInitParameters struct {
@@ -376,8 +375,8 @@ type DiskSpec struct {
 
 // DiskStatus defines the observed state of Disk.
 type DiskStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        DiskObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               DiskObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

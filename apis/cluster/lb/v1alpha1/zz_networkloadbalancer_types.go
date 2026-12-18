@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AttachedTargetGroupInitParameters struct {
@@ -42,11 +42,11 @@ type AttachedTargetGroupInitParameters struct {
 
 	// Reference to a TargetGroup in lb to populate targetGroupId.
 	// +kubebuilder:validation:Optional
-	TargetGroupIDRef *v1.Reference `json:"targetGroupIdRef,omitempty" tf:"-"`
+	TargetGroupIDRef *v2.Reference `json:"targetGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a TargetGroup in lb to populate targetGroupId.
 	// +kubebuilder:validation:Optional
-	TargetGroupIDSelector *v1.Selector `json:"targetGroupIdSelector,omitempty" tf:"-"`
+	TargetGroupIDSelector *v2.Selector `json:"targetGroupIdSelector,omitempty" tf:"-"`
 }
 
 type AttachedTargetGroupObservation struct {
@@ -79,11 +79,11 @@ type AttachedTargetGroupParameters struct {
 
 	// Reference to a TargetGroup in lb to populate targetGroupId.
 	// +kubebuilder:validation:Optional
-	TargetGroupIDRef *v1.Reference `json:"targetGroupIdRef,omitempty" tf:"-"`
+	TargetGroupIDRef *v2.Reference `json:"targetGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a TargetGroup in lb to populate targetGroupId.
 	// +kubebuilder:validation:Optional
-	TargetGroupIDSelector *v1.Selector `json:"targetGroupIdSelector,omitempty" tf:"-"`
+	TargetGroupIDSelector *v2.Selector `json:"targetGroupIdSelector,omitempty" tf:"-"`
 }
 
 type ExternalAddressSpecInitParameters struct {
@@ -395,11 +395,11 @@ type NetworkLoadBalancerInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -508,11 +508,11 @@ type NetworkLoadBalancerParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -567,8 +567,8 @@ type TCPOptionsParameters struct {
 
 // NetworkLoadBalancerSpec defines the desired state of NetworkLoadBalancer
 type NetworkLoadBalancerSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     NetworkLoadBalancerParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   NetworkLoadBalancerParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -584,8 +584,8 @@ type NetworkLoadBalancerSpec struct {
 
 // NetworkLoadBalancerStatus defines the observed state of NetworkLoadBalancer.
 type NetworkLoadBalancerStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        NetworkLoadBalancerObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               NetworkLoadBalancerObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

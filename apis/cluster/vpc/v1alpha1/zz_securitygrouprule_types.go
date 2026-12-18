@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SecurityGroupRuleInitParameters struct {
@@ -65,11 +65,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingRef *v1.Reference `json:"securityGroupBindingRef,omitempty" tf:"-"`
+	SecurityGroupBindingRef *v2.Reference `json:"securityGroupBindingRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingSelector *v1.Selector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
+	SecurityGroupBindingSelector *v2.Selector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
 
 	// (String). Target security group ID for this Security group rule.
 	// Target security group ID for this Security group rule.
@@ -78,11 +78,11 @@ type SecurityGroupRuleInitParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number). Maximum port number. Applicable for TCP and UDP protocols.
 	// Maximum port number. Applicable for TCP and UDP protocols.
@@ -198,11 +198,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingRef *v1.Reference `json:"securityGroupBindingRef,omitempty" tf:"-"`
+	SecurityGroupBindingRef *v2.Reference `json:"securityGroupBindingRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupBinding.
 	// +kubebuilder:validation:Optional
-	SecurityGroupBindingSelector *v1.Selector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
+	SecurityGroupBindingSelector *v2.Selector `json:"securityGroupBindingSelector,omitempty" tf:"-"`
 
 	// (String). Target security group ID for this Security group rule.
 	// Target security group ID for this Security group rule.
@@ -212,11 +212,11 @@ type SecurityGroupRuleParameters struct {
 
 	// Reference to a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.Reference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecurityGroup to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.Selector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// (Number). Maximum port number. Applicable for TCP and UDP protocols.
 	// Maximum port number. Applicable for TCP and UDP protocols.
@@ -236,8 +236,8 @@ type SecurityGroupRuleParameters struct {
 
 // SecurityGroupRuleSpec defines the desired state of SecurityGroupRule
 type SecurityGroupRuleSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SecurityGroupRuleParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SecurityGroupRuleParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -253,8 +253,8 @@ type SecurityGroupRuleSpec struct {
 
 // SecurityGroupRuleStatus defines the observed state of SecurityGroupRule.
 type SecurityGroupRuleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecurityGroupRuleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecurityGroupRuleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

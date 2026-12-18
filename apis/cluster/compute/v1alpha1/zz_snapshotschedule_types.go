@@ -24,7 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SchedulePolicyInitParameters struct {
@@ -76,11 +76,11 @@ type SnapshotScheduleInitParameters struct {
 
 	// References to Disk in compute to populate diskIds.
 	// +kubebuilder:validation:Optional
-	DiskIdsRefs []v1.Reference `json:"diskIdsRefs,omitempty" tf:"-"`
+	DiskIdsRefs []v2.Reference `json:"diskIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Disk in compute to populate diskIds.
 	// +kubebuilder:validation:Optional
-	DiskIdsSelector *v1.Selector `json:"diskIdsSelector,omitempty" tf:"-"`
+	DiskIdsSelector *v2.Selector `json:"diskIdsSelector,omitempty" tf:"-"`
 
 	// id is used.
 	// The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
@@ -89,11 +89,11 @@ type SnapshotScheduleInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -189,11 +189,11 @@ type SnapshotScheduleParameters struct {
 
 	// References to Disk in compute to populate diskIds.
 	// +kubebuilder:validation:Optional
-	DiskIdsRefs []v1.Reference `json:"diskIdsRefs,omitempty" tf:"-"`
+	DiskIdsRefs []v2.Reference `json:"diskIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Disk in compute to populate diskIds.
 	// +kubebuilder:validation:Optional
-	DiskIdsSelector *v1.Selector `json:"diskIdsSelector,omitempty" tf:"-"`
+	DiskIdsSelector *v2.Selector `json:"diskIdsSelector,omitempty" tf:"-"`
 
 	// id is used.
 	// The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
@@ -203,11 +203,11 @@ type SnapshotScheduleParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.Reference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.Reference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.Selector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.Selector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value label pairs which assigned to resource.
 	// A set of key/value label pairs which assigned to resource.
@@ -281,8 +281,8 @@ type SnapshotSpecParameters struct {
 
 // SnapshotScheduleSpec defines the desired state of SnapshotSchedule
 type SnapshotScheduleSpec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SnapshotScheduleParameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SnapshotScheduleParameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -298,8 +298,8 @@ type SnapshotScheduleSpec struct {
 
 // SnapshotScheduleStatus defines the observed state of SnapshotSchedule.
 type SnapshotScheduleStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SnapshotScheduleObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SnapshotScheduleObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

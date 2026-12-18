@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FolderIAMBindingInitParameters struct {
@@ -52,11 +51,11 @@ type FolderIAMBindingInitParameters struct {
 
 	// References to ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountsRef []v1.NamespacedReference `json:"serviceAccountsRef,omitempty" tf:"-"`
+	ServiceAccountsRef []v2.NamespacedReference `json:"serviceAccountsRef,omitempty" tf:"-"`
 
 	// Selector for a list of ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountsSelector *v1.NamespacedSelector `json:"serviceAccountsSelector,omitempty" tf:"-"`
+	ServiceAccountsSelector *v2.NamespacedSelector `json:"serviceAccountsSelector,omitempty" tf:"-"`
 
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
@@ -107,11 +106,11 @@ type FolderIAMBindingParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). An array of identities that will be granted the privilege in the role. Each entry can have one of the following values:
 	// An array of identities that will be granted the privilege in the `role`. Each entry can have one of the following values:
@@ -141,11 +140,11 @@ type FolderIAMBindingParameters struct {
 
 	// References to ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountsRef []v1.NamespacedReference `json:"serviceAccountsRef,omitempty" tf:"-"`
+	ServiceAccountsRef []v2.NamespacedReference `json:"serviceAccountsRef,omitempty" tf:"-"`
 
 	// Selector for a list of ServiceAccount to populate members.
 	// +kubebuilder:validation:Optional
-	ServiceAccountsSelector *v1.NamespacedSelector `json:"serviceAccountsSelector,omitempty" tf:"-"`
+	ServiceAccountsSelector *v2.NamespacedSelector `json:"serviceAccountsSelector,omitempty" tf:"-"`
 
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
@@ -172,8 +171,8 @@ type FolderIAMBindingSpec struct {
 
 // FolderIAMBindingStatus defines the observed state of FolderIAMBinding.
 type FolderIAMBindingStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FolderIAMBindingObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FolderIAMBindingObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

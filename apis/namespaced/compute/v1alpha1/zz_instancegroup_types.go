@@ -24,8 +24,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type AllocationPolicyInitParameters struct {
@@ -714,11 +713,11 @@ type InstanceGroupInitParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Health check specifications.
 	// Health check specifications.
@@ -760,11 +759,11 @@ type InstanceGroupInitParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.NamespacedReference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.NamespacedReference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.NamespacedSelector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.NamespacedSelector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value variables pairs to assign to the instance group.
 	// A set of key/value variables pairs to assign to the instance group.
@@ -889,11 +888,11 @@ type InstanceGroupParameters struct {
 
 	// Reference to a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDRef *v1.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
+	FolderIDRef *v2.NamespacedReference `json:"folderIdRef,omitempty" tf:"-"`
 
 	// Selector for a Folder in resourcemanager to populate folderId.
 	// +kubebuilder:validation:Optional
-	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
+	FolderIDSelector *v2.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Health check specifications.
 	// Health check specifications.
@@ -943,11 +942,11 @@ type InstanceGroupParameters struct {
 
 	// Reference to a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDRef *v1.NamespacedReference `json:"serviceAccountIdRef,omitempty" tf:"-"`
+	ServiceAccountIDRef *v2.NamespacedReference `json:"serviceAccountIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceAccount in iam to populate serviceAccountId.
 	// +kubebuilder:validation:Optional
-	ServiceAccountIDSelector *v1.NamespacedSelector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
+	ServiceAccountIDSelector *v2.NamespacedSelector `json:"serviceAccountIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). A set of key/value variables pairs to assign to the instance group.
 	// A set of key/value variables pairs to assign to the instance group.
@@ -1004,11 +1003,11 @@ type InstanceTemplateBootDiskInitParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for creating a disk alongside the instance.
 	// Parameters for creating a disk alongside the instance.
@@ -1065,11 +1064,11 @@ type InstanceTemplateBootDiskParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for creating a disk alongside the instance.
 	// Parameters for creating a disk alongside the instance.
@@ -1102,11 +1101,11 @@ type InstanceTemplateFilesystemInitParameters struct {
 
 	// Reference to a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDRef *v1.NamespacedReference `json:"filesystemIdRef,omitempty" tf:"-"`
+	FilesystemIDRef *v2.NamespacedReference `json:"filesystemIdRef,omitempty" tf:"-"`
 
 	// Selector for a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDSelector *v1.NamespacedSelector `json:"filesystemIdSelector,omitempty" tf:"-"`
+	FilesystemIDSelector *v2.NamespacedSelector `json:"filesystemIdSelector,omitempty" tf:"-"`
 
 	// (String). The access mode to the disk resource. By default a disk is attached in READ_WRITE mode.
 	// Mode of access to the filesystem that should be attached. By default, filesystem is attached in `READ_WRITE` mode.
@@ -1143,11 +1142,11 @@ type InstanceTemplateFilesystemParameters struct {
 
 	// Reference to a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDRef *v1.NamespacedReference `json:"filesystemIdRef,omitempty" tf:"-"`
+	FilesystemIDRef *v2.NamespacedReference `json:"filesystemIdRef,omitempty" tf:"-"`
 
 	// Selector for a Filesystem in compute to populate filesystemId.
 	// +kubebuilder:validation:Optional
-	FilesystemIDSelector *v1.NamespacedSelector `json:"filesystemIdSelector,omitempty" tf:"-"`
+	FilesystemIDSelector *v2.NamespacedSelector `json:"filesystemIdSelector,omitempty" tf:"-"`
 
 	// (String). The access mode to the disk resource. By default a disk is attached in READ_WRITE mode.
 	// Mode of access to the filesystem that should be attached. By default, filesystem is attached in `READ_WRITE` mode.
@@ -1376,11 +1375,11 @@ type InstanceTemplateNetworkInterfaceInitParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). Security group (SG) IDs for network interface.
 	// Security group (SG) `IDs` for network interface.
@@ -1390,11 +1389,11 @@ type InstanceTemplateNetworkInterfaceInitParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.NamespacedReference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.NamespacedReference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.NamespacedSelector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.NamespacedSelector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Set Of String). The ID of the subnets to attach this interface to.
 	// The ID of the subnets to attach this interface to.
@@ -1404,11 +1403,11 @@ type InstanceTemplateNetworkInterfaceInitParameters struct {
 
 	// References to Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsRefs []v1.NamespacedReference `json:"subnetIdsRefs,omitempty" tf:"-"`
+	SubnetIdsRefs []v2.NamespacedReference `json:"subnetIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsSelector *v1.NamespacedSelector `json:"subnetIdsSelector,omitempty" tf:"-"`
+	SubnetIdsSelector *v2.NamespacedSelector `json:"subnetIdsSelector,omitempty" tf:"-"`
 }
 
 type InstanceTemplateNetworkInterfaceObservation struct {
@@ -1519,11 +1518,11 @@ type InstanceTemplateNetworkInterfaceParameters struct {
 
 	// Reference to a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.NamespacedReference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a Network in vpc to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.NamespacedSelector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// (Set Of String). Security group (SG) IDs for network interface.
 	// Security group (SG) `IDs` for network interface.
@@ -1534,11 +1533,11 @@ type InstanceTemplateNetworkInterfaceParameters struct {
 
 	// References to SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsRefs []v1.NamespacedReference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
+	SecurityGroupIdsRefs []v2.NamespacedReference `json:"securityGroupIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityGroup in vpc to populate securityGroupIds.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIdsSelector *v1.NamespacedSelector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
+	SecurityGroupIdsSelector *v2.NamespacedSelector `json:"securityGroupIdsSelector,omitempty" tf:"-"`
 
 	// (Set Of String). The ID of the subnets to attach this interface to.
 	// The ID of the subnets to attach this interface to.
@@ -1549,11 +1548,11 @@ type InstanceTemplateNetworkInterfaceParameters struct {
 
 	// References to Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsRefs []v1.NamespacedReference `json:"subnetIdsRefs,omitempty" tf:"-"`
+	SubnetIdsRefs []v2.NamespacedReference `json:"subnetIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of Subnet in vpc to populate subnetIds.
 	// +kubebuilder:validation:Optional
-	SubnetIdsSelector *v1.NamespacedSelector `json:"subnetIdsSelector,omitempty" tf:"-"`
+	SubnetIdsSelector *v2.NamespacedSelector `json:"subnetIdsSelector,omitempty" tf:"-"`
 }
 
 type InstanceTemplateObservation struct {
@@ -1760,11 +1759,11 @@ type InstanceTemplatePlacementPolicyInitParameters struct {
 
 	// Reference to a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDRef *v1.NamespacedReference `json:"placementGroupIdRef,omitempty" tf:"-"`
+	PlacementGroupIDRef *v2.NamespacedReference `json:"placementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDSelector *v1.NamespacedSelector `json:"placementGroupIdSelector,omitempty" tf:"-"`
+	PlacementGroupIDSelector *v2.NamespacedSelector `json:"placementGroupIdSelector,omitempty" tf:"-"`
 }
 
 type InstanceTemplatePlacementPolicyObservation struct {
@@ -1784,11 +1783,11 @@ type InstanceTemplatePlacementPolicyParameters struct {
 
 	// Reference to a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDRef *v1.NamespacedReference `json:"placementGroupIdRef,omitempty" tf:"-"`
+	PlacementGroupIDRef *v2.NamespacedReference `json:"placementGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a PlacementGroup in compute to populate placementGroupId.
 	// +kubebuilder:validation:Optional
-	PlacementGroupIDSelector *v1.NamespacedSelector `json:"placementGroupIdSelector,omitempty" tf:"-"`
+	PlacementGroupIDSelector *v2.NamespacedSelector `json:"placementGroupIdSelector,omitempty" tf:"-"`
 }
 
 type InstanceTemplateResourcesInitParameters struct {
@@ -1887,11 +1886,11 @@ type InstanceTemplateSecondaryDiskInitParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for creating a disk alongside the instance.
 	// Parameters used for creating a disk alongside the instance.
@@ -1948,11 +1947,11 @@ type InstanceTemplateSecondaryDiskParameters struct {
 
 	// Reference to a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDRef *v1.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
+	DiskIDRef *v2.NamespacedReference `json:"diskIdRef,omitempty" tf:"-"`
 
 	// Selector for a Disk in compute to populate diskId.
 	// +kubebuilder:validation:Optional
-	DiskIDSelector *v1.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
+	DiskIDSelector *v2.NamespacedSelector `json:"diskIdSelector,omitempty" tf:"-"`
 
 	// [Block]. Parameters for creating a disk alongside the instance.
 	// Parameters used for creating a disk alongside the instance.
@@ -2729,8 +2728,8 @@ type InstanceGroupSpec struct {
 
 // InstanceGroupStatus defines the observed state of InstanceGroup.
 type InstanceGroupStatus struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceGroupObservation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceGroupObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
