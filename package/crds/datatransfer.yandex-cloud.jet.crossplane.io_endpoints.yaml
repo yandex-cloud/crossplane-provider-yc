@@ -1065,6 +1065,167 @@ spec:
                                       items:
                                         type: object
                                       type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
                                     jsonParser:
                                       description: |-
                                         [Block]. Parse data in json format
@@ -5228,6 +5389,167 @@ spec:
                                         [Block]. Parse Cloud Logging data. Empty struct
                                         Parse Cloud Logging data. Empty struct
                                       items:
+                                        type: object
+                                      type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     jsonParser:
@@ -6788,6 +7110,167 @@ spec:
                                       items:
                                         type: object
                                       type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
                                     jsonParser:
                                       description: |-
                                         [Block]. Parse data in json format
@@ -10953,6 +11436,167 @@ spec:
                                       items:
                                         type: object
                                       type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
                                     jsonParser:
                                       description: |-
                                         [Block]. Parse data in json format
@@ -12362,6 +13006,167 @@ spec:
                                         [Block]. Parse Cloud Logging data. Empty struct
                                         Parse Cloud Logging data. Empty struct
                                       items:
+                                        type: object
+                                      type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     jsonParser:
@@ -14647,6 +15452,167 @@ spec:
                                         [Block]. Parse Cloud Logging data. Empty struct
                                         Parse Cloud Logging data. Empty struct
                                       items:
+                                        type: object
+                                      type: array
+                                    confluentSchemaRegistryParser:
+                                      description: |-
+                                        [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+                                        Parse messages in Confluent wire format using schemas from a schema registry
+                                      items:
+                                        properties:
+                                          confluentSchemaRegistryConnection:
+                                            description: |-
+                                              compatible schema registry
+                                              Connection to a Confluent-compatible schema registry
+                                            items:
+                                              properties:
+                                                auth:
+                                                  description: |-
+                                                    [Block]. Authentication settings
+                                                    Schema Registry authentication config. Empty credentials mean no authentication
+                                                  items:
+                                                    properties:
+                                                      basic:
+                                                        description: |-
+                                                          [Block]. Authenticate with a user name and a password
+                                                          Authenticate with a user name and a password
+                                                        items:
+                                                          properties:
+                                                            password:
+                                                              description: |-
+                                                                [Block]. Password for database access.
+                                                                Password for user. Write-only: it is never returned, and an empty value on
+                                                                update keeps the stored one
+                                                              items:
+                                                                properties:
+                                                                  rawSecretRef:
+                                                                    description: |-
+                                                                      (String). Raw secret value
+                                                                      Raw secret value
+                                                                    properties:
+                                                                      key:
+                                                                        description: The
+                                                                          key to select.
+                                                                        type: string
+                                                                      name:
+                                                                        description: Name
+                                                                          of the secret.
+                                                                        type: string
+                                                                      namespace:
+                                                                        description: Namespace
+                                                                          of the secret.
+                                                                        type: string
+                                                                    required:
+                                                                    - key
+                                                                    - name
+                                                                    - namespace
+                                                                    type: object
+                                                                type: object
+                                                              type: array
+                                                            user:
+                                                              description: |-
+                                                                (String). User name
+                                                                User
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                      noAuth:
+                                                        description: |-
+                                                          [Block]. No authentication
+                                                          Connect to the schema registry without authentication
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                                schemaRegistryUrl:
+                                                  description: |-
+                                                    (String). Schema Registry api url
+                                                    Schema Registry api url
+                                                  type: string
+                                                tlsMode:
+                                                  description: |-
+                                                    [Block]. TLS settings for server connection. Disabled by default
+                                                    CA certificate of the Schema Registry server.
+                                                    TLS is turned on by the https scheme in schema_registry_url, not by this field.
+                                                    Without a certificate here the server certificate is not verified
+                                                  items:
+                                                    properties:
+                                                      disabled:
+                                                        description: |-
+                                                          [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                          Empty block designating that the connection is not secured, i.e. plaintext
+                                                          connection
+                                                        items:
+                                                          type: object
+                                                        type: array
+                                                      enabled:
+                                                        description: |-
+                                                          [Block]. TLS is used for the server connection
+                                                          TLS is used for the server connection
+                                                        items:
+                                                          properties:
+                                                            caCertificate:
+                                                              description: |-
+                                                                known CA
+                                                                CA certificate
+                                                                X.509 certificate of the certificate authority which issued the server's
+                                                                certificate, in PEM format. When CA certificate is specified, TLS is used to
+                                                                connect to the server. If CA certificate is empty, the server's certificate must
+                                                                be signed by a well-known CA
+                                                              type: string
+                                                          type: object
+                                                        type: array
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
+                                          isGenerateUpdates:
+                                            description: |-
+                                              (Bool). Produce update events instead of inserts
+                                              Produce update events instead of inserts
+                                            type: boolean
+                                          tableNamePolicy:
+                                            description: |-
+                                              like manner
+                                              Target table naming. If not set, table name is derived from the schema in
+                                              Debezium-like manner
+                                            items:
+                                              properties:
+                                                derived:
+                                                  description: |-
+                                                    [Block]. Derive the table name from the message schema
+                                                    Derive the table name from the message schema
+                                                  items:
+                                                    properties:
+                                                      json:
+                                                        description: |-
+                                                          (String). Naming for messages with JSON Schema
+                                                          Naming for messages with JSON Schema
+                                                        type: string
+                                                      protobuf:
+                                                        description: |-
+                                                          (String). Naming for messages with Protobuf schema
+                                                          Naming for messages with Protobuf schema
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                                manual:
+                                                  description: |-
+                                                    [Block]. Write all messages to the single table
+                                                    Write all messages to the single table
+                                                  items:
+                                                    properties:
+                                                      tableName:
+                                                        description: |-
+                                                          (String). Name of the table to write all messages to
+                                                          Name of the table to write all messages to
+                                                        type: string
+                                                    type: object
+                                                  type: array
+                                              type: object
+                                            type: array
                                         type: object
                                       type: array
                                     jsonParser:

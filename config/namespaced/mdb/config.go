@@ -24,6 +24,7 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/config"
 
+	"github.com/yandex-cloud/crossplane-provider-yc/config/common"
 	"github.com/yandex-cloud/crossplane-provider-yc/config/namespaced/iam"
 	"github.com/yandex-cloud/crossplane-provider-yc/config/namespaced/vpc"
 )
@@ -318,6 +319,7 @@ func Configure(p *config.Provider) {
 		}
 	})
 	p.AddResourceConfigurator("yandex_mdb_postgresql_cluster", func(r *config.Resource) {
+		common.ConfigurePostgreSQLPoolDiscard(r)
 		r.References["network_id"] = config.Reference{
 			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Network"),
 		}

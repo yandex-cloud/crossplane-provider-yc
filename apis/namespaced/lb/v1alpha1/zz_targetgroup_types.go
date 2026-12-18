@@ -48,7 +48,7 @@ type TargetGroupInitParameters struct {
 	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -97,7 +97,7 @@ type TargetGroupObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -147,7 +147,7 @@ type TargetGroupParameters struct {
 	FolderIDSelector *v1.NamespacedSelector `json:"folderIdSelector,omitempty" tf:"-"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`

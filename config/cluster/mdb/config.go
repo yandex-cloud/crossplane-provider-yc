@@ -26,6 +26,7 @@ import (
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config/cluster/iam"
 	"github.com/yandex-cloud/crossplane-provider-yc/config/cluster/vpc"
+	"github.com/yandex-cloud/crossplane-provider-yc/config/common"
 )
 
 const (
@@ -318,6 +319,7 @@ func Configure(p *config.Provider) {
 		}
 	})
 	p.AddResourceConfigurator("yandex_mdb_postgresql_cluster", func(r *config.Resource) {
+		common.ConfigurePostgreSQLPoolDiscard(r)
 		r.References["network_id"] = config.Reference{
 			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Network"),
 		}

@@ -739,8 +739,8 @@ type MongocfgInitParameters struct {
 	// A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
 	AuditLog []AuditLogInitParameters `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
 	// [Block].  A set of network settings (see the net option).
@@ -770,8 +770,8 @@ type MongocfgObservation struct {
 	// A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
 	AuditLog []AuditLogObservation `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
 	// [Block].  A set of network settings (see the net option).
@@ -802,8 +802,8 @@ type MongocfgParameters struct {
 	// +kubebuilder:validation:Optional
 	AuditLog []AuditLogParameters `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	// +kubebuilder:validation:Optional
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
@@ -874,8 +874,8 @@ type MongodInitParameters struct {
 	// A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
 	AuditLog []MongodAuditLogInitParameters `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
 	// [Block].  A set of network settings (see the net option).
@@ -944,8 +944,8 @@ type MongodObservation struct {
 	// A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
 	AuditLog []MongodAuditLogObservation `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
 	// [Block].  A set of network settings (see the net option).
@@ -1063,8 +1063,8 @@ type MongodParameters struct {
 	// +kubebuilder:validation:Optional
 	AuditLog []MongodAuditLogParameters `json:"auditLog,omitempty" tf:"audit_log,omitempty"`
 
-	// (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-	// Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+	// (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+	// Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
 	// +kubebuilder:validation:Optional
 	ChainingAllowed *bool `json:"chainingAllowed,omitempty" tf:"chaining_allowed,omitempty"`
 
@@ -1519,6 +1519,10 @@ type MongodbClusterInitParameters struct {
 	// Maintenance window settings of the MongoDB cluster.
 	MaintenanceWindow []MongodbClusterMaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MongodbClusterMaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
 	// (String). The resource name.
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -1627,6 +1631,102 @@ type MongodbClusterMaintenanceWindowParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type MongodbClusterMaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MongodbClusterMaintenanceWindowsSlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MongodbClusterMaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MongodbClusterMaintenanceWindowsSlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MongodbClusterMaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []MongodbClusterMaintenanceWindowsSlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
+type MongodbClusterMaintenanceWindowsSlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MongodbClusterMaintenanceWindowsSlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MongodbClusterMaintenanceWindowsSlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
+}
+
 type MongodbClusterObservation struct {
 
 	// [Block]. Configuration of the MongoDB subcluster.
@@ -1700,6 +1800,10 @@ type MongodbClusterObservation struct {
 	// [Block]. Maintenance window settings of the MongoDB cluster.
 	// Maintenance window settings of the MongoDB cluster.
 	MaintenanceWindow []MongodbClusterMaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MongodbClusterMaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -1837,6 +1941,11 @@ type MongodbClusterParameters struct {
 	// Maintenance window settings of the MongoDB cluster.
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []MongodbClusterMaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []MongodbClusterMaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.

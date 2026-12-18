@@ -644,6 +644,10 @@ type RedisClusterInitParameters struct {
 	// Maintenance window settings.
 	MaintenanceWindow []RedisClusterMaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []RedisClusterMaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
 	// (String). The resource name.
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -740,6 +744,102 @@ type RedisClusterMaintenanceWindowParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type RedisClusterMaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []RedisClusterMaintenanceWindowsSlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type RedisClusterMaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []RedisClusterMaintenanceWindowsSlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type RedisClusterMaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []RedisClusterMaintenanceWindowsSlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
+type RedisClusterMaintenanceWindowsSlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type RedisClusterMaintenanceWindowsSlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type RedisClusterMaintenanceWindowsSlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
+}
+
 type RedisClusterObservation struct {
 
 	// [Block]. Access policy to the Redis cluster.
@@ -805,6 +905,10 @@ type RedisClusterObservation struct {
 	// [Block]. Maintenance window settings.
 	// Maintenance window settings.
 	MaintenanceWindow []RedisClusterMaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []RedisClusterMaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -916,6 +1020,11 @@ type RedisClusterParameters struct {
 	// Maintenance window settings.
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []RedisClusterMaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []RedisClusterMaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.

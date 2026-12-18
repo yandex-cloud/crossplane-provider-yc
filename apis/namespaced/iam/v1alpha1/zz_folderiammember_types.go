@@ -30,12 +30,20 @@ import (
 
 type FolderIAMMemberInitParameters struct {
 
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
+
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
 	SleepAfter *float64 `json:"sleepAfter,omitempty" tf:"sleep_after,omitempty"`
 }
 
 type FolderIAMMemberObservation struct {
+
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
 
 	// (String). The ID of the folder to attach the policy to.
 	// The ID of the `folder` to attach the policy to.
@@ -68,6 +76,11 @@ type FolderIAMMemberObservation struct {
 }
 
 type FolderIAMMemberParameters struct {
+
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	// +kubebuilder:validation:Optional
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
 
 	// (String). The ID of the folder to attach the policy to.
 	// The ID of the `folder` to attach the policy to.

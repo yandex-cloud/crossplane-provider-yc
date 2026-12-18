@@ -1,0 +1,3 @@
+kind: Fixed
+body: Prevent Kubernetes clusters from acquiring conflicting single and list pod CIDR fields during late initialization.
+time: 2026-12-18T15:21:18+03:00

@@ -90,6 +90,10 @@ type ConfigZookeeperInitParameters struct {
 	// [Block]. Resources allocated to hosts of the Kafka subcluster.
 	// Resources allocated to hosts of the ZooKeeper subcluster.
 	Resources []ConfigZookeeperResourcesInitParameters `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for ZooKeeper hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type ConfigZookeeperObservation struct {
@@ -97,6 +101,10 @@ type ConfigZookeeperObservation struct {
 	// [Block]. Resources allocated to hosts of the Kafka subcluster.
 	// Resources allocated to hosts of the ZooKeeper subcluster.
 	Resources []ConfigZookeeperResourcesObservation `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for ZooKeeper hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type ConfigZookeeperParameters struct {
@@ -105,6 +113,11 @@ type ConfigZookeeperParameters struct {
 	// Resources allocated to hosts of the ZooKeeper subcluster.
 	// +kubebuilder:validation:Optional
 	Resources []ConfigZookeeperResourcesParameters `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for ZooKeeper hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// +kubebuilder:validation:Optional
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type ConfigZookeeperResourcesInitParameters struct {
@@ -464,6 +477,10 @@ type KafkaClusterInitParameters struct {
 	// Maintenance policy of the Kafka cluster.
 	MaintenanceWindow []KafkaClusterMaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []KafkaClusterMaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
 	// .
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -565,6 +582,41 @@ type KafkaClusterMaintenanceWindowParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type KafkaClusterMaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MaintenanceWindowsSlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type KafkaClusterMaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MaintenanceWindowsSlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type KafkaClusterMaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []MaintenanceWindowsSlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
 type KafkaClusterObservation struct {
 
 	// [Block]. Configuration of the Kafka cluster.
@@ -619,6 +671,10 @@ type KafkaClusterObservation struct {
 	// [Block]. Maintenance policy of the Kafka cluster.
 	// Maintenance policy of the Kafka cluster.
 	MaintenanceWindow []KafkaClusterMaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []KafkaClusterMaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// .
 	// The resource name.
@@ -707,6 +763,11 @@ type KafkaClusterParameters struct {
 	// Maintenance policy of the Kafka cluster.
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []KafkaClusterMaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []KafkaClusterMaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// .
 	// The resource name.
@@ -1187,6 +1248,10 @@ type KraftInitParameters struct {
 	// [Block]. Resources allocated to hosts of the Kafka subcluster.
 	// Resources allocated to hosts of the KRaft-controller subcluster.
 	Resources []KraftResourcesInitParameters `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type KraftObservation struct {
@@ -1194,6 +1259,10 @@ type KraftObservation struct {
 	// [Block]. Resources allocated to hosts of the Kafka subcluster.
 	// Resources allocated to hosts of the KRaft-controller subcluster.
 	Resources []KraftResourcesObservation `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type KraftParameters struct {
@@ -1202,6 +1271,11 @@ type KraftParameters struct {
 	// Resources allocated to hosts of the KRaft-controller subcluster.
 	// +kubebuilder:validation:Optional
 	Resources []KraftResourcesParameters `json:"resources,omitempty" tf:"resources,omitempty"`
+
+	// (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
+	// +kubebuilder:validation:Optional
+	ZoneIds []*string `json:"zoneIds,omitempty" tf:"zone_ids,omitempty"`
 }
 
 type KraftResourcesInitParameters struct {
@@ -1250,6 +1324,67 @@ type KraftResourcesParameters struct {
 	// The ID of the preset for computational resources available to a KRaft-controller host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-kafka/concepts).
 	// +kubebuilder:validation:Optional
 	ResourcePresetID *string `json:"resourcePresetId,omitempty" tf:"resource_preset_id,omitempty"`
+}
+
+type MaintenanceWindowsSlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MaintenanceWindowsSlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MaintenanceWindowsSlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
 }
 
 type RestAPIInitParameters struct {

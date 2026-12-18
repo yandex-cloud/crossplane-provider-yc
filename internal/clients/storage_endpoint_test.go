@@ -103,7 +103,10 @@ func TestTerraformSetupStorageEndpoint(t *testing.T) {
 				},
 			} {
 				t.Run(tc.name, func(t *testing.T) {
-					p := yandex.NewSDKProvider()
+					p, err := yandex.NewPluginSDKProvider()
+					if err != nil {
+						t.Fatal(err)
+					}
 					setup := TerraformSetupBuilder(t.Context(), "test", "yandex-cloud/yandex", "test", &config.Provider{TerraformProvider: p})
 					kube := fake.NewClientBuilder().WithScheme(s).WithObjects(tc.pc).
 						WithInterceptorFuncs(interceptor.Funcs{

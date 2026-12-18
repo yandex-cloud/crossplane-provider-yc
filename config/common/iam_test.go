@@ -31,7 +31,7 @@ func TestIAMExternalName(t *testing.T) {
 		wantErr string
 	}{
 		"provider ID is preferred": {
-			state:  map[string]any{"id": "provider/resource/id"},
+			state:  map[string]any{"id": "provider/resource/id", "cel_expression": "true"},
 			fields: []string{"resource_id", "role"},
 			want:   "provider/resource/id",
 		},
@@ -51,6 +51,16 @@ func TestIAMExternalName(t *testing.T) {
 			},
 			fields: []string{"resource_id", "role", "member"},
 			want:   "resource-id/viewer/serviceAccount:service-account-id",
+		},
+		"conditional membership includes the expression hash": {
+			state: map[string]any{
+				"folder_id":      "folder-id",
+				"role":           "viewer",
+				"member":         "serviceAccount:sa",
+				"cel_expression": "true",
+			},
+			fields: []string{"folder_id", "role", "member"},
+			want:   "folder-id/viewer/serviceAccount:sa/&b5bea41b6c623f7c",
 		},
 		"missing field is rejected": {
 			state: map[string]any{

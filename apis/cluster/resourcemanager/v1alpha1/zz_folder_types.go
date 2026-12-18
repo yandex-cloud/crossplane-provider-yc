@@ -38,7 +38,7 @@ type FolderInitParameters struct {
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -70,7 +70,7 @@ type FolderObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -100,7 +100,7 @@ type FolderParameters struct {
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	// (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-	// Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+	// Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`

@@ -249,6 +249,10 @@ type ClickhouseClusterInitParameters struct {
 	// [Block].
 	MaintenanceWindow []MaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
 	// (String). The resource name.
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -405,6 +409,10 @@ type ClickhouseClusterObservation struct {
 
 	// [Block].
 	MaintenanceWindow []MaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -576,6 +584,11 @@ type ClickhouseClusterParameters struct {
 	// [Block].
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []MaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []MaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The resource name.
 	// The resource name.
@@ -1883,7 +1896,7 @@ type HostInitParameters struct {
 	SubnetIDSelector *v1.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of the format schema.
-	// The type of the host to be deployed. Can be either `CLICKHOUSE` or `ZOOKEEPER`.
+	// The type of the host to be deployed. Can be `CLICKHOUSE`, `ZOOKEEPER`, or `KEEPER`. `ZOOKEEPER` is deprecated: it cannot be used for new clusters or added to clusters without coordinator hosts. To add a second host to a shard of a cluster without coordinator hosts, add `KEEPER` hosts.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String). The availability zone where resource is located. If it is not provided, the default provider zone will be used.
@@ -1910,7 +1923,7 @@ type HostObservation struct {
 	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
 
 	// (String). Type of the format schema.
-	// The type of the host to be deployed. Can be either `CLICKHOUSE` or `ZOOKEEPER`.
+	// The type of the host to be deployed. Can be `CLICKHOUSE`, `ZOOKEEPER`, or `KEEPER`. `ZOOKEEPER` is deprecated: it cannot be used for new clusters or added to clusters without coordinator hosts. To add a second host to a shard of a cluster without coordinator hosts, add `KEEPER` hosts.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String). The availability zone where resource is located. If it is not provided, the default provider zone will be used.
@@ -1945,7 +1958,7 @@ type HostParameters struct {
 	SubnetIDSelector *v1.NamespacedSelector `json:"subnetIdSelector,omitempty" tf:"-"`
 
 	// (String). Type of the format schema.
-	// The type of the host to be deployed. Can be either `CLICKHOUSE` or `ZOOKEEPER`.
+	// The type of the host to be deployed. Can be `CLICKHOUSE`, `ZOOKEEPER`, or `KEEPER`. `ZOOKEEPER` is deprecated: it cannot be used for new clusters or added to clusters without coordinator hosts. To add a second host to a shard of a cluster without coordinator hosts, add `KEEPER` hosts.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 
@@ -2239,6 +2252,41 @@ type MaintenanceWindowParameters struct {
 
 	// (String). Type of the format schema.
 	// Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
+type MaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []SlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of the format schema.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []SlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of the format schema.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []SlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of the format schema.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 }
@@ -3273,6 +3321,67 @@ type ShardResourcesParameters struct {
 	// The ID of the preset for computational resources available to a ClickHouse host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-clickhouse/concepts).
 	// +kubebuilder:validation:Optional
 	ResourcePresetID *string `json:"resourcePresetId,omitempty" tf:"resource_preset_id,omitempty"`
+}
+
+type SlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type SlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type SlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
 }
 
 type UserInitParameters struct {

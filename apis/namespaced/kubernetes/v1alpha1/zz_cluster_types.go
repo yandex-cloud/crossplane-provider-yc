@@ -65,9 +65,17 @@ type ClusterInitParameters struct {
 	// CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
 	ClusterIPv4Range *string `json:"clusterIpv4Range,omitempty" tf:"cluster_ipv4_range,omitempty"`
 
+	// only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	// CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	ClusterIPv4Ranges []*string `json:"clusterIpv4Ranges,omitempty" tf:"cluster_ipv4_ranges,omitempty"`
+
 	// (String). Identical to cluster_ipv4_range but for IPv6 protocol.
 	// Identical to `cluster_ipv4_range` but for IPv6 protocol.
 	ClusterIPv6Range *string `json:"clusterIpv6Range,omitempty" tf:"cluster_ipv6_range,omitempty"`
+
+	// (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+	// Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+	ClusterIPv6Ranges []*string `json:"clusterIpv6Ranges,omitempty" tf:"cluster_ipv6_ranges,omitempty"`
 
 	// (String). The resource description.
 	// The resource description.
@@ -179,9 +187,17 @@ type ClusterObservation struct {
 	// CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
 	ClusterIPv4Range *string `json:"clusterIpv4Range,omitempty" tf:"cluster_ipv4_range,omitempty"`
 
+	// only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	// CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	ClusterIPv4Ranges []*string `json:"clusterIpv4Ranges,omitempty" tf:"cluster_ipv4_ranges,omitempty"`
+
 	// (String). Identical to cluster_ipv4_range but for IPv6 protocol.
 	// Identical to `cluster_ipv4_range` but for IPv6 protocol.
 	ClusterIPv6Range *string `json:"clusterIpv6Range,omitempty" tf:"cluster_ipv6_range,omitempty"`
+
+	// (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+	// Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+	ClusterIPv6Ranges []*string `json:"clusterIpv6Ranges,omitempty" tf:"cluster_ipv6_ranges,omitempty"`
 
 	// Only) (String). The creation timestamp of the resource.
 	// The creation timestamp of the resource.
@@ -275,10 +291,20 @@ type ClusterParameters struct {
 	// +kubebuilder:validation:Optional
 	ClusterIPv4Range *string `json:"clusterIpv4Range,omitempty" tf:"cluster_ipv4_range,omitempty"`
 
+	// only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	// CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+	// +kubebuilder:validation:Optional
+	ClusterIPv4Ranges []*string `json:"clusterIpv4Ranges,omitempty" tf:"cluster_ipv4_ranges,omitempty"`
+
 	// (String). Identical to cluster_ipv4_range but for IPv6 protocol.
 	// Identical to `cluster_ipv4_range` but for IPv6 protocol.
 	// +kubebuilder:validation:Optional
 	ClusterIPv6Range *string `json:"clusterIpv6Range,omitempty" tf:"cluster_ipv6_range,omitempty"`
+
+	// (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+	// Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+	// +kubebuilder:validation:Optional
+	ClusterIPv6Ranges []*string `json:"clusterIpv6Ranges,omitempty" tf:"cluster_ipv6_ranges,omitempty"`
 
 	// (String). The resource description.
 	// The resource description.

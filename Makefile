@@ -31,11 +31,11 @@ export TERRAFORM_PROVIDER_HOST ?= terraform-mirror.yandexcloud.net/registry.terr
 export TERRAFORM_MIRROR_HOST ?= hashicorp-releases.yandexcloud.net
 export TERRAFORM_PROVIDER_SOURCE := yandex-cloud/yandex
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/yandex-cloud/terraform-provider-yandex
-export TERRAFORM_PROVIDER_VERSION := 0.229.0
+export TERRAFORM_PROVIDER_VERSION := 0.268.0
 export TERRAFORM_PROVIDER_DOWNLOAD_NAME := terraform-provider-yandex
 export TERRAFORM_PROVIDER_DOWNLOAD_URL_PREFIX := https://$(TERRAFORM_PROVIDER_HOST)/$(TERRAFORM_PROVIDER_SOURCE)
 export TERRAFORM_DOCS_PATH ?= docs/resources
-export TERRAFORM_NATIVE_PROVIDER_BINARY ?= terraform-provider-yandex_$(TERRAFORM_PROVIDER_VERSION)_x5
+export TERRAFORM_NATIVE_PROVIDER_BINARY ?= terraform-provider-yandex_v$(TERRAFORM_PROVIDER_VERSION)
 # the version of chainsaw to use
 export CHAINSAW_VERSION ?= 0.2.0
 export CROSSPLANE_CLI_CHANNEL ?= stable
@@ -67,7 +67,7 @@ NPROCS ?= 1
 # to half the number of CPU cores.
 GO_TEST_PARALLEL := $(shell echo $$(( $(NPROCS) / 2 )))
 
-GO_REQUIRED_VERSION ?= 1.26
+GO_REQUIRED_VERSION ?= 1.26.10
 GOLANGCILINT_VERSION ?= 2.13.1
 GO_STATIC_PACKAGES = $(GO_PROJECT)/cmd/provider $(GO_PROJECT)/cmd/generator
 GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)

@@ -1,6 +1,9 @@
 module github.com/yandex-cloud/crossplane-provider-yc
 
-go 1.26.7
+go 1.26.10
+
+// Terraform v0.268.0's tests need a client missing from the public Go SDK.
+replace github.com/yandex-cloud/go-sdk/v2/services/organizationmanager/v1/policy => ./third_party/organizationmanager-policy
 
 require (
 	dario.cat/mergo v1.0.2
@@ -9,11 +12,17 @@ require (
 	github.com/crossplane/upjet/v2 v2.4.2
 	github.com/ghodss/yaml v1.0.1-0.20190212211648-25d852aebe32
 	github.com/google/go-cmp v0.7.0
+	github.com/hashicorp/terraform-plugin-framework v1.15.0
 	github.com/hashicorp/terraform-plugin-go v0.28.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.37.0
+	github.com/mitchellh/go-homedir v1.1.0
 	github.com/pkg/errors v0.9.1
-	github.com/yandex-cloud/terraform-provider-yandex v0.229.0
-	google.golang.org/grpc v1.82.1
+	github.com/yandex-cloud/go-genproto v0.152.0
+	github.com/yandex-cloud/go-sdk/v2 v2.199.0
+	github.com/yandex-cloud/terraform-provider-yandex v0.268.0
+	golang.org/x/sync v0.24.0
+	google.golang.org/grpc v1.83.2
+	google.golang.org/protobuf v1.36.12
 	gopkg.in/alecthomas/kingpin.v2 v2.2.6
 	k8s.io/api v0.36.4
 	k8s.io/apiextensions-apiserver v0.36.4
@@ -95,7 +104,6 @@ require (
 	github.com/hashicorp/logutils v1.0.0 // indirect
 	github.com/hashicorp/terraform-exec v0.23.0 // indirect
 	github.com/hashicorp/terraform-json v0.25.0 // indirect
-	github.com/hashicorp/terraform-plugin-framework v1.15.0 // indirect
 	github.com/hashicorp/terraform-plugin-framework-timeouts v0.4.1 // indirect
 	github.com/hashicorp/terraform-plugin-framework-validators v0.10.0 // indirect
 	github.com/hashicorp/terraform-plugin-log v0.10.0 // indirect
@@ -114,7 +122,6 @@ require (
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/mitchellh/copystructure v1.2.0 // indirect
-	github.com/mitchellh/go-homedir v1.1.0 // indirect
 	github.com/mitchellh/go-ps v1.0.0 // indirect
 	github.com/mitchellh/go-testing-interface v1.14.1 // indirect
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
@@ -154,61 +161,7 @@ require (
 	github.com/wI2L/jsondiff v0.7.1 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
-	github.com/yandex-cloud/go-genproto v0.122.0 // indirect
-	github.com/yandex-cloud/go-sdk/services/airflow v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/apploadbalancer v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/audittrails v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/backup v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/billing v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/cdn v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/certificatemanager v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/clouddesktop v0.0.81 // indirect
-	github.com/yandex-cloud/go-sdk/services/cloudregistry v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/cloudrouter v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/compute v1.0.103 // indirect
-	github.com/yandex-cloud/go-sdk/services/connectionmanager v0.0.94 // indirect
-	github.com/yandex-cloud/go-sdk/services/containerregistry v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/datacatalog v0.0.54 // indirect
-	github.com/yandex-cloud/go-sdk/services/dataproc v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/datasphere v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/datatransfer v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/dns v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/gitlab v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/iot v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/k8s v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/k8s/marketplace v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/kms v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/loadbalancer v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/lockbox v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/logging v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/clickhouse v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/greenplum v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/kafka v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/mongodb v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/mysql v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/opensearch v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/postgresql v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/redis v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/mdb/spqr v0.0.88 // indirect
-	github.com/yandex-cloud/go-sdk/services/metastore v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/monitoring v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/organizationmanager v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/resourcemanager v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/apigateway v0.0.89 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/containers v0.0.87 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/eventrouter v0.0.89 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/functions v0.0.89 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/triggers v0.0.89 // indirect
-	github.com/yandex-cloud/go-sdk/services/serverless/workflows v0.0.89 // indirect
-	github.com/yandex-cloud/go-sdk/services/smartcaptcha v0.0.97 // indirect
-	github.com/yandex-cloud/go-sdk/services/smartwebsecurity v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/spark v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/storage v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/trino v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/vpc v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/ydb v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/services/ytsaurus v0.0.98 // indirect
-	github.com/yandex-cloud/go-sdk/v2 v2.177.0 // indirect
+	github.com/yandex-cloud/go-sdk/v2/services/organizationmanager/v1/policy v0.0.0 // indirect
 	github.com/yargevad/filepathx v1.0.0 // indirect
 	github.com/ydb-platform/terraform-provider-ydb v0.0.29 // indirect
 	github.com/ydb-platform/ydb-go-genproto v0.0.0-20250519101544-1f330d77b70f // indirect
@@ -227,7 +180,6 @@ require (
 	golang.org/x/mod v0.40.0 // indirect
 	golang.org/x/net v0.58.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
-	golang.org/x/sync v0.22.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/term v0.45.0 // indirect
 	golang.org/x/text v0.41.0 // indirect
@@ -235,10 +187,9 @@ require (
 	golang.org/x/tools v0.49.0 // indirect
 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
 	google.golang.org/appengine v1.6.8 // indirect
-	google.golang.org/genproto v0.0.0-20251202230838-ff82c1b0f217 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260523011958-0a33c5d7ca68 // indirect
-	google.golang.org/protobuf v1.36.12-0.20260120151049-f2248ac996af // indirect
+	google.golang.org/genproto v0.0.0-20260128011058-8636f8732409 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20260803160001-6ac0973c030d // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20260803160001-6ac0973c030d // indirect
 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect

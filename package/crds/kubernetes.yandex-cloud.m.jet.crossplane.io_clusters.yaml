@@ -64,11 +64,25 @@ spec:
                       (String). CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                       CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                     type: string
+                  clusterIpv4Ranges:
+                    description: |-
+                      only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                      CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                    items:
+                      type: string
+                    type: array
                   clusterIpv6Range:
                     description: |-
                       (String). Identical to cluster_ipv4_range but for IPv6 protocol.
                       Identical to `cluster_ipv4_range` but for IPv6 protocol.
                     type: string
+                  clusterIpv6Ranges:
+                    description: |-
+                      (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+                      Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+                    items:
+                      type: string
+                    type: array
                   description:
                     description: |-
                       (String). The resource description.
@@ -1062,11 +1076,25 @@ spec:
                       (String). CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                       CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                     type: string
+                  clusterIpv4Ranges:
+                    description: |-
+                      only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                      CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                    items:
+                      type: string
+                    type: array
                   clusterIpv6Range:
                     description: |-
                       (String). Identical to cluster_ipv4_range but for IPv6 protocol.
                       Identical to `cluster_ipv4_range` but for IPv6 protocol.
                     type: string
+                  clusterIpv6Ranges:
+                    description: |-
+                      (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+                      Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+                    items:
+                      type: string
+                    type: array
                   description:
                     description: |-
                       (String). The resource description.
@@ -2115,11 +2143,25 @@ spec:
                       (String). CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                       CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets.
                     type: string
+                  clusterIpv4Ranges:
+                    description: |-
+                      only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                      CIDR blocks for allocating pod IPv4 addresses. Cannot be set together with `cluster_ipv4_range`. Updates are append-only: keep existing CIDRs and add new ones at the end. At most 8 CIDRs.
+                    items:
+                      type: string
+                    type: array
                   clusterIpv6Range:
                     description: |-
                       (String). Identical to cluster_ipv4_range but for IPv6 protocol.
                       Identical to `cluster_ipv4_range` but for IPv6 protocol.
                     type: string
+                  clusterIpv6Ranges:
+                    description: |-
+                      (List Of String). Identical to cluster_ipv4_ranges but for IPv6 protocol.
+                      Identical to `cluster_ipv4_ranges` but for IPv6 protocol.
+                    items:
+                      type: string
+                    type: array
                   createdAt:
                     description: |-
                       Only) (String). The creation timestamp of the resource.

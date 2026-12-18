@@ -141,6 +141,10 @@ type MySQLUserInitParameters struct {
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
 	Permission []MySQLUserPermissionInitParameters `json:"permission,omitempty" tf:"permission,omitempty"`
+
+	// [Block]. Connection Manager settings for the user.
+	// Connection Manager settings for the user.
+	UserConnectionManager []UserConnectionManagerInitParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 }
 
 type MySQLUserObservation struct {
@@ -157,8 +161,8 @@ type MySQLUserObservation struct {
 	// User's connection limits. If the attribute is not specified there will be no changes. Default value is `-1`. When these parameters are set to `-1`, backend default values will be actually used.
 	ConnectionLimits []MySQLUserConnectionLimitsObservation `json:"connectionLimits,omitempty" tf:"connection_limits,omitempty"`
 
-	// Only) (Map Of String). Connection Manager connection configuration. Filled in by the server automatically.
-	// Connection Manager connection configuration. Filled in by the server automatically.
+	// Only) (Map Of String). Connection Manager connection configuration. Populated from user_connection_manager.
+	// Connection Manager connection configuration. Populated from `user_connection_manager`.
 	// +mapType=granular
 	ConnectionManager map[string]*string `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
@@ -187,6 +191,10 @@ type MySQLUserObservation struct {
 	// [Block]. Set of permissions granted to the user.
 	// Set of permissions granted to the user.
 	Permission []MySQLUserPermissionObservation `json:"permission,omitempty" tf:"permission,omitempty"`
+
+	// [Block]. Connection Manager settings for the user.
+	// Connection Manager settings for the user.
+	UserConnectionManager []UserConnectionManagerObservation `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 }
 
 type MySQLUserParameters struct {
@@ -252,6 +260,11 @@ type MySQLUserParameters struct {
 	// Set of permissions granted to the user.
 	// +kubebuilder:validation:Optional
 	Permission []MySQLUserPermissionParameters `json:"permission,omitempty" tf:"permission,omitempty"`
+
+	// [Block]. Connection Manager settings for the user.
+	// Connection Manager settings for the user.
+	// +kubebuilder:validation:Optional
+	UserConnectionManager []UserConnectionManagerParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 }
 
 type MySQLUserPermissionInitParameters struct {
@@ -287,6 +300,45 @@ type MySQLUserPermissionParameters struct {
 	// List user's roles in the database. Allowed roles: `ALL`,`ALTER`,`ALTER_ROUTINE`,`CREATE`,`CREATE_ROUTINE`,`CREATE_TEMPORARY_TABLES`, `CREATE_VIEW`,`DELETE`,`DROP`,`EVENT`,`EXECUTE`,`INDEX`,`INSERT`,`LOCK_TABLES`,`SELECT`,`SHOW_VIEW`,`TRIGGER`,`UPDATE`,`REFERENCES`.
 	// +kubebuilder:validation:Optional
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
+}
+
+type UserConnectionManagerInitParameters struct {
+
+	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	ConnectionFolderID *string `json:"connectionFolderId,omitempty" tf:"connection_folder_id,omitempty"`
+
+	// (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	SecretFolderID *string `json:"secretFolderId,omitempty" tf:"secret_folder_id,omitempty"`
+}
+
+type UserConnectionManagerObservation struct {
+
+	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	ConnectionFolderID *string `json:"connectionFolderId,omitempty" tf:"connection_folder_id,omitempty"`
+
+	// Only) (String). ID of the connection manager connection for this user. Computed by the server.
+	// ID of the connection manager connection for this user. Computed by the server.
+	ConnectionID *string `json:"connectionId,omitempty" tf:"connection_id,omitempty"`
+
+	// (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	SecretFolderID *string `json:"secretFolderId,omitempty" tf:"secret_folder_id,omitempty"`
+}
+
+type UserConnectionManagerParameters struct {
+
+	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// +kubebuilder:validation:Optional
+	ConnectionFolderID *string `json:"connectionFolderId,omitempty" tf:"connection_folder_id,omitempty"`
+
+	// (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+	// +kubebuilder:validation:Optional
+	SecretFolderID *string `json:"secretFolderId,omitempty" tf:"secret_folder_id,omitempty"`
 }
 
 // MySQLUserSpec defines the desired state of MySQLUser

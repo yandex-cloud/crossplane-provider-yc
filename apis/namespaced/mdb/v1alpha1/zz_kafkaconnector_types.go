@@ -154,6 +154,70 @@ type ConnectorConfigIcebergSinkParameters struct {
 	TopicsRegex *string `json:"topicsRegex,omitempty" tf:"topics_regex,omitempty"`
 }
 
+type ConnectorConfigMirrorCheckpointInitParameters struct {
+
+	// (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+	// Consumer group names whose offsets are transferred, without regular expressions.
+	// +listType=set
+	Groups []*string `json:"groups,omitempty" tf:"groups,omitempty"`
+
+	// (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	// Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	OffsetSyncsTopicLocation *string `json:"offsetSyncsTopicLocation,omitempty" tf:"offset_syncs_topic_location,omitempty"`
+
+	// (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	// Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	ReplicationPolicy *string `json:"replicationPolicy,omitempty" tf:"replication_policy,omitempty"`
+
+	// (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	// Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	SourceConnectorName *string `json:"sourceConnectorName,omitempty" tf:"source_connector_name,omitempty"`
+}
+
+type ConnectorConfigMirrorCheckpointObservation struct {
+
+	// (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+	// Consumer group names whose offsets are transferred, without regular expressions.
+	// +listType=set
+	Groups []*string `json:"groups,omitempty" tf:"groups,omitempty"`
+
+	// (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	// Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	OffsetSyncsTopicLocation *string `json:"offsetSyncsTopicLocation,omitempty" tf:"offset_syncs_topic_location,omitempty"`
+
+	// (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	// Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	ReplicationPolicy *string `json:"replicationPolicy,omitempty" tf:"replication_policy,omitempty"`
+
+	// (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	// Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	SourceConnectorName *string `json:"sourceConnectorName,omitempty" tf:"source_connector_name,omitempty"`
+}
+
+type ConnectorConfigMirrorCheckpointParameters struct {
+
+	// (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+	// Consumer group names whose offsets are transferred, without regular expressions.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Groups []*string `json:"groups" tf:"groups,omitempty"`
+
+	// (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	// Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+	// +kubebuilder:validation:Optional
+	OffsetSyncsTopicLocation *string `json:"offsetSyncsTopicLocation,omitempty" tf:"offset_syncs_topic_location,omitempty"`
+
+	// (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	// Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+	// +kubebuilder:validation:Optional
+	ReplicationPolicy *string `json:"replicationPolicy,omitempty" tf:"replication_policy,omitempty"`
+
+	// (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	// Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+	// +kubebuilder:validation:Optional
+	SourceConnectorName *string `json:"sourceConnectorName" tf:"source_connector_name,omitempty"`
+}
+
 type ConnectorConfigMirrormakerInitParameters struct {
 
 	// (Number). Replication factor for topics created in target cluster.
@@ -329,8 +393,8 @@ type ControlConfigInitParameters struct {
 	// Consumer group ID prefix for control topic. Default: 'cg-control'
 	GroupIDPrefix *string `json:"groupIdPrefix,omitempty" tf:"group_id_prefix,omitempty"`
 
-	// (String). Prefix for transactional operations. Default: ''
-	// Prefix for transactional operations. Default: ''
+	// (String). Prefix for transactional operations. Default: ”
+	// Prefix for transactional operations. Default: ”
 	TransactionalPrefix *string `json:"transactionalPrefix,omitempty" tf:"transactional_prefix,omitempty"`
 }
 
@@ -352,8 +416,8 @@ type ControlConfigObservation struct {
 	// Consumer group ID prefix for control topic. Default: 'cg-control'
 	GroupIDPrefix *string `json:"groupIdPrefix,omitempty" tf:"group_id_prefix,omitempty"`
 
-	// (String). Prefix for transactional operations. Default: ''
-	// Prefix for transactional operations. Default: ''
+	// (String). Prefix for transactional operations. Default: ”
+	// Prefix for transactional operations. Default: ”
 	TransactionalPrefix *string `json:"transactionalPrefix,omitempty" tf:"transactional_prefix,omitempty"`
 }
 
@@ -379,8 +443,8 @@ type ControlConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	GroupIDPrefix *string `json:"groupIdPrefix,omitempty" tf:"group_id_prefix,omitempty"`
 
-	// (String). Prefix for transactional operations. Default: ''
-	// Prefix for transactional operations. Default: ''
+	// (String). Prefix for transactional operations. Default: ”
+	// Prefix for transactional operations. Default: ”
 	// +kubebuilder:validation:Optional
 	TransactionalPrefix *string `json:"transactionalPrefix,omitempty" tf:"transactional_prefix,omitempty"`
 }
@@ -575,6 +639,10 @@ type KafkaConnectorInitParameters struct {
 	// Settings for Iceberg Sink connector.
 	ConnectorConfigIcebergSink []ConnectorConfigIcebergSinkInitParameters `json:"connectorConfigIcebergSink,omitempty" tf:"connector_config_iceberg_sink,omitempty"`
 
+	// [Block]. Settings for MirrorCheckpoint connector.
+	// Settings for MirrorCheckpoint connector.
+	ConnectorConfigMirrorCheckpoint []ConnectorConfigMirrorCheckpointInitParameters `json:"connectorConfigMirrorCheckpoint,omitempty" tf:"connector_config_mirror_checkpoint,omitempty"`
+
 	// [Block]. Settings for MirrorMaker2 connector.
 	// Settings for MirrorMaker2 connector.
 	ConnectorConfigMirrormaker []ConnectorConfigMirrormakerInitParameters `json:"connectorConfigMirrormaker,omitempty" tf:"connector_config_mirrormaker,omitempty"`
@@ -606,6 +674,10 @@ type KafkaConnectorObservation struct {
 	// [Block]. Settings for Iceberg Sink connector.
 	// Settings for Iceberg Sink connector.
 	ConnectorConfigIcebergSink []ConnectorConfigIcebergSinkObservation `json:"connectorConfigIcebergSink,omitempty" tf:"connector_config_iceberg_sink,omitempty"`
+
+	// [Block]. Settings for MirrorCheckpoint connector.
+	// Settings for MirrorCheckpoint connector.
+	ConnectorConfigMirrorCheckpoint []ConnectorConfigMirrorCheckpointObservation `json:"connectorConfigMirrorCheckpoint,omitempty" tf:"connector_config_mirror_checkpoint,omitempty"`
 
 	// [Block]. Settings for MirrorMaker2 connector.
 	// Settings for MirrorMaker2 connector.
@@ -652,6 +724,11 @@ type KafkaConnectorParameters struct {
 	// Settings for Iceberg Sink connector.
 	// +kubebuilder:validation:Optional
 	ConnectorConfigIcebergSink []ConnectorConfigIcebergSinkParameters `json:"connectorConfigIcebergSink,omitempty" tf:"connector_config_iceberg_sink,omitempty"`
+
+	// [Block]. Settings for MirrorCheckpoint connector.
+	// Settings for MirrorCheckpoint connector.
+	// +kubebuilder:validation:Optional
+	ConnectorConfigMirrorCheckpoint []ConnectorConfigMirrorCheckpointParameters `json:"connectorConfigMirrorCheckpoint,omitempty" tf:"connector_config_mirror_checkpoint,omitempty"`
 
 	// [Block]. Settings for MirrorMaker2 connector.
 	// Settings for MirrorMaker2 connector.

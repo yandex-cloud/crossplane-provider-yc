@@ -138,7 +138,7 @@ type PostgresqlUserInitParameters struct {
 
 	// [Block]. Connection Manager settings for the user.
 	// Connection Manager settings for the user.
-	UserConnectionManager []UserConnectionManagerInitParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
+	UserConnectionManager []PostgresqlUserUserConnectionManagerInitParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 
 	// based authentication method for user.
 	// Possible values are USER_PASSWORD_ENCRYPTION_MD5 or USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256.
@@ -250,7 +250,7 @@ type PostgresqlUserObservation struct {
 
 	// [Block]. Connection Manager settings for the user.
 	// Connection Manager settings for the user.
-	UserConnectionManager []UserConnectionManagerObservation `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
+	UserConnectionManager []PostgresqlUserUserConnectionManagerObservation `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 
 	// based authentication method for user.
 	// Possible values are USER_PASSWORD_ENCRYPTION_MD5 or USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256.
@@ -385,7 +385,7 @@ type PostgresqlUserParameters struct {
 	// [Block]. Connection Manager settings for the user.
 	// Connection Manager settings for the user.
 	// +kubebuilder:validation:Optional
-	UserConnectionManager []UserConnectionManagerParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
+	UserConnectionManager []PostgresqlUserUserConnectionManagerParameters `json:"userConnectionManager,omitempty" tf:"user_connection_manager,omitempty"`
 
 	// based authentication method for user.
 	// Possible values are USER_PASSWORD_ENCRYPTION_MD5 or USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256.
@@ -419,7 +419,7 @@ type PostgresqlUserPermissionParameters struct {
 	DatabaseName *string `json:"databaseName" tf:"database_name,omitempty"`
 }
 
-type UserConnectionManagerInitParameters struct {
+type PostgresqlUserUserConnectionManagerInitParameters struct {
 
 	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
 	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
@@ -430,7 +430,7 @@ type UserConnectionManagerInitParameters struct {
 	SecretFolderID *string `json:"secretFolderId,omitempty" tf:"secret_folder_id,omitempty"`
 }
 
-type UserConnectionManagerObservation struct {
+type PostgresqlUserUserConnectionManagerObservation struct {
 
 	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
 	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
@@ -445,7 +445,7 @@ type UserConnectionManagerObservation struct {
 	SecretFolderID *string `json:"secretFolderId,omitempty" tf:"secret_folder_id,omitempty"`
 }
 
-type UserConnectionManagerParameters struct {
+type PostgresqlUserUserConnectionManagerParameters struct {
 
 	// (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
 	// ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.

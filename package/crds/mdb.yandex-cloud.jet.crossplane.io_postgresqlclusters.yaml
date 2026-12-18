@@ -229,9 +229,7 @@ spec:
                           items:
                             properties:
                               poolDiscard:
-                                description: |-
-                                  (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-                                  Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+                                description: Deprecated. Use poolerPoolDiscard instead.
                                 type: boolean
                               poolerPoolDiscard:
                                 description: |-
@@ -449,6 +447,11 @@ spec:
                             (Bool). Whether the host should get a public IP address.
                             Whether the host should get a public IP address.
                           type: boolean
+                        backupPriority:
+                          description: |-
+                            (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                            Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                          type: number
                         name:
                           description: |-
                             (String). The name of PostgreSQL cluster.
@@ -573,8 +576,8 @@ spec:
                     x-kubernetes-map-type: granular
                   maintenanceWindow:
                     description: |-
-                      [Block]. Maintenance policy of the PostgreSQL cluster.
-                      Maintenance policy of the PostgreSQL cluster.
+                      [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+                      Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
                     items:
                       properties:
                         day:
@@ -591,6 +594,47 @@ spec:
                           description: |-
                             (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array
@@ -1069,9 +1113,7 @@ spec:
                           items:
                             properties:
                               poolDiscard:
-                                description: |-
-                                  (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-                                  Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+                                description: Deprecated. Use poolerPoolDiscard instead.
                                 type: boolean
                               poolerPoolDiscard:
                                 description: |-
@@ -1289,6 +1331,11 @@ spec:
                             (Bool). Whether the host should get a public IP address.
                             Whether the host should get a public IP address.
                           type: boolean
+                        backupPriority:
+                          description: |-
+                            (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                            Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                          type: number
                         name:
                           description: |-
                             (String). The name of PostgreSQL cluster.
@@ -1413,8 +1460,8 @@ spec:
                     x-kubernetes-map-type: granular
                   maintenanceWindow:
                     description: |-
-                      [Block]. Maintenance policy of the PostgreSQL cluster.
-                      Maintenance policy of the PostgreSQL cluster.
+                      [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+                      Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
                     items:
                       properties:
                         day:
@@ -1431,6 +1478,47 @@ spec:
                           description: |-
                             (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array
@@ -2006,9 +2094,7 @@ spec:
                           items:
                             properties:
                               poolDiscard:
-                                description: |-
-                                  (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-                                  Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+                                description: Deprecated. Use poolerPoolDiscard instead.
                                 type: boolean
                               poolerPoolDiscard:
                                 description: |-
@@ -2160,6 +2246,11 @@ spec:
                             (Bool). Whether the host should get a public IP address.
                             Whether the host should get a public IP address.
                           type: boolean
+                        backupPriority:
+                          description: |-
+                            (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                            Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+                          type: number
                         fqdn:
                           description: |-
                             Only) (String). The fully qualified domain name of the host.
@@ -2228,8 +2319,8 @@ spec:
                     x-kubernetes-map-type: granular
                   maintenanceWindow:
                     description: |-
-                      [Block]. Maintenance policy of the PostgreSQL cluster.
-                      Maintenance policy of the PostgreSQL cluster.
+                      [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+                      Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
                     items:
                       properties:
                         day:
@@ -2246,6 +2337,47 @@ spec:
                           description: |-
                             (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array

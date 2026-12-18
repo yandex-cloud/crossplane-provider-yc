@@ -73,6 +73,11 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  celExpression:
+                    description: |-
+                      (String). CEL condition for the access binding. Changing the expression replaces the binding.
+                      CEL condition for the access binding. Changing the expression replaces the binding.
+                    type: string
                   cloudId:
                     description: |-
                       (String). The ID of the cloud to attach the policy to.
@@ -194,6 +199,11 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  celExpression:
+                    description: |-
+                      (String). CEL condition for the access binding. Changing the expression replaces the binding.
+                      CEL condition for the access binding. Changing the expression replaces the binding.
+                    type: string
                   sleepAfter:
                     description: |-
                       (Number). For test purposes, to compensate IAM operations delay
@@ -291,6 +301,11 @@ spec:
             properties:
               atProvider:
                 properties:
+                  celExpression:
+                    description: |-
+                      (String). CEL condition for the access binding. Changing the expression replaces the binding.
+                      CEL condition for the access binding. Changing the expression replaces the binding.
+                    type: string
                   cloudId:
                     description: |-
                       (String). The ID of the cloud to attach the policy to.

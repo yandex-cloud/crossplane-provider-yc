@@ -21,12 +21,14 @@ package config
 import (
 	// Note(ezgidemirel): we are importing this to embed provider schema document
 	_ "embed"
+	"fmt"
 
 	tjconfig "github.com/crossplane/upjet/v2/pkg/config"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	sdk "github.com/yandex-cloud/terraform-provider-yandex/yandex"
-	framework "github.com/yandex-cloud/terraform-provider-yandex/yandex-framework/provider"
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config/common"
+	"github.com/yandex-cloud/crossplane-provider-yc/internal/framework"
 
 	// Cluster-scoped configs
 	albCluster "github.com/yandex-cloud/crossplane-provider-yc/config/cluster/alb"
@@ -77,45 +79,7 @@ const (
 )
 
 var (
-	tfFrameworkIncludeList = []string{
-		"yandex_cm_certificate_iam_member$",
-		"yandex_compute_disk_iam_binding$",
-		"yandex_compute_disk_placement_group$",
-		"yandex_compute_filesystem$",
-		"yandex_compute_gpu_cluster$",
-
-		"yandex_container_registry$",
-		"yandex_container_repository$",
-
-		"yandex_datatransfer_endpoint$",
-		"yandex_datatransfer_transfer$",
-
-		"yandex_iam_service_account$",
-		"yandex_iam_service_account_iam_binding$",
-		"yandex_iam_service_account_iam_member$",
-
-		"yandex_kms_symmetric_key$",
-		"yandex_kms_symmetric_key_iam_binding$",
-
-		"yandex_lb_target_group$",
-
-		"yandex_mdb_mongodb_database$",
-		"yandex_mdb_mongodb_user$",
-		// "yandex_mdb_opensearch_cluster$",
-
-		"yandex_organizationmanager_group$",
-		"yandex_organizationmanager_group_iam_member$",
-		"yandex_organizationmanager_organization_iam_binding$",
-
-		"yandex_resourcemanager_cloud$",
-		"yandex_resourcemanager_cloud_iam_binding$",
-		"yandex_resourcemanager_cloud_iam_member$",
-		"yandex_resourcemanager_folder$",
-		"yandex_resourcemanager_folder_iam_binding$",
-		"yandex_resourcemanager_folder_iam_member$",
-
-		"yandex_vpc_security_group_rule$",
-	}
+	tfFrameworkIncludeList = framework.IncludeList()
 
 	tfSDKIncludeList = []string{
 		"yandex_mdb_mongodb_cluster$",
@@ -187,6 +151,16 @@ var (
 	}
 )
 
+// SDK service registration is static. Fail at startup if the schema is invalid,
+// just as Upjet does for missing resources in the include lists.
+func mustSDKProvider() *schema.Provider {
+	p, err := sdk.NewPluginSDKProvider()
+	if err != nil {
+		panic(fmt.Errorf("register Yandex Cloud Terraform SDK services: %w", err))
+	}
+	return p
+}
+
 // GetProvider returns provider configuration.
 func GetProvider() *tjconfig.Provider {
 	pc := tjconfig.NewProvider([]byte(providerSchema), resourcePrefix, modulePath, []byte(providerMetadata),
@@ -194,9 +168,9 @@ func GetProvider() *tjconfig.Provider {
 		tjconfig.WithRootGroup("yandex-cloud.jet.crossplane.io"),
 		tjconfig.WithFeaturesPackage("internal/features"),
 		tjconfig.WithDefaultResourceOptions(common.DefaultResourceOverrides(resourcemanagerCluster.FolderType)),
-		tjconfig.WithTerraformProvider(sdk.NewSDKProvider()),
+		tjconfig.WithTerraformProvider(mustSDKProvider()),
 		tjconfig.WithTerraformPluginSDKIncludeList(tfSDKIncludeList),
-		tjconfig.WithTerraformPluginFrameworkProvider(framework.NewFrameworkProvider()),
+		tjconfig.WithTerraformPluginFrameworkProvider(framework.Provider{}),
 		tjconfig.WithTerraformPluginFrameworkIncludeList(tfFrameworkIncludeList),
 		tjconfig.WithIncludeList(tfForkingIncludeList),
 	)
@@ -233,9 +207,9 @@ func GetProviderNamespaced() *tjconfig.Provider {
 		tjconfig.WithRootGroup("yandex-cloud.m.jet.crossplane.io"),
 		tjconfig.WithFeaturesPackage("internal/features"),
 		tjconfig.WithDefaultResourceOptions(common.DefaultResourceOverrides(resourcemanagerNamespaced.FolderType)),
-		tjconfig.WithTerraformProvider(sdk.NewSDKProvider()),
+		tjconfig.WithTerraformProvider(mustSDKProvider()),
 		tjconfig.WithTerraformPluginSDKIncludeList(tfSDKIncludeList),
-		tjconfig.WithTerraformPluginFrameworkProvider(framework.NewFrameworkProvider()),
+		tjconfig.WithTerraformPluginFrameworkProvider(framework.Provider{}),
 		tjconfig.WithTerraformPluginFrameworkIncludeList(tfFrameworkIncludeList),
 		tjconfig.WithIncludeList(tfForkingIncludeList),
 	)

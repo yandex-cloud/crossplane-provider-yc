@@ -88,6 +88,54 @@ type ConnectionLimitsParameters struct {
 	MaxUserConnections *float64 `json:"maxUserConnections,omitempty" tf:"max_user_connections,omitempty"`
 }
 
+type ConnectionManagerInitParameters struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
+type ConnectionManagerObservation struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
+type ConnectionManagerParameters struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// +kubebuilder:validation:Optional
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// +kubebuilder:validation:Optional
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
 type MySQLClusterAccessInitParameters struct {
 
 	// (Bool). Allow access for Yandex DataLens.
@@ -400,6 +448,10 @@ type MySQLClusterInitParameters struct {
 	// Time to start the daily backup, in the UTC.
 	BackupWindowStart []MySQLClusterBackupWindowStartInitParameters `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
 
+	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	ConnectionManager []ConnectionManagerInitParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
+
 	// [Block]. To manage databases, please switch to using a separate resource type yandex_mdb_mysql_databases.
 	// To manage databases, please switch to using a separate resource type `yandex_mdb_mysql_databases`.
 	Database []MySQLClusterDatabaseInitParameters `json:"database,omitempty" tf:"database,omitempty"`
@@ -455,8 +507,12 @@ type MySQLClusterInitParameters struct {
 	// Maintenance policy of the MySQL cluster.
 	MaintenanceWindow []MySQLClusterMaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
-	// (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-	// MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MySQLClusterMaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
+	// defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+	// MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
 	// +mapType=granular
 	MySQLConfig map[string]*string `json:"mysqlConfig,omitempty" tf:"mysql_config,omitempty"`
 
@@ -507,8 +563,8 @@ type MySQLClusterInitParameters struct {
 	// To manage users, please switch to using a separate resource type `yandex_mdb_mysql_user`.
 	User []MySQLClusterUserInitParameters `json:"user,omitempty" tf:"user,omitempty"`
 
-	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
@@ -560,6 +616,102 @@ type MySQLClusterMaintenanceWindowParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type MySQLClusterMaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MySQLClusterMaintenanceWindowsSlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MySQLClusterMaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []MySQLClusterMaintenanceWindowsSlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type MySQLClusterMaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []MySQLClusterMaintenanceWindowsSlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
+type MySQLClusterMaintenanceWindowsSlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MySQLClusterMaintenanceWindowsSlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type MySQLClusterMaintenanceWindowsSlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
+}
+
 type MySQLClusterObservation struct {
 
 	// [Block]. Access policy to the MySQL cluster.
@@ -579,6 +731,10 @@ type MySQLClusterObservation struct {
 	// [Block]. Time to start the daily backup, in the UTC.
 	// Time to start the daily backup, in the UTC.
 	BackupWindowStart []MySQLClusterBackupWindowStartObservation `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
+
+	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	ConnectionManager []ConnectionManagerObservation `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
 	// Only) (String). The creation timestamp of the resource.
 	// The creation timestamp of the resource.
@@ -637,8 +793,12 @@ type MySQLClusterObservation struct {
 	// Maintenance policy of the MySQL cluster.
 	MaintenanceWindow []MySQLClusterMaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
-	// (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-	// MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []MySQLClusterMaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
+	// defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+	// MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
 	// +mapType=granular
 	MySQLConfig map[string]*string `json:"mysqlConfig,omitempty" tf:"mysql_config,omitempty"`
 
@@ -675,8 +835,8 @@ type MySQLClusterObservation struct {
 	// To manage users, please switch to using a separate resource type `yandex_mdb_mysql_user`.
 	User []MySQLClusterUserObservation `json:"user,omitempty" tf:"user,omitempty"`
 
-	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
@@ -703,6 +863,11 @@ type MySQLClusterParameters struct {
 	// Time to start the daily backup, in the UTC.
 	// +kubebuilder:validation:Optional
 	BackupWindowStart []MySQLClusterBackupWindowStartParameters `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
+
+	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	// +kubebuilder:validation:Optional
+	ConnectionManager []ConnectionManagerParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
 	// [Block]. To manage databases, please switch to using a separate resource type yandex_mdb_mysql_databases.
 	// To manage databases, please switch to using a separate resource type `yandex_mdb_mysql_databases`.
@@ -770,8 +935,13 @@ type MySQLClusterParameters struct {
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []MySQLClusterMaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
 
-	// (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-	// MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []MySQLClusterMaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
+
+	// defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+	// MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	MySQLConfig map[string]*string `json:"mysqlConfig,omitempty" tf:"mysql_config,omitempty"`
@@ -830,15 +1000,15 @@ type MySQLClusterParameters struct {
 	// +kubebuilder:validation:Optional
 	User []MySQLClusterUserParameters `json:"user,omitempty" tf:"user,omitempty"`
 
-	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+	// (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+	// Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
 	// +kubebuilder:validation:Optional
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type MySQLClusterPerformanceDiagnosticsInitParameters struct {
 
-	// (Bool). Enable performance diagnostics.
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -853,7 +1023,7 @@ type MySQLClusterPerformanceDiagnosticsInitParameters struct {
 
 type MySQLClusterPerformanceDiagnosticsObservation struct {
 
-	// (Bool). Enable performance diagnostics.
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -868,7 +1038,7 @@ type MySQLClusterPerformanceDiagnosticsObservation struct {
 
 type MySQLClusterPerformanceDiagnosticsParameters struct {
 
-	// (Bool). Enable performance diagnostics.
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`

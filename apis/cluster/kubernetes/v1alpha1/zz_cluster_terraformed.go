@@ -132,6 +132,10 @@ func (tr *Cluster) LateInitialize(attrs []byte) (bool, error) {
 		return false, errors.Wrap(err, "failed to unmarshal Terraform state parameters for late-initialization")
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
+	opts = append(opts, resource.WithNameFilter("ClusterIPv4Range"))
+	opts = append(opts, resource.WithNameFilter("ClusterIPv4Ranges"))
+	opts = append(opts, resource.WithNameFilter("ClusterIPv6Range"))
+	opts = append(opts, resource.WithNameFilter("ClusterIPv6Ranges"))
 
 	li := resource.NewGenericLateInitializer(opts...)
 	return li.LateInitialize(&tr.Spec.ForProvider, params)

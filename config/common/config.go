@@ -69,6 +69,13 @@ func DefaultResourceOverrides(folderAPIPath string) config.ResourceOption {
 		}
 		defaultFolderIDFn(r, folderAPIPath)
 
+		// MDB may return a different representation after a schedule changes.
+		// The two forms are mutually exclusive in the desired configuration.
+		fields := r.TerraformResource.Schema
+		if fields["maintenance_window"] != nil && fields["maintenance_windows"] != nil {
+			r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "maintenance_window", "maintenance_windows")
+		}
+
 		if s, ok := r.TerraformResource.Schema["labels"]; ok && s.Type == schema.TypeMap {
 			r.InitializerFns = append(r.InitializerFns, func(client client.Client) managed.Initializer {
 				return NewLabeller(client, "labels")

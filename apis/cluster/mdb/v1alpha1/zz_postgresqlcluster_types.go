@@ -62,6 +62,54 @@ type ConfigBackupWindowStartParameters struct {
 	Minutes *float64 `json:"minutes,omitempty" tf:"minutes,omitempty"`
 }
 
+type ConfigConnectionManagerInitParameters struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
+type ConfigConnectionManagerObservation struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
+type ConfigConnectionManagerParameters struct {
+
+	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+	// +kubebuilder:validation:Optional
+	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
+
+	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+	// +kubebuilder:validation:Optional
+	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
+}
+
 type ConfigDiskSizeAutoscalingInitParameters struct {
 
 	// (Number). The overall maximum for disk size that limit all autoscaling iterations. See the documentation for details.
@@ -219,54 +267,6 @@ type ConfigResourcesParameters struct {
 	ResourcePresetID *string `json:"resourcePresetId" tf:"resource_preset_id,omitempty"`
 }
 
-type ConnectionManagerInitParameters struct {
-
-	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
-
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-
-	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
-}
-
-type ConnectionManagerObservation struct {
-
-	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
-
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-
-	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
-}
-
-type ConnectionManagerParameters struct {
-
-	// (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
-	// +kubebuilder:validation:Optional
-	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
-
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
-	// +kubebuilder:validation:Optional
-	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
-
-	// (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	// ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
-	// +kubebuilder:validation:Optional
-	SecretsFolderID *string `json:"secretsFolderId,omitempty" tf:"secrets_folder_id,omitempty"`
-}
-
 type ExtensionInitParameters struct {
 
 	// (String). The name of PostgreSQL cluster.
@@ -326,8 +326,7 @@ type ManagedRepackParameters struct {
 
 type PoolerConfigInitParameters struct {
 
-	// (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-	// Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+	// Deprecated. Use poolerPoolDiscard instead.
 	PoolDiscard *bool `json:"poolDiscard,omitempty" tf:"pool_discard,omitempty"`
 
 	// (String). Setting pool_discard parameter in Odyssey. One of:
@@ -344,8 +343,7 @@ type PoolerConfigInitParameters struct {
 
 type PoolerConfigObservation struct {
 
-	// (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-	// Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+	// Deprecated. Use poolerPoolDiscard instead.
 	PoolDiscard *bool `json:"poolDiscard,omitempty" tf:"pool_discard,omitempty"`
 
 	// (String). Setting pool_discard parameter in Odyssey. One of:
@@ -362,8 +360,7 @@ type PoolerConfigObservation struct {
 
 type PoolerConfigParameters struct {
 
-	// (Bool). Deprecated field. Setting pool_discard parameter in Odyssey.
-	// Deprecated field. Setting `pool_discard` [parameter in Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_discard).
+	// Deprecated. Use poolerPoolDiscard instead.
 	// +kubebuilder:validation:Optional
 	PoolDiscard *bool `json:"poolDiscard,omitempty" tf:"pool_discard,omitempty"`
 
@@ -471,7 +468,7 @@ type PostgresqlClusterConfigInitParameters struct {
 
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
-	ConnectionManager []ConnectionManagerInitParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
+	ConnectionManager []ConfigConnectionManagerInitParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
 	// [Block]. Cluster disk size autoscaling settings.
 	// Cluster disk size autoscaling settings.
@@ -519,7 +516,7 @@ type PostgresqlClusterConfigObservation struct {
 
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
-	ConnectionManager []ConnectionManagerObservation `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
+	ConnectionManager []ConfigConnectionManagerObservation `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
 	// [Block]. Cluster disk size autoscaling settings.
 	// Cluster disk size autoscaling settings.
@@ -571,7 +568,7 @@ type PostgresqlClusterConfigParameters struct {
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
 	// +kubebuilder:validation:Optional
-	ConnectionManager []ConnectionManagerParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
+	ConnectionManager []ConfigConnectionManagerParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
 
 	// [Block]. Cluster disk size autoscaling settings.
 	// Cluster disk size autoscaling settings.
@@ -703,6 +700,10 @@ type PostgresqlClusterHostInitParameters struct {
 	// Whether the host should get a public IP address.
 	AssignPublicIP *bool `json:"assignPublicIp,omitempty" tf:"assign_public_ip,omitempty"`
 
+	// (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	// Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	BackupPriority *float64 `json:"backupPriority,omitempty" tf:"backup_priority,omitempty"`
+
 	// (String). The name of PostgreSQL cluster.
 	// Host state name. It should be set for all hosts or unset for all hosts. This field can be used by another host, to select which host will be its replication source. Please see `replication_source_name` parameter.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -738,6 +739,10 @@ type PostgresqlClusterHostObservation struct {
 	// (Bool). Whether the host should get a public IP address.
 	// Whether the host should get a public IP address.
 	AssignPublicIP *bool `json:"assignPublicIp,omitempty" tf:"assign_public_ip,omitempty"`
+
+	// (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	// Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	BackupPriority *float64 `json:"backupPriority,omitempty" tf:"backup_priority,omitempty"`
 
 	// Only) (String). The fully qualified domain name of the host.
 	// The fully qualified domain name of the host.
@@ -778,6 +783,11 @@ type PostgresqlClusterHostParameters struct {
 	// Whether the host should get a public IP address.
 	// +kubebuilder:validation:Optional
 	AssignPublicIP *bool `json:"assignPublicIp,omitempty" tf:"assign_public_ip,omitempty"`
+
+	// (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	// Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
+	// +kubebuilder:validation:Optional
+	BackupPriority *float64 `json:"backupPriority,omitempty" tf:"backup_priority,omitempty"`
 
 	// (String). The name of PostgreSQL cluster.
 	// Host state name. It should be set for all hosts or unset for all hosts. This field can be used by another host, to select which host will be its replication source. Please see `replication_source_name` parameter.
@@ -871,9 +881,13 @@ type PostgresqlClusterInitParameters struct {
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
-	// [Block]. Maintenance policy of the PostgreSQL cluster.
-	// Maintenance policy of the PostgreSQL cluster.
+	// [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+	// Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
 	MaintenanceWindow []PostgresqlClusterMaintenanceWindowInitParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []PostgresqlClusterMaintenanceWindowsInitParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The name of PostgreSQL cluster.
 	// The name of PostgreSQL cluster.
@@ -963,6 +977,102 @@ type PostgresqlClusterMaintenanceWindowParameters struct {
 	Type *string `json:"type" tf:"type,omitempty"`
 }
 
+type PostgresqlClusterMaintenanceWindowsInitParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []PostgresqlClusterMaintenanceWindowsSlotInitParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type PostgresqlClusterMaintenanceWindowsObservation struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	Slot []PostgresqlClusterMaintenanceWindowsSlotObservation `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+}
+
+type PostgresqlClusterMaintenanceWindowsParameters struct {
+
+	// overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+	// +kubebuilder:validation:Optional
+	Slot []PostgresqlClusterMaintenanceWindowsSlotParameters `json:"slot,omitempty" tf:"slot,omitempty"`
+
+	// (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+	// ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+	// +kubebuilder:validation:Optional
+	Type *string `json:"type" tf:"type,omitempty"`
+}
+
+type PostgresqlClusterMaintenanceWindowsSlotInitParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type PostgresqlClusterMaintenanceWindowsSlotObservation struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	Day *string `json:"day,omitempty" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	Duration *string `json:"duration,omitempty" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	StartTime *string `json:"startTime,omitempty" tf:"start_time,omitempty"`
+}
+
+type PostgresqlClusterMaintenanceWindowsSlotParameters struct {
+
+	// (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+	// +kubebuilder:validation:Optional
+	AllowTemporaryUnavailability *bool `json:"allowTemporaryUnavailability,omitempty" tf:"allow_temporary_unavailability,omitempty"`
+
+	// (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+	// UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+	// +kubebuilder:validation:Optional
+	Day *string `json:"day" tf:"day,omitempty"`
+
+	// (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+	// +kubebuilder:validation:Optional
+	Duration *string `json:"duration" tf:"duration,omitempty"`
+
+	// (String). Start time in UTC, in HH:MM:00 format (minute precision).
+	// Start time in UTC, in HH:MM:00 format (minute precision).
+	// +kubebuilder:validation:Optional
+	StartTime *string `json:"startTime" tf:"start_time,omitempty"`
+}
+
 type PostgresqlClusterObservation struct {
 
 	// [Block]. Configuration of the PostgreSQL cluster.
@@ -1022,9 +1132,13 @@ type PostgresqlClusterObservation struct {
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
-	// [Block]. Maintenance policy of the PostgreSQL cluster.
-	// Maintenance policy of the PostgreSQL cluster.
+	// [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+	// Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
 	MaintenanceWindow []PostgresqlClusterMaintenanceWindowObservation `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	MaintenanceWindows []PostgresqlClusterMaintenanceWindowsObservation `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The name of PostgreSQL cluster.
 	// The name of PostgreSQL cluster.
@@ -1120,10 +1234,15 @@ type PostgresqlClusterParameters struct {
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
-	// [Block]. Maintenance policy of the PostgreSQL cluster.
-	// Maintenance policy of the PostgreSQL cluster.
+	// [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
+	// Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
 	// +kubebuilder:validation:Optional
 	MaintenanceWindow []PostgresqlClusterMaintenanceWindowParameters `json:"maintenanceWindow,omitempty" tf:"maintenance_window,omitempty"`
+
+	// [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+	// +kubebuilder:validation:Optional
+	MaintenanceWindows []PostgresqlClusterMaintenanceWindowsParameters `json:"maintenanceWindows,omitempty" tf:"maintenance_windows,omitempty"`
 
 	// (String). The name of PostgreSQL cluster.
 	// The name of PostgreSQL cluster.

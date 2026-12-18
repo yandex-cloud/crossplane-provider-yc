@@ -71,6 +71,62 @@ type AuditTrailsV1ParserObservation struct {
 type AuditTrailsV1ParserParameters struct {
 }
 
+type AuthBasicInitParameters struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	Password []AuthBasicPasswordInitParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type AuthBasicObservation struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	Password []AuthBasicPasswordParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type AuthBasicParameters struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	// +kubebuilder:validation:Optional
+	Password []AuthBasicPasswordParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	// +kubebuilder:validation:Optional
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type AuthBasicPasswordInitParameters struct {
+
+	// (String). Raw secret value
+	// Raw secret value
+	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+}
+
+type AuthBasicPasswordObservation struct {
+}
+
+type AuthBasicPasswordParameters struct {
+
+	// (String). Raw secret value
+	// Raw secret value
+	// +kubebuilder:validation:Optional
+	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+}
+
 type AuthInitParameters struct {
 
 	// [Block]. No authentication
@@ -235,6 +291,62 @@ type AuthenticationServiceAccountParameters struct {
 	// Service account ID for interaction with database
 	// +kubebuilder:validation:Optional
 	ServiceAccountID *string `json:"serviceAccountId,omitempty" tf:"service_account_id,omitempty"`
+}
+
+type BasicInitParameters struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	Password []BasicPasswordInitParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type BasicObservation struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	Password []BasicPasswordParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type BasicParameters struct {
+
+	// [Block]. Password for database access.
+	// Password for user. Write-only: it is never returned, and an empty value on
+	// update keeps the stored one
+	// +kubebuilder:validation:Optional
+	Password []BasicPasswordParameters `json:"password,omitempty" tf:"password,omitempty"`
+
+	// (String). User name
+	// User
+	// +kubebuilder:validation:Optional
+	User *string `json:"user,omitempty" tf:"user,omitempty"`
+}
+
+type BasicPasswordInitParameters struct {
+
+	// (String). Raw secret value
+	// Raw secret value
+	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
+}
+
+type BasicPasswordObservation struct {
+}
+
+type BasicPasswordParameters struct {
+
+	// (String). Raw secret value
+	// Raw secret value
+	// +kubebuilder:validation:Optional
+	RawSecretRef *v1.SecretKeySelector `json:"rawSecretRef,omitempty" tf:"-"`
 }
 
 type ClickhouseSourceInitParameters struct {
@@ -674,6 +786,447 @@ type ColumnValueParameters struct {
 	// filename: yandex/cloud/datatransfer/v1/endpoint/common.proto
 	// +kubebuilder:validation:Optional
 	StringValue *string `json:"stringValue,omitempty" tf:"string_value,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionAuthInitParameters struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	Basic []BasicInitParameters `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	NoAuth []AuthNoAuthInitParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionAuthNoAuthInitParameters struct {
+}
+
+type ConfluentSchemaRegistryConnectionAuthNoAuthObservation struct {
+}
+
+type ConfluentSchemaRegistryConnectionAuthNoAuthParameters struct {
+}
+
+type ConfluentSchemaRegistryConnectionAuthObservation struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	Basic []BasicObservation `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	NoAuth []AuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionAuthParameters struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	// +kubebuilder:validation:Optional
+	Basic []BasicParameters `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	// +kubebuilder:validation:Optional
+	NoAuth []AuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionInitParameters struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	Auth []ConfluentSchemaRegistryConnectionAuthInitParameters `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	TLSMode []ConfluentSchemaRegistryConnectionTLSModeInitParameters `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionObservation struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	Auth []ConfluentSchemaRegistryConnectionAuthObservation `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	TLSMode []ConfluentSchemaRegistryConnectionTLSModeObservation `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionParameters struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	// +kubebuilder:validation:Optional
+	Auth []ConfluentSchemaRegistryConnectionAuthParameters `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	// +kubebuilder:validation:Optional
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	// +kubebuilder:validation:Optional
+	TLSMode []ConfluentSchemaRegistryConnectionTLSModeParameters `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeDisabledInitParameters struct {
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeDisabledObservation struct {
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeDisabledParameters struct {
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeEnabledInitParameters struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeEnabledObservation struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeEnabledParameters struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	// +kubebuilder:validation:Optional
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeInitParameters struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	Disabled []ConfluentSchemaRegistryConnectionTLSModeDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	Enabled []ConfluentSchemaRegistryConnectionTLSModeEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeObservation struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	Disabled []ConfluentSchemaRegistryConnectionTLSModeDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	Enabled []ConfluentSchemaRegistryConnectionTLSModeEnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryConnectionTLSModeParameters struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// +kubebuilder:validation:Optional
+	Disabled []ConfluentSchemaRegistryConnectionTLSModeDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	// +kubebuilder:validation:Optional
+	Enabled []ConfluentSchemaRegistryConnectionTLSModeEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthInitParameters struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	Basic []AuthBasicInitParameters `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	NoAuth []ConfluentSchemaRegistryConnectionAuthNoAuthInitParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthObservation struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	Basic []AuthBasicObservation `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	NoAuth []ConfluentSchemaRegistryConnectionAuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthParameters struct {
+
+	// [Block]. Authenticate with a user name and a password
+	// Authenticate with a user name and a password
+	// +kubebuilder:validation:Optional
+	Basic []AuthBasicParameters `json:"basic,omitempty" tf:"basic,omitempty"`
+
+	// [Block]. No authentication
+	// Connect to the schema registry without authentication
+	// +kubebuilder:validation:Optional
+	NoAuth []ConfluentSchemaRegistryConnectionAuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionInitParameters struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	Auth []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthInitParameters `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	TLSMode []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeInitParameters `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionObservation struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	Auth []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthObservation `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	TLSMode []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeObservation `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionParameters struct {
+
+	// [Block]. Authentication settings
+	// Schema Registry authentication config. Empty credentials mean no authentication
+	// +kubebuilder:validation:Optional
+	Auth []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionAuthParameters `json:"auth,omitempty" tf:"auth,omitempty"`
+
+	// (String). Schema Registry api url
+	// Schema Registry api url
+	// +kubebuilder:validation:Optional
+	SchemaRegistryURL *string `json:"schemaRegistryUrl,omitempty" tf:"schema_registry_url,omitempty"`
+
+	// [Block]. TLS settings for server connection. Disabled by default
+	// CA certificate of the Schema Registry server.
+	// TLS is turned on by the https scheme in schema_registry_url, not by this field.
+	// Without a certificate here the server certificate is not verified
+	// +kubebuilder:validation:Optional
+	TLSMode []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeParameters `json:"tlsMode,omitempty" tf:"tls_mode,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledInitParameters struct {
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledObservation struct {
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledParameters struct {
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledInitParameters struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledObservation struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledParameters struct {
+
+	// known CA
+	// CA certificate
+	// X.509 certificate of the certificate authority which issued the server's
+	// certificate, in PEM format. When CA certificate is specified, TLS is used to
+	// connect to the server. If CA certificate is empty, the server's certificate must
+	// be signed by a well-known CA
+	// +kubebuilder:validation:Optional
+	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeInitParameters struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	Disabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledInitParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	Enabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledInitParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeObservation struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	Disabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	Enabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledObservation `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeParameters struct {
+
+	// [Block]. Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// Empty block designating that the connection is not secured, i.e. plaintext
+	// connection
+	// +kubebuilder:validation:Optional
+	Disabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeDisabledParameters `json:"disabled,omitempty" tf:"disabled,omitempty"`
+
+	// [Block]. TLS is used for the server connection
+	// TLS is used for the server connection
+	// +kubebuilder:validation:Optional
+	Enabled []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionTLSModeEnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserInitParameters struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryConnectionInitParameters `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	TableNamePolicy []TableNamePolicyInitParameters `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserObservation struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryConnectionObservation `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	TableNamePolicy []TableNamePolicyObservation `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserParameters struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	// +kubebuilder:validation:Optional
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryConnectionParameters `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	// +kubebuilder:validation:Optional
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	// +kubebuilder:validation:Optional
+	TableNamePolicy []TableNamePolicyParameters `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserTableNamePolicyInitParameters struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	Derived []TableNamePolicyDerivedInitParameters `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	Manual []TableNamePolicyManualInitParameters `json:"manual,omitempty" tf:"manual,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserTableNamePolicyObservation struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	Derived []TableNamePolicyDerivedObservation `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	Manual []TableNamePolicyManualObservation `json:"manual,omitempty" tf:"manual,omitempty"`
+}
+
+type ConfluentSchemaRegistryParserTableNamePolicyParameters struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	// +kubebuilder:validation:Optional
+	Derived []TableNamePolicyDerivedParameters `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	// +kubebuilder:validation:Optional
+	Manual []TableNamePolicyManualParameters `json:"manual,omitempty" tf:"manual,omitempty"`
 }
 
 type ConnectionConnectionManagerConnectionInitParameters struct {
@@ -1729,6 +2282,41 @@ type DataSchemaParameters struct {
 	JSONFields *string `json:"jsonFields,omitempty" tf:"json_fields,omitempty"`
 }
 
+type DerivedInitParameters struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
+type DerivedObservation struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
+type DerivedParameters struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	// +kubebuilder:validation:Optional
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	// +kubebuilder:validation:Optional
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
 type DisabledInitParameters struct {
 }
 
@@ -2458,18 +3046,27 @@ type KafkaTargetAuthInitParameters struct {
 
 	// [Block]. No authentication
 	// No authentication
-	NoAuth []AuthNoAuthInitParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+	NoAuth []KafkaTargetAuthNoAuthInitParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
 
 	// [Block]. Authentication with SASL
 	// Authentication with SASL
 	Sasl []AuthSaslInitParameters `json:"sasl,omitempty" tf:"sasl,omitempty"`
 }
 
+type KafkaTargetAuthNoAuthInitParameters struct {
+}
+
+type KafkaTargetAuthNoAuthObservation struct {
+}
+
+type KafkaTargetAuthNoAuthParameters struct {
+}
+
 type KafkaTargetAuthObservation struct {
 
 	// [Block]. No authentication
 	// No authentication
-	NoAuth []AuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+	NoAuth []KafkaTargetAuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
 
 	// [Block]. Authentication with SASL
 	// Authentication with SASL
@@ -2481,7 +3078,7 @@ type KafkaTargetAuthParameters struct {
 	// [Block]. No authentication
 	// No authentication
 	// +kubebuilder:validation:Optional
-	NoAuth []AuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
+	NoAuth []KafkaTargetAuthNoAuthParameters `json:"noAuth,omitempty" tf:"no_auth,omitempty"`
 
 	// [Block]. Authentication with SASL
 	// Authentication with SASL
@@ -2807,6 +3404,28 @@ type ManagedYdsParameters struct {
 	// Stream to read
 	// +kubebuilder:validation:Optional
 	Stream *string `json:"stream,omitempty" tf:"stream,omitempty"`
+}
+
+type ManualInitParameters struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
+}
+
+type ManualObservation struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
+}
+
+type ManualParameters struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	// +kubebuilder:validation:Optional
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 }
 
 type MappingInitParameters struct {
@@ -4990,6 +5609,57 @@ type ParserCloudLoggingParserObservation struct {
 type ParserCloudLoggingParserParameters struct {
 }
 
+type ParserConfluentSchemaRegistryParserInitParameters struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionInitParameters `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	TableNamePolicy []ConfluentSchemaRegistryParserTableNamePolicyInitParameters `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
+type ParserConfluentSchemaRegistryParserObservation struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionObservation `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	TableNamePolicy []ConfluentSchemaRegistryParserTableNamePolicyObservation `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
+type ParserConfluentSchemaRegistryParserParameters struct {
+
+	// compatible schema registry
+	// Connection to a Confluent-compatible schema registry
+	// +kubebuilder:validation:Optional
+	ConfluentSchemaRegistryConnection []ConfluentSchemaRegistryParserConfluentSchemaRegistryConnectionParameters `json:"confluentSchemaRegistryConnection,omitempty" tf:"confluent_schema_registry_connection,omitempty"`
+
+	// (Bool). Produce update events instead of inserts
+	// Produce update events instead of inserts
+	// +kubebuilder:validation:Optional
+	IsGenerateUpdates *bool `json:"isGenerateUpdates,omitempty" tf:"is_generate_updates,omitempty"`
+
+	// like manner
+	// Target table naming. If not set, table name is derived from the schema in
+	// Debezium-like manner
+	// +kubebuilder:validation:Optional
+	TableNamePolicy []ConfluentSchemaRegistryParserTableNamePolicyParameters `json:"tableNamePolicy,omitempty" tf:"table_name_policy,omitempty"`
+}
+
 type ParserInitParameters struct {
 
 	// [Block]. Parse Audit Trails data. Empty struct
@@ -4999,6 +5669,10 @@ type ParserInitParameters struct {
 	// [Block]. Parse Cloud Logging data. Empty struct
 	// Parse Cloud Logging data. Empty struct
 	CloudLoggingParser []CloudLoggingParserInitParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
+
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	ConfluentSchemaRegistryParser []ConfluentSchemaRegistryParserInitParameters `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
 
 	// [Block]. Parse data in json format
 	// Parse data in json format
@@ -5080,6 +5754,10 @@ type ParserObservation struct {
 	// Parse Cloud Logging data. Empty struct
 	CloudLoggingParser []CloudLoggingParserParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
 
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	ConfluentSchemaRegistryParser []ConfluentSchemaRegistryParserObservation `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
+
 	// [Block]. Parse data in json format
 	// Parse data in json format
 	JSONParser []JSONParserObservation `json:"jsonParser,omitempty" tf:"json_parser,omitempty"`
@@ -5100,6 +5778,11 @@ type ParserParameters struct {
 	// Parse Cloud Logging data. Empty struct
 	// +kubebuilder:validation:Optional
 	CloudLoggingParser []CloudLoggingParserParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
+
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	// +kubebuilder:validation:Optional
+	ConfluentSchemaRegistryParser []ConfluentSchemaRegistryParserParameters `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
 
 	// [Block]. Parse data in json format
 	// Parse data in json format
@@ -7433,6 +8116,98 @@ type TLSModeParameters struct {
 	Enabled []EnabledParameters `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
+type TableNamePolicyDerivedInitParameters struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
+type TableNamePolicyDerivedObservation struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
+type TableNamePolicyDerivedParameters struct {
+
+	// (String). Naming for messages with JSON Schema
+	// Naming for messages with JSON Schema
+	// +kubebuilder:validation:Optional
+	JSON *string `json:"json,omitempty" tf:"json,omitempty"`
+
+	// (String). Naming for messages with Protobuf schema
+	// Naming for messages with Protobuf schema
+	// +kubebuilder:validation:Optional
+	Protobuf *string `json:"protobuf,omitempty" tf:"protobuf,omitempty"`
+}
+
+type TableNamePolicyInitParameters struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	Derived []DerivedInitParameters `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	Manual []ManualInitParameters `json:"manual,omitempty" tf:"manual,omitempty"`
+}
+
+type TableNamePolicyManualInitParameters struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
+}
+
+type TableNamePolicyManualObservation struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
+}
+
+type TableNamePolicyManualParameters struct {
+
+	// (String). Name of the table to write all messages to
+	// Name of the table to write all messages to
+	// +kubebuilder:validation:Optional
+	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
+}
+
+type TableNamePolicyObservation struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	Derived []DerivedObservation `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	Manual []ManualObservation `json:"manual,omitempty" tf:"manual,omitempty"`
+}
+
+type TableNamePolicyParameters struct {
+
+	// [Block]. Derive the table name from the message schema
+	// Derive the table name from the message schema
+	// +kubebuilder:validation:Optional
+	Derived []DerivedParameters `json:"derived,omitempty" tf:"derived,omitempty"`
+
+	// [Block]. Write all messages to the single table
+	// Write all messages to the single table
+	// +kubebuilder:validation:Optional
+	Manual []ManualParameters `json:"manual,omitempty" tf:"manual,omitempty"`
+}
+
 type TimeoutsInitParameters struct {
 
 	// (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -9013,6 +9788,10 @@ type YdsSourceParserInitParameters struct {
 	// Parse Cloud Logging data. Empty struct
 	CloudLoggingParser []ParserCloudLoggingParserInitParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
 
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	ConfluentSchemaRegistryParser []ParserConfluentSchemaRegistryParserInitParameters `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
+
 	// [Block]. Parse data in json format
 	// Parse data in json format
 	JSONParser []ParserJSONParserInitParameters `json:"jsonParser,omitempty" tf:"json_parser,omitempty"`
@@ -9031,6 +9810,10 @@ type YdsSourceParserObservation struct {
 	// [Block]. Parse Cloud Logging data. Empty struct
 	// Parse Cloud Logging data. Empty struct
 	CloudLoggingParser []ParserCloudLoggingParserParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
+
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	ConfluentSchemaRegistryParser []ParserConfluentSchemaRegistryParserObservation `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
 
 	// [Block]. Parse data in json format
 	// Parse data in json format
@@ -9052,6 +9835,11 @@ type YdsSourceParserParameters struct {
 	// Parse Cloud Logging data. Empty struct
 	// +kubebuilder:validation:Optional
 	CloudLoggingParser []ParserCloudLoggingParserParameters `json:"cloudLoggingParser,omitempty" tf:"cloud_logging_parser,omitempty"`
+
+	// [Block]. Parse messages in Confluent wire format using schemas from a schema registry
+	// Parse messages in Confluent wire format using schemas from a schema registry
+	// +kubebuilder:validation:Optional
+	ConfluentSchemaRegistryParser []ParserConfluentSchemaRegistryParserParameters `json:"confluentSchemaRegistryParser,omitempty" tf:"confluent_schema_registry_parser,omitempty"`
 
 	// [Block]. Parse data in json format
 	// Parse data in json format

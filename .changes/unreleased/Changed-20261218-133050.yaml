@@ -1,0 +1,3 @@
+kind: Changed
+body: Upgrade the Yandex Cloud Terraform provider from v0.229.0 to v0.268.0.
+time: 2026-12-18T13:30:50+03:00

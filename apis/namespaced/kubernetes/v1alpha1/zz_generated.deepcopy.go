@@ -403,10 +403,32 @@ func (in *ClusterInitParameters) DeepCopyInto(out *ClusterInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ClusterIPv4Ranges != nil {
+		in, out := &in.ClusterIPv4Ranges, &out.ClusterIPv4Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.ClusterIPv6Range != nil {
 		in, out := &in.ClusterIPv6Range, &out.ClusterIPv6Range
 		*out = new(string)
 		**out = **in
+	}
+	if in.ClusterIPv6Ranges != nil {
+		in, out := &in.ClusterIPv6Ranges, &out.ClusterIPv6Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description
@@ -599,10 +621,32 @@ func (in *ClusterObservation) DeepCopyInto(out *ClusterObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ClusterIPv4Ranges != nil {
+		in, out := &in.ClusterIPv4Ranges, &out.ClusterIPv4Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.ClusterIPv6Range != nil {
 		in, out := &in.ClusterIPv6Range, &out.ClusterIPv6Range
 		*out = new(string)
 		**out = **in
+	}
+	if in.ClusterIPv6Ranges != nil {
+		in, out := &in.ClusterIPv6Ranges, &out.ClusterIPv6Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.CreatedAt != nil {
 		in, out := &in.CreatedAt, &out.CreatedAt
@@ -748,10 +792,32 @@ func (in *ClusterParameters) DeepCopyInto(out *ClusterParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ClusterIPv4Ranges != nil {
+		in, out := &in.ClusterIPv4Ranges, &out.ClusterIPv4Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.ClusterIPv6Range != nil {
 		in, out := &in.ClusterIPv6Range, &out.ClusterIPv6Range
 		*out = new(string)
 		**out = **in
+	}
+	if in.ClusterIPv6Ranges != nil {
+		in, out := &in.ClusterIPv6Ranges, &out.ClusterIPv6Ranges
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.Description != nil {
 		in, out := &in.Description, &out.Description

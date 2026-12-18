@@ -181,8 +181,8 @@ spec:
                                 type: string
                               transactionalPrefix:
                                 description: |-
-                                  (String). Prefix for transactional operations. Default: ''
-                                  Prefix for transactional operations. Default: ''
+                                  (String). Prefix for transactional operations. Default: ”
+                                  Prefix for transactional operations. Default: ”
                                 type: string
                             type: object
                           type: array
@@ -327,6 +327,37 @@ spec:
                           description: |-
                             (String). Regex pattern for topic names to be written to Iceberg tables.
                             Regex pattern for topic names to be written to Iceberg tables.
+                          type: string
+                      type: object
+                    type: array
+                  connectorConfigMirrorCheckpoint:
+                    description: |-
+                      [Block]. Settings for MirrorCheckpoint connector.
+                      Settings for MirrorCheckpoint connector.
+                    items:
+                      properties:
+                        groups:
+                          description: |-
+                            (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+                            Consumer group names whose offsets are transferred, without regular expressions.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        offsetSyncsTopicLocation:
+                          description: |-
+                            (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                            Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                          type: string
+                        replicationPolicy:
+                          description: |-
+                            (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                            Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                          type: string
+                        sourceConnectorName:
+                          description: |-
+                            (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+                            Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
                           type: string
                       type: object
                     type: array
@@ -742,8 +773,8 @@ spec:
                                 type: string
                               transactionalPrefix:
                                 description: |-
-                                  (String). Prefix for transactional operations. Default: ''
-                                  Prefix for transactional operations. Default: ''
+                                  (String). Prefix for transactional operations. Default: ”
+                                  Prefix for transactional operations. Default: ”
                                 type: string
                             type: object
                           type: array
@@ -888,6 +919,37 @@ spec:
                           description: |-
                             (String). Regex pattern for topic names to be written to Iceberg tables.
                             Regex pattern for topic names to be written to Iceberg tables.
+                          type: string
+                      type: object
+                    type: array
+                  connectorConfigMirrorCheckpoint:
+                    description: |-
+                      [Block]. Settings for MirrorCheckpoint connector.
+                      Settings for MirrorCheckpoint connector.
+                    items:
+                      properties:
+                        groups:
+                          description: |-
+                            (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+                            Consumer group names whose offsets are transferred, without regular expressions.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        offsetSyncsTopicLocation:
+                          description: |-
+                            (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                            Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                          type: string
+                        replicationPolicy:
+                          description: |-
+                            (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                            Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                          type: string
+                        sourceConnectorName:
+                          description: |-
+                            (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+                            Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
                           type: string
                       type: object
                     type: array
@@ -1278,8 +1340,8 @@ spec:
                                 type: string
                               transactionalPrefix:
                                 description: |-
-                                  (String). Prefix for transactional operations. Default: ''
-                                  Prefix for transactional operations. Default: ''
+                                  (String). Prefix for transactional operations. Default: ”
+                                  Prefix for transactional operations. Default: ”
                                 type: string
                             type: object
                           type: array
@@ -1410,6 +1472,37 @@ spec:
                           description: |-
                             (String). Regex pattern for topic names to be written to Iceberg tables.
                             Regex pattern for topic names to be written to Iceberg tables.
+                          type: string
+                      type: object
+                    type: array
+                  connectorConfigMirrorCheckpoint:
+                    description: |-
+                      [Block]. Settings for MirrorCheckpoint connector.
+                      Settings for MirrorCheckpoint connector.
+                    items:
+                      properties:
+                        groups:
+                          description: |-
+                            (Set Of String). Consumer group names whose offsets are transferred, without regular expressions.
+                            Consumer group names whose offsets are transferred, without regular expressions.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        offsetSyncsTopicLocation:
+                          description: |-
+                            (String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                            Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.
+                          type: string
+                        replicationPolicy:
+                          description: |-
+                            (String). Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                            Topic naming policy: DEFAULT adds the source alias, IDENTITY preserves names, REPLICATION_POLICY_UNSPECIFIED inherits the source settings captured at creation.
+                          type: string
+                        sourceConnectorName:
+                          description: |-
+                            (String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
+                            Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
                           type: string
                       type: object
                     type: array

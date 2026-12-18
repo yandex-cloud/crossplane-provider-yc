@@ -106,7 +106,10 @@ func TestTerraformSetupAsyncContext(t *testing.T) {
 			defer stopProvider()
 			reconcileCtx, endReconcile := context.WithTimeout(providerCtx, time.Minute)
 			defer endReconcile()
-			p := yandex.NewSDKProvider()
+			p, err := yandex.NewPluginSDKProvider()
+			if err != nil {
+				t.Fatal(err)
+			}
 			p.Schema["plaintext"].Default = true
 			setup := TerraformSetupBuilder(providerCtx, "test", "yandex-cloud/yandex", "test", &config.Provider{TerraformProvider: p})
 			kube := fake.NewClientBuilder().WithScheme(s).WithObjects(tc.pc).Build()
@@ -115,6 +118,12 @@ func TestTerraformSetupAsyncContext(t *testing.T) {
 				t.Fatal(err)
 			}
 			meta := ps.Meta.(*yandex.Config)
+			if p.Meta() != nil {
+				t.Fatal("setup stored per-reconciliation credentials on the shared SDK provider")
+			}
+			t.Run("Framework", func(t *testing.T) {
+				checkFrameworkSetup(t, ps)
+			})
 			endReconcile()
 			if err := meta.Context().Err(); err != nil {
 				t.Fatalf("saved provider context canceled after reconciliation: %v", err)

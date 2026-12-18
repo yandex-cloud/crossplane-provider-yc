@@ -268,6 +268,24 @@ spec:
                           type: array
                       type: object
                     type: array
+                  userConnectionManager:
+                    description: |-
+                      [Block]. Connection Manager settings for the user.
+                      Connection Manager settings for the user.
+                    items:
+                      properties:
+                        connectionFolderId:
+                          description: |-
+                            (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
+                        secretFolderId:
+                          description: |-
+                            (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
+                      type: object
+                    type: array
                 type: object
               initProvider:
                 description: |-
@@ -477,6 +495,24 @@ spec:
                           type: array
                       type: object
                     type: array
+                  userConnectionManager:
+                    description: |-
+                      [Block]. Connection Manager settings for the user.
+                      Connection Manager settings for the user.
+                    items:
+                      properties:
+                        connectionFolderId:
+                          description: |-
+                            (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
+                        secretFolderId:
+                          description: |-
+                            (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
+                      type: object
+                    type: array
                 type: object
               managementPolicies:
                 default:
@@ -616,8 +652,8 @@ spec:
                     additionalProperties:
                       type: string
                     description: |-
-                      Only) (Map Of String). Connection Manager connection configuration. Filled in by the server automatically.
-                      Connection Manager connection configuration. Filled in by the server automatically.
+                      Only) (Map Of String). Connection Manager connection configuration. Populated from user_connection_manager.
+                      Connection Manager connection configuration. Populated from `user_connection_manager`.
                     type: object
                     x-kubernetes-map-type: granular
                   generatePassword:
@@ -666,6 +702,29 @@ spec:
                           items:
                             type: string
                           type: array
+                      type: object
+                    type: array
+                  userConnectionManager:
+                    description: |-
+                      [Block]. Connection Manager settings for the user.
+                      Connection Manager settings for the user.
+                    items:
+                      properties:
+                        connectionFolderId:
+                          description: |-
+                            (String). ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the connection is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
+                        connectionId:
+                          description: |-
+                            Only) (String). ID of the connection manager connection for this user. Computed by the server.
+                            ID of the connection manager connection for this user. Computed by the server.
+                          type: string
+                        secretFolderId:
+                          description: |-
+                            (String). ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                            ID of the folder where the secret is created. Defaults to the cluster's folder if not specified. Cannot be changed after user creation.
+                          type: string
                       type: object
                     type: array
                 type: object

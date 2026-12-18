@@ -56,6 +56,10 @@ func Configure(p *config.Provider) {
 
 		r.ServerSideApplyMergeStrategies["master"] = common.SingletonMergeStrategy
 
+		// Terraform reports both forms of each pod CIDR, but they conflict in configuration.
+		r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields,
+			"cluster_ipv4_range", "cluster_ipv4_ranges", "cluster_ipv6_range", "cluster_ipv6_ranges")
+
 		r.UseAsync = true
 
 		// Add connection details function to extract cluster connection information

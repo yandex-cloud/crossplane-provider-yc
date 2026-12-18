@@ -132,6 +132,10 @@ func (tr *PostgresqlCluster) LateInitialize(attrs []byte) (bool, error) {
 		return false, errors.Wrap(err, "failed to unmarshal Terraform state parameters for late-initialization")
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
+	opts = append(opts, resource.WithNameFilter("Config.PoolerConfig.PoolDiscard"))
+	opts = append(opts, resource.WithNameFilter("Config.PoolerConfig.PoolerPoolDiscard"))
+	opts = append(opts, resource.WithNameFilter("MaintenanceWindow"))
+	opts = append(opts, resource.WithNameFilter("MaintenanceWindows"))
 
 	li := resource.NewGenericLateInitializer(opts...)
 	return li.LateInitialize(&tr.Spec.ForProvider, params)

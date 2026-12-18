@@ -74,7 +74,7 @@ spec:
                       type: string
                     description: |-
                       (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-                      Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+                      Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -136,7 +136,7 @@ spec:
                       type: string
                     description: |-
                       (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-                      Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+                      Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -263,7 +263,7 @@ spec:
                       type: string
                     description: |-
                       (Map Of String). Resource labels as key:value pairs. Maximum of 64 per resource.
-                      Resource labels as `` key:value `` pairs. Maximum of 64 per resource.
+                      Resource labels as “ key:value “ pairs. Maximum of 64 per resource.
                     type: object
                     x-kubernetes-map-type: granular
                   name:

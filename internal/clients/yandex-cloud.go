@@ -26,15 +26,19 @@ import (
 	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/config"
+	tjresource "github.com/crossplane/upjet/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	sdk "github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"github.com/pkg/errors"
+	"github.com/yandex-cloud/terraform-provider-yandex/yandex"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/utils/lru"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	clusterv1beta1 "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/v1beta1"
 	namespacedv1beta1 "github.com/yandex-cloud/crossplane-provider-yc/apis/namespaced/v1beta1"
+	"github.com/yandex-cloud/crossplane-provider-yc/internal/framework"
 )
 
 const (
@@ -68,6 +72,7 @@ const (
 // providerCtx must remain active until the provider shuts down, including while
 // asynchronous operations run after their originating reconciliation returns.
 func TerraformSetupBuilder(providerCtx context.Context, version, providerSource, providerVersion string, ujprovider *config.Provider) terraform.SetupFn {
+	clients := &frameworkClients{clients: lru.New(64)}
 	return func(ctx context.Context, client client.Client, mg resource.Managed) (terraform.Setup, error) {
 		ps := terraform.Setup{
 			Version: version,
@@ -173,23 +178,44 @@ func TerraformSetupBuilder(providerCtx context.Context, version, providerSource,
 			}
 		}
 
-		// The SDK provider saves StopContext in its metadata for legacy CRUD
-		// handlers. Async operations outlive this reconciliation, so that context
+		// Async operations outlive this reconciliation. The SDK's StopContext
 		// must follow provider shutdown instead of reconciliation cancellation.
-		configureCtx := context.WithValue(ctx, schema.StopContextKey, providerCtx)
-		diag := ujprovider.TerraformProvider.Configure(configureCtx, &sdk.ResourceConfig{
-			Config: ps.Configuration,
-		})
-		if diag != nil && diag.HasError() {
-			return ps, errors.Errorf("failed to configure the SDK provider: %v", diag)
+		meta, err := clients.configure(ctx, providerCtx, ujprovider, mg, ps.Configuration)
+		if err != nil {
+			return ps, err
 		}
-		ps.Meta = ujprovider.TerraformProvider.Meta()
-		// Configure the framework provider - this is done by upjet's framework external client
-		// We just need to set the FrameworkProvider and ensure Configuration is available
-		ps.FrameworkProvider = ujprovider.TerraformPluginFrameworkProvider
+		ps.Meta = meta
+		ps.FrameworkProvider = framework.Provider{SDKConfig: meta}
 
 		return ps, nil
 	}
+}
+
+func (c *frameworkClients) configure(ctx, providerCtx context.Context, provider *config.Provider, mg resource.Managed, conf terraform.ProviderConfiguration) (*yandex.Config, error) {
+	if tr, ok := mg.(tjresource.Terraformed); ok {
+		if r := provider.Resources[tr.GetTerraformResourceType()]; r != nil && r.TerraformPluginFrameworkResource != nil {
+			return c.get(ctx, providerCtx, frameworkSDKProvider(providerCtx, provider.TerraformProvider), conf)
+		}
+	}
+	return configureSDK(ctx, providerCtx, provider.TerraformProvider, conf)
+}
+
+func configureSDK(ctx, providerCtx context.Context, provider *schema.Provider, conf terraform.ProviderConfiguration) (*yandex.Config, error) {
+	// Configure writes metadata on the provider. Keep it local so concurrent
+	// reconciliations cannot pick up another ProviderConfig's credentials.
+	sdkProvider := *provider
+	ctx = context.WithValue(ctx, schema.StopContextKey, providerCtx)
+	if diag := sdkProvider.Configure(ctx, &sdk.ResourceConfig{Config: conf}); diag.HasError() {
+		return nil, errors.Errorf("failed to configure the SDK provider: %v", diag)
+	}
+	meta, ok := sdkProvider.Meta().(*yandex.Config)
+	if !ok {
+		return nil, errors.Errorf("unexpected Terraform SDK provider configuration %T", sdkProvider.Meta())
+	}
+	if meta.SDK != nil {
+		manageSDKLifetime(meta, providerCtx)
+	}
+	return meta, nil
 }
 
 // toSharedPCSpec converts cluster-scoped ProviderConfig to the shared namespaced spec type

@@ -117,6 +117,29 @@ spec:
                           type: number
                       type: object
                     type: array
+                  connectionManager:
+                    description: |-
+                      [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                      Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                    items:
+                      properties:
+                        connectionsFolderId:
+                          description: |-
+                            (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                          type: string
+                        enabled:
+                          description: |-
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                            Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                          type: boolean
+                        secretsFolderId:
+                          description: |-
+                            (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                          type: string
+                      type: object
+                    type: array
                   database:
                     description: |-
                       [Block]. To manage databases, please switch to using a separate resource type yandex_mdb_mysql_databases.
@@ -422,12 +445,53 @@ spec:
                           type: string
                       type: object
                     type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+                          type: string
+                      type: object
+                    type: array
                   mysqlConfig:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-                      MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+                      defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+                      MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -528,7 +592,7 @@ spec:
                       properties:
                         enabled:
                           description: |-
-                            (Bool). Enable performance diagnostics.
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
                             Enable performance diagnostics.
                           type: boolean
                         sessionsSamplingInterval:
@@ -771,8 +835,8 @@ spec:
                     type: array
                   version:
                     description: |-
-                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
                     type: string
                 type: object
               initProvider:
@@ -844,6 +908,29 @@ spec:
                             (Number). The minute at which backup will be started (UTC).
                             The minute at which backup will be started (UTC).
                           type: number
+                      type: object
+                    type: array
+                  connectionManager:
+                    description: |-
+                      [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                      Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                    items:
+                      properties:
+                        connectionsFolderId:
+                          description: |-
+                            (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                          type: string
+                        enabled:
+                          description: |-
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                            Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                          type: boolean
+                        secretsFolderId:
+                          description: |-
+                            (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                          type: string
                       type: object
                     type: array
                   database:
@@ -1151,12 +1238,53 @@ spec:
                           type: string
                       type: object
                     type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+                          type: string
+                      type: object
+                    type: array
                   mysqlConfig:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-                      MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+                      defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+                      MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -1257,7 +1385,7 @@ spec:
                       properties:
                         enabled:
                           description: |-
-                            (Bool). Enable performance diagnostics.
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
                             Enable performance diagnostics.
                           type: boolean
                         sessionsSamplingInterval:
@@ -1502,8 +1630,8 @@ spec:
                     type: array
                   version:
                     description: |-
-                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
                     type: string
                 type: object
               managementPolicies:
@@ -1646,6 +1774,29 @@ spec:
                             (Number). The minute at which backup will be started (UTC).
                             The minute at which backup will be started (UTC).
                           type: number
+                      type: object
+                    type: array
+                  connectionManager:
+                    description: |-
+                      [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                      Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                    items:
+                      properties:
+                        connectionsFolderId:
+                          description: |-
+                            (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
+                          type: string
+                        enabled:
+                          description: |-
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
+                            Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                          type: boolean
+                        secretsFolderId:
+                          description: |-
+                            (String). ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                            ID of the folder where connection secrets are created. Defaults to the cluster's folder if not specified.
+                          type: string
                       type: object
                     type: array
                   createdAt:
@@ -1814,12 +1965,53 @@ spec:
                           type: string
                       type: object
                     type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of the week (in DDD format). Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of maintenance window. Can be either ANYTIME or WEEKLY. A day and hour of window need to be specified with weekly window.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+                          type: string
+                      type: object
+                    type: array
                   mysqlConfig:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map Of String). MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the API proto specifications.
-                      MySQL cluster configuration. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
+                      defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the API proto specifications.
+                      MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -1840,7 +2032,7 @@ spec:
                       properties:
                         enabled:
                           description: |-
-                            (Bool). Enable performance diagnostics.
+                            (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
                             Enable performance diagnostics.
                           type: boolean
                         sessionsSamplingInterval:
@@ -1990,8 +2182,8 @@ spec:
                     type: array
                   version:
                     description: |-
-                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
-                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4).
+                      (String). Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
+                      Version of the MySQL cluster. (allowed versions are: 5.7, 8.0, 8.4, 9.7).
                     type: string
                 type: object
               conditions:

@@ -29,12 +29,20 @@ import (
 
 type CloudIAMMemberInitParameters struct {
 
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
+
 	// (Number). For test purposes, to compensate IAM operations delay
 	// For test purposes, to compensate IAM operations delay
 	SleepAfter *float64 `json:"sleepAfter,omitempty" tf:"sleep_after,omitempty"`
 }
 
 type CloudIAMMemberObservation struct {
+
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
 
 	// (String). The ID of the cloud to attach the policy to.
 	// The ID of the `cloud` to attach the policy to.
@@ -67,6 +75,11 @@ type CloudIAMMemberObservation struct {
 }
 
 type CloudIAMMemberParameters struct {
+
+	// (String). CEL condition for the access binding. Changing the expression replaces the binding.
+	// CEL condition for the access binding. Changing the expression replaces the binding.
+	// +kubebuilder:validation:Optional
+	CelExpression *string `json:"celExpression,omitempty" tf:"cel_expression,omitempty"`
 
 	// (String). The ID of the cloud to attach the policy to.
 	// The ID of the `cloud` to attach the policy to.

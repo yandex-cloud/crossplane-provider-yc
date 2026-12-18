@@ -17,6 +17,7 @@ limitations under the License.
 package common
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"strings"
 
@@ -44,7 +45,14 @@ func IAMExternalName(identityFields ...string) config.ExternalName {
 				values = append(values, value)
 			}
 
-			return strings.Join(values, "/"), nil
+			id := strings.Join(values, "/")
+			// Mirror the provider's cloud and folder IAM member IDs so
+			// different conditions on the same role and member stay distinct.
+			if expression, _ := tfState["cel_expression"].(string); expression != "" {
+				hash := sha256.Sum256([]byte(expression))
+				id += fmt.Sprintf("/&%x", hash[:8])
+			}
+			return id, nil
 		},
 		GetIDFn:                config.ExternalNameAsID,
 		DisableNameInitializer: true,

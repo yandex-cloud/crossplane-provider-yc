@@ -169,8 +169,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -296,8 +296,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -1136,6 +1136,47 @@ spec:
                           description: |-
                             (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array
@@ -1630,8 +1671,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -1757,8 +1798,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -2597,6 +2638,47 @@ spec:
                           description: |-
                             (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array
@@ -3160,8 +3242,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -3287,8 +3369,8 @@ spec:
                                 type: array
                               chainingAllowed:
                                 description: |-
-                                  (Bool). Chained replication setting. For more information, see the chainingAllowed description in the official documentation.
-                                  Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+                                  (Bool). Chained replication override. Set to false to disable chained replication. Leave it unset inside a configured mongocfg block to use the service default. For more information, see the chainingAllowed description in the official documentation.
+                                  Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
                                 type: boolean
                               net:
                                 description: |-
@@ -3988,6 +4070,47 @@ spec:
                           description: |-
                             (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
                             Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+                          type: string
+                      type: object
+                    type: array
+                  maintenanceWindows:
+                    description: |-
+                      [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                      Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+                    items:
+                      properties:
+                        slot:
+                          description: |-
+                            overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                            Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+                          items:
+                            properties:
+                              allowTemporaryUnavailability:
+                                description: |-
+                                  (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                  Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+                                type: boolean
+                              day:
+                                description: |-
+                                  (String). Day of week for maintenance window if window type is weekly. Possible values: MON, TUE, WED, THU, FRI, SAT, SUN.
+                                  UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                type: string
+                              duration:
+                                description: |-
+                                  (String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                  Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+                                type: string
+                              startTime:
+                                description: |-
+                                  (String). Start time in UTC, in HH:MM:00 format (minute precision).
+                                  Start time in UTC, in HH:MM:00 format (minute precision).
+                                type: string
+                            type: object
+                          type: array
+                        type:
+                          description: |-
+                            (String). Type of Mongo daemon which runs on this host (mongod, mongos, mongocfg, mongoinfra). Defaults to mongod.
+                            ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
                           type: string
                       type: object
                     type: array
