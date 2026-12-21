@@ -29,6 +29,7 @@ import (
 	targetgroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/alb/targetgroup"
 	virtualhost "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/alb/virtualhost"
 	origingroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/cdn/origingroup"
+	resource "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/cdn/resource"
 	certificateiammember "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/cm/certificateiammember"
 	disk "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/compute/disk"
 	diskiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/compute/diskiambinding"
@@ -111,6 +112,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		targetgroup.Setup,
 		virtualhost.Setup,
 		origingroup.Setup,
+		resource.Setup,
 		certificateiammember.Setup,
 		disk.Setup,
 		diskiambinding.Setup,
@@ -199,6 +201,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		targetgroup.SetupGated,
 		virtualhost.SetupGated,
 		origingroup.SetupGated,
+		resource.SetupGated,
 		certificateiammember.SetupGated,
 		disk.SetupGated,
 		diskiambinding.SetupGated,
@@ -286,6 +289,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		targetgroup.SetupWebhookWithManager,
 		virtualhost.SetupWebhookWithManager,
 		origingroup.SetupWebhookWithManager,
+		resource.SetupWebhookWithManager,
 		certificateiammember.SetupWebhookWithManager,
 		disk.SetupWebhookWithManager,
 		diskiambinding.SetupWebhookWithManager,

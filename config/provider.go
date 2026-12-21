@@ -82,6 +82,8 @@ var (
 	tfFrameworkIncludeList = framework.IncludeList()
 
 	tfSDKIncludeList = []string{
+		"yandex_cdn_resource$",
+
 		"yandex_mdb_mongodb_cluster$",
 		"yandex_mdb_redis_cluster$",
 		"yandex_mdb_kafka_cluster$",
@@ -98,8 +100,6 @@ var (
 		"yandex_alb_virtual_host$",
 
 		"yandex_cdn_origin_group$",
-		// CDN Resource disabled pending the fix of CDN API
-		// "yandex_cdn_resource$",
 
 		"yandex_compute_disk$",
 		"yandex_compute_image$",

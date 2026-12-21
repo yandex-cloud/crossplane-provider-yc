@@ -1,0 +1,34 @@
+apiVersion: cdn.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: OriginGroup
+metadata:
+  name: my-ns-group-${data.randomId}
+  namespace: default
+spec:
+  forProvider:
+    name: my-ns-group-${data.randomId}
+    origin:
+    - source: yandex.ru
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: cdn.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: Resource
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cdn/v1alpha1/resource-namespaced
+    uptest.upbound.io/conditions: Ready,Synced,Test
+  name: my-ns-resource-${data.randomId}
+  namespace: default
+spec:
+  forProvider:
+    active: false
+    cname: cdn-ns-${data.randomId}.yandex-example.ru
+    options:
+    - ignoreQueryParams: false
+    originGroupIdRef:
+      name: my-ns-group-${data.randomId}
+    originProtocol: https
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

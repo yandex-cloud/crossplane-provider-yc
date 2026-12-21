@@ -71,7 +71,7 @@ func main() {
 	kingpin.MustParse(app.Parse(os.Args[1:]))
 
 	zl := zap.New(zap.UseDevMode(*debug))
-	log := logging.NewLogrLogger(zl.WithName("crossplane-provider-yc"))
+	log := providerLogger{logging.NewLogrLogger(zl.WithName("crossplane-provider-yc"))}
 	if *debug {
 		// The controller-runtime runs with a no-op logger by default. It is
 		// *very* verbose even at info level, so we only provide it a real
@@ -179,6 +179,24 @@ func main() {
 	}
 
 	kingpin.FatalIfError(mgr.Start(providerCtx), "Cannot start controller manager")
+}
+
+// Upjet logs InstanceDiff.GoString(), which includes the old and new values
+// of sensitive fields such as the CDN URL signing key.
+type providerLogger struct{ logging.Logger }
+
+func (l providerLogger) WithValues(kv ...any) logging.Logger {
+	return providerLogger{l.Logger.WithValues(kv...)}
+}
+
+func (l providerLogger) Debug(msg string, kv ...any) {
+	for i := 0; i < len(kv); i += 2 {
+		if kv[i] == "instanceDiff" {
+			l.Logger.Debug(msg)
+			return
+		}
+	}
+	l.Logger.Debug(msg, kv...)
 }
 
 // canWatchCRD checks if the provider has RBAC permissions to watch CRDs

@@ -20,6 +20,8 @@ package cdn
 
 import (
 	"github.com/crossplane/upjet/v2/pkg/config"
+
+	"github.com/yandex-cloud/crossplane-provider-yc/config/common"
 )
 
 const (
@@ -29,10 +31,5 @@ const (
 
 // Configure adds configurations for cdn group.
 func Configure(p *config.Provider) {
-	p.AddResourceConfigurator("yandex_cdn_resource", func(r *config.Resource) {
-		r.References["origin_group_id"] = config.Reference{
-			Type: "OriginGroup",
-		}
-	})
-
+	p.AddResourceConfigurator("yandex_cdn_resource", common.ConfigureCDNResource)
 }

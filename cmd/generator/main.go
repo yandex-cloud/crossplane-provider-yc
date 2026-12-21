@@ -20,12 +20,17 @@ package main
 
 import (
 	"fmt"
+	"go/ast"
+	"go/format"
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
+	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/crossplane/upjet/v2/pkg/pipeline"
-	"github.com/crossplane/upjet/v2/pkg/pipeline/templates"
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config"
 )
@@ -41,18 +46,69 @@ func main() {
 	}
 	cluster := config.GetProvider()
 	namespaced := config.GetProviderNamespaced()
-	cluster.ControllerTemplate = controllerTemplate()
-	namespaced.ControllerTemplate = cluster.ControllerTemplate
 	pipeline.Run(cluster, namespaced, absRootDir)
+
+	controllers, err := os.OpenRoot(filepath.Join(absRootDir, "internal", "controller"))
+	if err != nil {
+		panic(err)
+	}
+	for scope, p := range map[string]*ujconfig.Provider{"cluster": cluster, "namespaced": namespaced} {
+		for _, r := range p.Resources {
+			path := filepath.Join(scope, r.ShortGroup, strings.ToLower(r.Kind), "zz_controller.go")
+			if err := setMinPollInterval(controllers, path); err != nil {
+				panic(fmt.Errorf("setting minimum poll interval in %s: %w", path, err))
+			}
+		}
+	}
+	if err := controllers.Close(); err != nil {
+		panic(err)
+	}
 }
 
-// Upjet 2.5 does not pass a minimum to crossplane-runtime. Apply Crossplane's
-// one-second floor to per-resource poll annotations in both scopes.
-func controllerTemplate() string {
-	const poll = "managed.WithPollInterval(o.PollInterval),"
-	tmpl := templates.ControllerTemplate
-	if strings.Count(tmpl, poll) != 1 || strings.Contains(tmpl, "managed.WithMinPollInterval(") {
-		panic("Upjet controller template changed: review the minimum poll interval")
+// Upjet 2.5 does not expose WithMinPollInterval. Append the one-second floor
+// to the generated reconciler options independently of template formatting.
+func setMinPollInterval(controllers *os.Root, path string) error {
+	src, err := controllers.ReadFile(path)
+	if err != nil {
+		return err
 	}
-	return strings.Replace(tmpl, poll, poll+"\n\t\tmanaged.WithMinPollInterval(time.Second),", 1)
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, path, src, 0)
+	if err != nil {
+		return err
+	}
+	var options *ast.CompositeLit
+	for node := range ast.Preorder(file) {
+		lit, ok := node.(*ast.CompositeLit)
+		if !ok {
+			continue
+		}
+		list, ok := lit.Type.(*ast.ArrayType)
+		if !ok {
+			continue
+		}
+		elem, ok := list.Elt.(*ast.SelectorExpr)
+		if !ok || elem.Sel.Name != "ReconcilerOption" || list.Len != nil {
+			continue
+		}
+		if options != nil {
+			return fmt.Errorf("multiple reconciler option lists")
+		}
+		options = lit
+	}
+	if options == nil || len(options.Elts) == 0 {
+		return fmt.Errorf("missing reconciler options")
+	}
+	for node := range ast.Preorder(options) {
+		if sel, ok := node.(*ast.SelectorExpr); ok && sel.Sel.Name == "WithMinPollInterval" {
+			return nil
+		}
+	}
+	at := fset.Position(options.Elts[len(options.Elts)-1].End()).Offset
+	src = slices.Insert(src, at, []byte(",\nmanaged.WithMinPollInterval(time.Second)")...)
+	src, err = format.Source(src)
+	if err != nil {
+		return err
+	}
+	return controllers.WriteFile(path, src, 0o600)
 }

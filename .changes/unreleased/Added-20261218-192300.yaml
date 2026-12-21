@@ -1,0 +1,3 @@
+kind: Added
+body: Restored cluster-scoped and namespaced CDN Resource support with OriginGroup references.
+time: 2026-12-18T19:23:00+03:00
