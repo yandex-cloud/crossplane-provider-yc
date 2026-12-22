@@ -30,6 +30,8 @@ import (
 	virtualhost "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/alb/virtualhost"
 	origingroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/cdn/origingroup"
 	resource "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/cdn/resource"
+	certificate "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/cm/certificate"
+	certificateiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/cm/certificateiambinding"
 	certificateiammember "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/cm/certificateiammember"
 	disk "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/disk"
 	diskiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/diskiambinding"
@@ -113,6 +115,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		virtualhost.Setup,
 		origingroup.Setup,
 		resource.Setup,
+		certificate.Setup,
+		certificateiambinding.Setup,
 		certificateiammember.Setup,
 		disk.Setup,
 		diskiambinding.Setup,
@@ -202,6 +206,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		virtualhost.SetupGated,
 		origingroup.SetupGated,
 		resource.SetupGated,
+		certificate.SetupGated,
+		certificateiambinding.SetupGated,
 		certificateiammember.SetupGated,
 		disk.SetupGated,
 		diskiambinding.SetupGated,
@@ -290,6 +296,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		virtualhost.SetupWebhookWithManager,
 		origingroup.SetupWebhookWithManager,
 		resource.SetupWebhookWithManager,
+		certificate.SetupWebhookWithManager,
+		certificateiambinding.SetupWebhookWithManager,
 		certificateiammember.SetupWebhookWithManager,
 		disk.SetupWebhookWithManager,
 		diskiambinding.SetupWebhookWithManager,

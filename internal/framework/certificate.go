@@ -1,0 +1,153 @@
+/*
+Copyright 2026 YANDEX LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+package framework
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/yandex-cloud/go-genproto/yandex/cloud/access"
+	binding "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/certificatemanager/framework/yandex_cm_certificate_iam_binding"
+	iam "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/iam/framework/iam_access"
+	"google.golang.org/grpc/codes"
+)
+
+type certificateIAMBinding struct {
+	binding.IAMUpdater
+}
+
+func newCertificateIAMBinding() resource.Resource {
+	return &certificateIAMBinding{}
+}
+
+// The upstream reader filters the role by the members in prior state. Read
+// the whole role as during import so that Upjet can reconcile extra grants.
+func (b *certificateIAMBinding) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	resp.Diagnostics.Append(req.State.SetAttribute(ctx, path.Root("members"), []string{})...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	b.IAMUpdater.Read(ctx, req, resp)
+}
+
+func (b *certificateIAMBinding) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	var sleep types.Int64
+	resp.Diagnostics.Append(resp.State.GetAttribute(ctx, path.Root("sleep_after"), &sleep)...)
+	if sleep.ValueInt64() > 0 {
+		select {
+		case <-ctx.Done():
+			resp.Diagnostics.AddError("Waiting for certificate grants", ctx.Err().Error())
+		case <-time.After(time.Duration(sleep.ValueInt64()) * time.Second):
+		}
+	}
+}
+
+func (b *certificateIAMBinding) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics)
+}
+
+func (b *certificateIAMBinding) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	b.reconcileRole(ctx, req.State, nil, &resp.Diagnostics)
+}
+
+// The upstream binding replaces the entire policy from a snapshot. A concurrent
+// CertificateIAMMember write to a different role would then be lost. Send only
+// the additions and removals for the role owned by this binding.
+func (b *certificateIAMBinding) reconcileRole(ctx context.Context, state tfsdk.State, result *tfsdk.State, ds *diag.Diagnostics) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	defer cancel()
+	deleting := result == nil
+	b.Initialize(ctx, state, ds)
+	var id, role string
+	ds.Append(state.GetAttribute(ctx, path.Root("certificate_id"), &id)...)
+	ds.Append(state.GetAttribute(ctx, path.Root("role"), &role)...)
+	var members []string
+	if !deleting {
+		ds.Append(state.GetAttribute(ctx, path.Root("members"), &members)...)
+		if len(members) == 0 {
+			ds.AddError("Empty certificate IAM binding", "Specify at least one member or delete the binding to revoke the role.")
+		}
+	}
+	if ds.HasError() {
+		return
+	}
+	current, err := b.GetResourceIamPolicy(ctx)
+	if err != nil {
+		if deleting && iam.IsStatusWithCode(err, codes.NotFound) {
+			return
+		}
+		ds.AddError("Reading certificate grants", err.Error())
+		return
+	}
+	delta, err := certificateRoleDelta(role, members, current.Bindings)
+	if err != nil {
+		ds.AddError("Invalid certificate IAM binding", err.Error())
+		return
+	}
+	if len(delta.Deltas) > 0 {
+		if err := b.UpdateResourceIamPolicy(ctx, delta); err != nil {
+			ds.AddError("Updating certificate grants", err.Error())
+			return
+		}
+	}
+	if !deleting {
+		ds.Append(state.SetAttribute(ctx, path.Root("id"), id+"/"+role)...)
+		*result = state
+	}
+}
+
+func certificateRoleDelta(role string, members []string, current []*access.AccessBinding) (*iam.PolicyDelta, error) {
+	missing := make(map[string]*access.Subject, len(members))
+	for _, member := range members {
+		kind, id, ok := strings.Cut(member, ":")
+		if !ok || kind == "" || id == "" {
+			return nil, fmt.Errorf("expected member type:id, got %q", member)
+		}
+		missing[member] = &access.Subject{Type: kind, Id: id}
+	}
+	delta := &iam.PolicyDelta{}
+	for _, grant := range current {
+		if grant.GetRoleId() != role {
+			continue
+		}
+		member := iam.CanonicalMember(grant)
+		if _, ok := missing[member]; ok {
+			delete(missing, member)
+			continue
+		}
+		delta.Deltas = append(delta.Deltas, &access.AccessBindingDelta{
+			Action: access.AccessBindingAction_REMOVE, AccessBinding: grant,
+		})
+	}
+	for _, subject := range missing {
+		delta.Deltas = append(delta.Deltas, &access.AccessBindingDelta{
+			Action: access.AccessBindingAction_ADD, AccessBinding: &access.AccessBinding{RoleId: role, Subject: subject},
+		})
+	}
+	return delta, nil
+}

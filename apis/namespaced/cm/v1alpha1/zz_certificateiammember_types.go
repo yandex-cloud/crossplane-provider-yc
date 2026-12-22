@@ -70,8 +70,17 @@ type CertificateIAMMemberParameters struct {
 
 	// (String). The ID of the certificate to attach the policy to.
 	// The ID of the `certificate` to attach the policy to.
-	// +kubebuilder:validation:Required
-	CertificateID *string `json:"certificateId" tf:"certificate_id,omitempty"`
+	// +crossplane:generate:reference:type=Certificate
+	// +kubebuilder:validation:Optional
+	CertificateID *string `json:"certificateId,omitempty" tf:"certificate_id,omitempty"`
+
+	// Reference to a Certificate to populate certificateId.
+	// +kubebuilder:validation:Optional
+	CertificateIDRef *v2.NamespacedReference `json:"certificateIdRef,omitempty" tf:"-"`
+
+	// Selector for a Certificate to populate certificateId.
+	// +kubebuilder:validation:Optional
+	CertificateIDSelector *v2.NamespacedSelector `json:"certificateIdSelector,omitempty" tf:"-"`
 
 	// (String). An identity that will be granted the privilege in the role. It can have one of the following values:
 	// An identity that will be granted the privilege in the `role`. It can have one of the following values:

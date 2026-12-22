@@ -1,0 +1,16 @@
+apiVersion: cm.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: CertificateIAMBinding
+metadata:
+  name: example-certificate-iam-binding
+  annotations:
+    meta.upbound.io/example-id: cm/v1alpha1/certificateiambinding
+spec:
+  forProvider:
+    certificateIdRef:
+      name: example-certificate
+    role: certificate-manager.viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

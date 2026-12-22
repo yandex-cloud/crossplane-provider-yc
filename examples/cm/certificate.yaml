@@ -1,0 +1,15 @@
+apiVersion: cm.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: Certificate
+metadata:
+  name: example-certificate
+  annotations:
+    meta.upbound.io/example-id: cm/v1alpha1/certificate
+spec:
+  forProvider:
+    name: example-certificate-${data.randomId}
+    domains:
+      - cm-${data.randomId}.yandex-example.ru
+    managed:
+      - challengeType: DNS_TXT
+  providerConfigRef:
+    name: default

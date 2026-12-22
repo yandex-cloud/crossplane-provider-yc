@@ -1,0 +1,66 @@
+apiVersion: cm.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: Certificate
+metadata:
+  name: example-certificate-ns
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: cm/v1alpha1/certificate-namespaced
+    uptest.upbound.io/post-assert-hook: testhooks/change-dns-challenge.sh
+spec:
+  forProvider:
+    name: example-certificate-ns-${data.randomId}
+    domains:
+      - cm-ns-${data.randomId}.yandex-example.ru
+    managed:
+      - challengeType: DNS_CNAME
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: cm.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: CertificateIAMBinding
+metadata:
+  name: example-certificate-iam-binding-ns
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: cm/v1alpha1/certificateiambinding-namespaced
+spec:
+  forProvider:
+    certificateIdRef:
+      name: example-certificate-ns
+    role: certificate-manager.viewer
+    serviceAccountRef:
+      - name: cm-ns-sa
+    sleepAfter: 5
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: cm.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: CertificateIAMMember
+metadata:
+  name: example-certificate-iam-member-ns
+  namespace: default
+spec:
+  forProvider:
+    certificateIdRef:
+      name: example-certificate-ns
+    role: viewer
+    serviceAccountRef:
+      name: cm-ns-sa
+    sleepAfter: 5
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: iam.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: ServiceAccount
+metadata:
+  name: cm-ns-sa
+  namespace: default
+spec:
+  forProvider:
+    name: cm-ns-sa-${data.randomId}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

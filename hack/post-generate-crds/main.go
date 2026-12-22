@@ -145,6 +145,30 @@ func injectRoleImmutability(crdFile, resourceName string) error {
 	return nil
 }
 
+// A binding's external name contains both fields. The reference resolver may
+// fill in certificateId after creation, but cannot move an existing grant.
+func protectCertificateBinding(path string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	const marker = "              forProvider:\n"
+	const validation = `                x-kubernetes-validations:
+                - rule: self.role == oldSelf.role
+                  message: Create a new binding to change the role.
+                - rule: '!has(oldSelf.certificateId) || (has(self.certificateId) && self.certificateId == oldSelf.certificateId)'
+                  message: Create a new binding to change the certificate.
+`
+	before, after, ok := strings.Cut(string(data), marker)
+	if !ok {
+		return fmt.Errorf("missing forProvider in %s", path)
+	}
+	if strings.HasPrefix(after, validation) {
+		return nil
+	}
+	return os.WriteFile(path, []byte(before+marker+validation+after), 0644)
+}
+
 func main() {
 	fmt.Println("Post-processing generated CRDs...")
 
@@ -178,14 +202,15 @@ func main() {
 		os.Exit(1)
 	}
 
-	// Add more IAM member CRDs here if needed in the future
-	// if err := injectRoleImmutability(
-	// 	filepath.Join(crdDir, "iam.yandex-cloud.jet.crossplane.io_cloudiammembers.yaml"),
-	// 	"CloudIAMMember",
-	// ); err != nil {
-	// 	fmt.Fprintf(os.Stderr, "Error processing CloudIAMMember: %v\n", err)
-	// 	os.Exit(1)
-	// }
+	for _, file := range []string{
+		"cm.yandex-cloud.jet.crossplane.io_certificateiambindings.yaml",
+		"cm.yandex-cloud.m.jet.crossplane.io_certificateiambindings.yaml",
+	} {
+		if err := protectCertificateBinding(filepath.Join(crdDir, file)); err != nil {
+			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+			os.Exit(1)
+		}
+	}
 
 	fmt.Println("Post-processing complete!")
 }

@@ -8,7 +8,8 @@ metadata:
   name: example-certificate-iam-member
 spec:
   forProvider:
-    certificateId: ${data.certificateId}
+    certificateIdRef:
+      name: example-certificate
     role: viewer
     serviceAccountRef:
       name: example-sa

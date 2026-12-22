@@ -83,6 +83,7 @@ var (
 
 	tfSDKIncludeList = []string{
 		"yandex_cdn_resource$",
+		"yandex_cm_certificate$",
 
 		"yandex_mdb_mongodb_cluster$",
 		"yandex_mdb_redis_cluster$",

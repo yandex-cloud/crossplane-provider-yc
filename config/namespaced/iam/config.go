@@ -146,14 +146,11 @@ func Configure(p *config.Provider) {
 			SelectorFieldName: ServiceAccountSelectorFieldName,
 		}
 	})
-	p.AddResourceConfigurator("yandex_cm_certificate_iam_member", func(r *config.Resource) {
-		r.ExternalName = common.IAMExternalName("certificate_id", "role", "member")
-		r.References["member"] = config.Reference{
-			Type:              fmt.Sprintf("%s.%s", ApisPackagePath, ServiceAccountType),
-			Extractor:         fmt.Sprintf("%s.%s", ConfigPath, ServiceAccountRefValueFn),
-			RefFieldName:      ServiceAccountRefFieldName,
-			SelectorFieldName: ServiceAccountSelectorFieldName,
-		}
+	common.ConfigureCertificateManager(p, config.Reference{
+		Type:              fmt.Sprintf("%s.%s", ApisPackagePath, ServiceAccountType),
+		Extractor:         fmt.Sprintf("%s.%s", ConfigPath, ServiceAccountRefValueFn),
+		RefFieldName:      ServiceAccountRefFieldName,
+		SelectorFieldName: ServiceAccountSelectorFieldName,
 	})
 }
 

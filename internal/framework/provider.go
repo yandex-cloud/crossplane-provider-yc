@@ -71,6 +71,7 @@ func (Provider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *pr
 
 func (Provider) Resources(context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
+		newCertificateIAMBinding,
 		yandex_cm_certificate_iam_member.NewResource,
 		yandex_compute_disk_iam_binding.NewResource,
 		yandex_compute_disk_placement_group.NewResource,

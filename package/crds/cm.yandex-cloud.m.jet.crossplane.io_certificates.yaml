@@ -1,0 +1,792 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.21.0
+  name: certificates.cm.yandex-cloud.m.jet.crossplane.io
+spec:
+  group: cm.yandex-cloud.m.jet.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - yandex-cloud
+    kind: Certificate
+    listKind: CertificateList
+    plural: certificates
+    singular: certificate
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Certificate is the Schema for the Certificates API. Manages the
+          yandex_cm_certificate resource.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CertificateSpec defines the desired state of Certificate
+            properties:
+              forProvider:
+                properties:
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  domains:
+                    description: |-
+                      (List Of String). Domains for this certificate. Should be specified for managed certificates.
+                      Domains for this certificate. Should be specified for managed certificates.
+                    items:
+                      type: string
+                    type: array
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  folderIdRef:
+                    description: Reference to a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      namespace:
+                        description: Namespace of the referenced object
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  folderIdSelector:
+                    description: Selector for a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      namespace:
+                        description: Namespace for the selector
+                        type: string
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  managed:
+                    description: |-
+                      [Block]. Managed specification.
+                      Managed specification.
+
+                      ~> Resource creation awaits getting challenges from issue provider.
+                    items:
+                      properties:
+                        challengeCount:
+                          description: |-
+                            domain certificates.
+                            Expected number of challenge count needed to validate certificate. Resource creation will fail if the specified value does not match the actual number of challenges received from issue provider. This argument is helpful for safe automatic resource creation for passing challenges for multi-domain certificates.
+                          format: int64
+                          type: integer
+                        challengeType:
+                          description: |-
+                            check method. Possible values:
+                            Domain owner-check method. Possible values:
+                            * `DNS_CNAME` - you will need to create a CNAME dns record with the specified value. Recommended for fully automated certificate renewal.
+                            * `DNS_TXT` - you will need to create a TXT dns record with specified value.
+                            * `HTTP` - you will need to place specified value into specified url.
+                          type: string
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      (String). The resource name.
+                      The resource name.
+                    type: string
+                  selfManaged:
+                    description: |-
+                      managed specification.
+                      Self-managed specification.
+
+                      ~> Only one type `private_key` or `private_key_lockbox_secret` should be specified.
+                    items:
+                      properties:
+                        certificate:
+                          description: |-
+                            (String). Certificate with chain.
+                            Certificate with chain.
+                          type: string
+                        privateKeyLockboxSecret:
+                          description: |-
+                            [Block]. Lockbox secret specification for getting private key.
+                            Lockbox secret specification for getting private key.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  (String).
+                                  Lockbox secret Id.
+                                type: string
+                              key:
+                                description: |-
+                                  (String). Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                  Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                type: string
+                            type: object
+                          type: array
+                        privateKeySecretRef:
+                          description: |-
+                            (String). Private key of certificate.
+                            Private key of certificate.
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  domains:
+                    description: |-
+                      (List Of String). Domains for this certificate. Should be specified for managed certificates.
+                      Domains for this certificate. Should be specified for managed certificates.
+                    items:
+                      type: string
+                    type: array
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  folderIdRef:
+                    description: Reference to a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      namespace:
+                        description: Namespace of the referenced object
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  folderIdSelector:
+                    description: Selector for a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      namespace:
+                        description: Namespace for the selector
+                        type: string
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  managed:
+                    description: |-
+                      [Block]. Managed specification.
+                      Managed specification.
+
+                      ~> Resource creation awaits getting challenges from issue provider.
+                    items:
+                      properties:
+                        challengeCount:
+                          description: |-
+                            domain certificates.
+                            Expected number of challenge count needed to validate certificate. Resource creation will fail if the specified value does not match the actual number of challenges received from issue provider. This argument is helpful for safe automatic resource creation for passing challenges for multi-domain certificates.
+                          format: int64
+                          type: integer
+                        challengeType:
+                          description: |-
+                            check method. Possible values:
+                            Domain owner-check method. Possible values:
+                            * `DNS_CNAME` - you will need to create a CNAME dns record with the specified value. Recommended for fully automated certificate renewal.
+                            * `DNS_TXT` - you will need to create a TXT dns record with specified value.
+                            * `HTTP` - you will need to place specified value into specified url.
+                          type: string
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      (String). The resource name.
+                      The resource name.
+                    type: string
+                  selfManaged:
+                    description: |-
+                      managed specification.
+                      Self-managed specification.
+
+                      ~> Only one type `private_key` or `private_key_lockbox_secret` should be specified.
+                    items:
+                      properties:
+                        certificate:
+                          description: |-
+                            (String). Certificate with chain.
+                            Certificate with chain.
+                          type: string
+                        privateKeyLockboxSecret:
+                          description: |-
+                            [Block]. Lockbox secret specification for getting private key.
+                            Lockbox secret specification for getting private key.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  (String).
+                                  Lockbox secret Id.
+                                type: string
+                              key:
+                                description: |-
+                                  (String). Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                  Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                type: string
+                            type: object
+                          type: array
+                        privateKeySecretRef:
+                          description: |-
+                            (String). Private key of certificate.
+                            Private key of certificate.
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  kind: ClusterProviderConfig
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  kind:
+                    description: Kind of the referenced object.
+                    type: string
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                required:
+                - kind
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: CertificateStatus defines the observed state of Certificate.
+            properties:
+              atProvider:
+                properties:
+                  challenges:
+                    description: |-
+                      Only) (List Of Object). Array of challenges.
+                      Array of challenges.
+                    items:
+                      properties:
+                        createdAt:
+                          description: |-
+                            .
+                            Time the challenge was created.
+                          type: string
+                        dnsName:
+                          description: |-
+                            .
+                            DNS record name (only for DNS challenge).
+                          type: string
+                        dnsType:
+                          description: |-
+                            .
+                            DNS record type: `TXT` or `CNAME` (only for DNS challenge).
+                          type: string
+                        dnsValue:
+                          description: |-
+                            .
+                            DNS record value (only for DNS challenge).
+                          type: string
+                        domain:
+                          description: |-
+                            .
+                            Validated domain.
+                          type: string
+                        httpContent:
+                          description: |-
+                            .
+                            The content that should be made accessible with the given `http_url` (only for HTTP challenge).
+                          type: string
+                        httpUrl:
+                          description: |-
+                            .
+                            URL where the challenge content http_content should be placed (only for HTTP challenge).
+                          type: string
+                        message:
+                          description: |-
+                            .
+                            Current status message.
+                          type: string
+                        type:
+                          description: |-
+                            .
+                            Challenge type `DNS` or `HTTP`.
+                          type: string
+                        updatedAt:
+                          description: |-
+                            .
+                            Last time the challenge was updated.
+                          type: string
+                      type: object
+                    type: array
+                  createdAt:
+                    description: |-
+                      .
+                      The creation timestamp of the resource.
+                    type: string
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  domains:
+                    description: |-
+                      (List Of String). Domains for this certificate. Should be specified for managed certificates.
+                      Domains for this certificate. Should be specified for managed certificates.
+                    items:
+                      type: string
+                    type: array
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  id:
+                    description: (String).
+                    type: string
+                  issuedAt:
+                    description: |-
+                      Only) (String). Certificate issue timestamp.
+                      Certificate issue timestamp.
+                    type: string
+                  issuer:
+                    description: |-
+                      Only) (String). Certificate Issuer.
+                      Certificate Issuer.
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  managed:
+                    description: |-
+                      [Block]. Managed specification.
+                      Managed specification.
+
+                      ~> Resource creation awaits getting challenges from issue provider.
+                    items:
+                      properties:
+                        challengeCount:
+                          description: |-
+                            domain certificates.
+                            Expected number of challenge count needed to validate certificate. Resource creation will fail if the specified value does not match the actual number of challenges received from issue provider. This argument is helpful for safe automatic resource creation for passing challenges for multi-domain certificates.
+                          format: int64
+                          type: integer
+                        challengeType:
+                          description: |-
+                            check method. Possible values:
+                            Domain owner-check method. Possible values:
+                            * `DNS_CNAME` - you will need to create a CNAME dns record with the specified value. Recommended for fully automated certificate renewal.
+                            * `DNS_TXT` - you will need to create a TXT dns record with specified value.
+                            * `HTTP` - you will need to place specified value into specified url.
+                          type: string
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      (String). The resource name.
+                      The resource name.
+                    type: string
+                  notAfter:
+                    description: |-
+                      Only) (String). Certificate end valid period.
+                      Certificate end valid period.
+                    type: string
+                  notBefore:
+                    description: |-
+                      Only) (String). Certificate start valid period.
+                      Certificate start valid period.
+                    type: string
+                  selfManaged:
+                    description: |-
+                      managed specification.
+                      Self-managed specification.
+
+                      ~> Only one type `private_key` or `private_key_lockbox_secret` should be specified.
+                    items:
+                      properties:
+                        certificate:
+                          description: |-
+                            (String). Certificate with chain.
+                            Certificate with chain.
+                          type: string
+                        privateKeyLockboxSecret:
+                          description: |-
+                            [Block]. Lockbox secret specification for getting private key.
+                            Lockbox secret specification for getting private key.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  (String).
+                                  Lockbox secret Id.
+                                type: string
+                              key:
+                                description: |-
+                                  (String). Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                  Key of the Lockbox secret, the value of which contains the private key of the certificate.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  serial:
+                    description: |-
+                      Only) (String). Certificate Serial Number.
+                      Certificate Serial Number.
+                    type: string
+                  status:
+                    description: |-
+                      Only) (String). Certificate status: VALIDATING, INVALID, ISSUED, REVOKED, RENEWING or RENEWAL_FAILED.
+                      Certificate status: `VALIDATING`, `INVALID`, `ISSUED`, `REVOKED`, `RENEWING` or `RENEWAL_FAILED`.
+                    type: string
+                  subject:
+                    description: |-
+                      Only) (String). Certificate Subject.
+                      Certificate Subject.
+                    type: string
+                  type:
+                    description: |-
+                      .
+                      Certificate type: `MANAGED` or `IMPORTED`.
+                    type: string
+                  updatedAt:
+                    description: |-
+                      .
+                      Certificate update timestamp.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
