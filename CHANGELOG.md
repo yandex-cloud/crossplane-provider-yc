@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.16.0 - December 22, 2026
+### Added
+* Support CEL conditions on cloud and folder IAM members, including distinct external names for conditional grants.
+* Restored cluster-scoped and namespaced CDN Resource support with OriginGroup references.
+* Added cluster-scoped and namespaced Certificate and CertificateIAMBinding resources. CertificateIAMMember can now reference a Certificate.
+### Changed
+* Upgrade the Yandex Cloud Terraform provider from v0.229.0 to v0.268.0.
+* Map the deprecated PostgreSQL poolDiscard flag to poolerPoolDiscard. Use poolerPoolDiscard for new configurations.
+* Upgrade Upjet from v2.4.2 to v2.5.1 and Crossplane Runtime from v2.2.0 to v2.4.0.
+### Fixed
+* Isolate Terraform SDK credentials across ProviderConfigs and reuse Framework connections until credentials or settings change.
+* Prevent Kubernetes clusters from acquiring conflicting single and list pod CIDR fields during late initialization.
+* Restore existing PostgreSQL pool settings on upgrade and prevent conflicting maintenance schedules on managed database clusters.
+
 ## 0.15.2 - October 7, 2026
 ### Fixed
 * Support Object Storage in Kazakhstan with the ProviderConfig storageEndpoint setting.

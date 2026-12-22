@@ -1,3 +1,0 @@
-kind: Added
-body: Support CEL conditions on cloud and folder IAM members, including distinct external names for conditional grants.
-time: 2026-12-18T13:51:02+03:00

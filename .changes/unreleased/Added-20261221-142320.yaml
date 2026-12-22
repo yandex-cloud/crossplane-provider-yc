@@ -1,3 +1,0 @@
-kind: Added
-body: Added cluster-scoped and namespaced Certificate and CertificateIAMBinding resources. CertificateIAMMember can now reference a Certificate.
-time: 2026-12-21T14:23:20+03:00

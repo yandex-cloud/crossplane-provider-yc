@@ -1,3 +1,0 @@
-kind: Fixed
-body: Restore existing PostgreSQL pool settings on upgrade and prevent conflicting maintenance schedules on managed database clusters.
-time: 2026-12-18T15:58:29+03:00
