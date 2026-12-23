@@ -25,7 +25,7 @@ REGISTRY_ENDPOINT ?= cr.yandex
 
 INTERNAL_CR ?= $(REGISTRY_ID)
 
-export TERRAFORM_VERSION := 1.12.2
+export TERRAFORM_VERSION := 1.17.3
 
 export TERRAFORM_PROVIDER_HOST ?= terraform-mirror.yandexcloud.net/registry.terraform.io
 export TERRAFORM_MIRROR_HOST ?= hashicorp-releases.yandexcloud.net
