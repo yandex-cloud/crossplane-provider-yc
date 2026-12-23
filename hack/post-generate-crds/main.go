@@ -145,20 +145,20 @@ func injectRoleImmutability(crdFile, resourceName string) error {
 	return nil
 }
 
-// A binding's external name contains both fields. The reference resolver may
-// fill in certificateId after creation, but cannot move an existing grant.
-func protectCertificateBinding(path string) error {
+// The reference resolver treats both absent and empty IDs as unresolved.
+// Once set, the target ID and role identify the binding for its entire life.
+func protectIAMBinding(path, idField, target string) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
 	const marker = "              forProvider:\n"
-	const validation = `                x-kubernetes-validations:
+	validation := fmt.Sprintf(`                x-kubernetes-validations:
                 - rule: self.role == oldSelf.role
                   message: Create a new binding to change the role.
-                - rule: '!has(oldSelf.certificateId) || (has(self.certificateId) && self.certificateId == oldSelf.certificateId)'
-                  message: Create a new binding to change the certificate.
-`
+                - rule: '!has(oldSelf.%[1]s) || oldSelf.%[1]s == "" || (has(self.%[1]s) && self.%[1]s == oldSelf.%[1]s)'
+                  message: Create a new binding to change the %[2]s.
+`, idField, target)
 	before, after, ok := strings.Cut(string(data), marker)
 	if !ok {
 		return fmt.Errorf("missing forProvider in %s", path)
@@ -202,12 +202,14 @@ func main() {
 		os.Exit(1)
 	}
 
-	for _, file := range []string{
-		"cm.yandex-cloud.jet.crossplane.io_certificateiambindings.yaml",
-		"cm.yandex-cloud.m.jet.crossplane.io_certificateiambindings.yaml",
+	for _, binding := range []struct{ file, idField, target string }{
+		{"cm.yandex-cloud.jet.crossplane.io_certificateiambindings.yaml", "certificateId", "certificate"},
+		{"cm.yandex-cloud.m.jet.crossplane.io_certificateiambindings.yaml", "certificateId", "certificate"},
+		{"dns.yandex-cloud.jet.crossplane.io_zoneiambindings.yaml", "dnsZoneId", "DNS zone"},
+		{"dns.yandex-cloud.m.jet.crossplane.io_zoneiambindings.yaml", "dnsZoneId", "DNS zone"},
 	} {
-		if err := protectCertificateBinding(filepath.Join(crdDir, file)); err != nil {
-			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+		if err := protectIAMBinding(filepath.Join(crdDir, binding.file), binding.idField, binding.target); err != nil {
+			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", binding.file, err)
 			os.Exit(1)
 		}
 	}

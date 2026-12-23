@@ -19,7 +19,6 @@ package common
 import (
 	"context"
 	"crypto/tls"
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -67,7 +66,7 @@ func ConfigureCertificateManager(p *config.Provider, serviceAccount config.Refer
 	})
 	certificate := config.Reference{Type: "Certificate"}
 	p.AddResourceConfigurator("yandex_cm_certificate_iam_binding", func(r *config.Resource) {
-		r.ExternalName = certificateBindingExternalName()
+		r.ExternalName = IAMBindingExternalName("certificate_id")
 		r.References["certificate_id"] = certificate
 		r.References["members"] = serviceAccount
 	})
@@ -285,27 +284,4 @@ func recoverCertificateRead(ctx context.Context, d *schema.ResourceData, meta an
 		return diag.FromErr(clearManagedFields(d))
 	}
 	return nil
-}
-
-// The Framework connector reconstructs state directly, without calling ImportState.
-// Accept Terraform's comma-separated import key as well as the persisted state ID.
-func certificateBindingExternalName() config.ExternalName {
-	name := IAMExternalName("certificate_id", "role")
-	name.GetIDFn = func(_ context.Context, external string, params, _ map[string]any) (string, error) {
-		if external == "" {
-			return "", nil
-		}
-		certificate, _ := params["certificate_id"].(string)
-		role, _ := params["role"].(string)
-		id := certificate + "/" + role
-		if certificate == "" || role == "" || (external != id && external != certificate+","+role) {
-			return "", fmt.Errorf("certificateId and role must match the binding external name %q", external)
-		}
-		return id, nil
-	}
-	name.GetImportIDFn = func(ctx context.Context, external string, params, setup map[string]any) (string, error) {
-		id, err := name.GetIDFn(ctx, external, params, setup)
-		return strings.Replace(id, "/", ",", 1), err
-	}
-	return name
 }

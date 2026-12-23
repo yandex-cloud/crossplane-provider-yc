@@ -23,14 +23,14 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func TestCertificateRoleDelta(t *testing.T) {
+func TestRoleDelta(t *testing.T) {
 	keep := &access.AccessBinding{RoleId: "viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "keep"}}
 	remove := &access.AccessBinding{RoleId: "viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "remove"}}
 	other := &access.AccessBinding{RoleId: "auditor", Subject: keep.GetSubject()}
 	add := &access.AccessBinding{RoleId: "viewer", Subject: &access.Subject{Type: "system", Id: "group:organization:org:users"}}
 	current := []*access.AccessBinding{keep, remove, other}
 
-	delta, err := certificateRoleDelta("viewer", []string{"serviceAccount:keep", "system:group:organization:org:users"}, current)
+	delta, err := roleDelta("viewer", []string{"serviceAccount:keep", "system:group:organization:org:users"}, current)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,11 +40,11 @@ func TestCertificateRoleDelta(t *testing.T) {
 		t.Fatalf("unexpected role update: %v", delta.Deltas)
 	}
 
-	same, err := certificateRoleDelta("viewer", []string{"serviceAccount:remove", "serviceAccount:keep"}, current)
+	same, err := roleDelta("viewer", []string{"serviceAccount:remove", "serviceAccount:keep"}, current)
 	if err != nil || len(same.Deltas) != 0 {
 		t.Fatalf("a repeated reconcile changed grants: %v, %v", same, err)
 	}
-	deleted, err := certificateRoleDelta("viewer", nil, current)
+	deleted, err := roleDelta("viewer", nil, current)
 	if err != nil || len(deleted.Deltas) != 2 {
 		t.Fatalf("expected two revocations: %v, %v", deleted, err)
 	}
@@ -53,7 +53,7 @@ func TestCertificateRoleDelta(t *testing.T) {
 			t.Fatalf("unexpected change on deletion: %v", change)
 		}
 	}
-	if _, err := certificateRoleDelta("viewer", []string{"malformed"}, current); err == nil {
+	if _, err := roleDelta("viewer", []string{"malformed"}, current); err == nil {
 		t.Fatal("accepted malformed member")
 	}
 }

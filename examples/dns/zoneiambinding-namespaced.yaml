@@ -1,0 +1,58 @@
+apiVersion: vpc.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: Network
+metadata:
+  name: dns-ns-net
+  namespace: default
+spec:
+  forProvider:
+    name: dns-ns-net-${data.randomId}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: dns.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: Zone
+metadata:
+  name: dns-ns-zone
+  namespace: default
+spec:
+  forProvider:
+    name: dns-ns-zone-${data.randomId}
+    zone: "ns-${data.randomId}.example.com."
+    public: false
+    privateNetworksRefs:
+      - name: dns-ns-net
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: iam.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: ServiceAccount
+metadata:
+  name: dns-ns-sa
+  namespace: default
+spec:
+  forProvider:
+    name: dns-ns-sa-${data.randomId}
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: dns.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: ZoneIAMBinding
+metadata:
+  name: dns-ns-zone-iam-binding
+  namespace: default
+  annotations:
+    meta.upbound.io/example-id: dns/v1alpha1/zoneiambinding-namespaced
+spec:
+  forProvider:
+    dnsZoneIdRef:
+      name: dns-ns-zone
+    role: dns.viewer
+    serviceAccountRef:
+      - name: dns-ns-sa
+    sleepAfter: 5
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -61,7 +61,7 @@ spec:
                 x-kubernetes-validations:
                 - rule: self.role == oldSelf.role
                   message: Create a new binding to change the role.
-                - rule: '!has(oldSelf.certificateId) || (has(self.certificateId) && self.certificateId == oldSelf.certificateId)'
+                - rule: '!has(oldSelf.certificateId) || oldSelf.certificateId == "" || (has(self.certificateId) && self.certificateId == oldSelf.certificateId)'
                   message: Create a new binding to change the certificate.
                 properties:
                   certificateId:

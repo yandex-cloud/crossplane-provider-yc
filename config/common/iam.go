@@ -17,6 +17,7 @@ limitations under the License.
 package common
 
 import (
+	"context"
 	"crypto/sha256"
 	"fmt"
 	"strings"
@@ -58,4 +59,27 @@ func IAMExternalName(identityFields ...string) config.ExternalName {
 		DisableNameInitializer: true,
 		IdentifierFields:       fields,
 	}
+}
+
+// IAMBindingExternalName accepts both the Terraform import key and the state ID.
+// Upjet reconstructs Framework state directly, without calling ImportState.
+func IAMBindingExternalName(idField string) config.ExternalName {
+	name := IAMExternalName(idField, "role")
+	name.GetIDFn = func(_ context.Context, external string, params, _ map[string]any) (string, error) {
+		if external == "" {
+			return "", nil
+		}
+		target, _ := params[idField].(string)
+		role, _ := params["role"].(string)
+		id := target + "/" + role
+		if target == "" || role == "" || (external != id && external != target+","+role) {
+			return "", fmt.Errorf("%s and role must match the binding external name %q", idField, external)
+		}
+		return id, nil
+	}
+	name.GetImportIDFn = func(ctx context.Context, external string, params, setup map[string]any) (string, error) {
+		id, err := name.GetIDFn(ctx, external, params, setup)
+		return strings.Replace(id, "/", ",", 1), err
+	}
+	return name
 }

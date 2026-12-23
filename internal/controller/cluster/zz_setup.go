@@ -50,6 +50,7 @@ import (
 	transfer "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/datatransfer/transfer"
 	recordset "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/dns/recordset"
 	zone "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/dns/zone"
+	zoneiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/dns/zoneiambinding"
 	cloudiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/iam/cloudiambinding"
 	cloudiammember "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/iam/cloudiammember"
 	folderiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/iam/folderiambinding"
@@ -135,6 +136,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		transfer.Setup,
 		recordset.Setup,
 		zone.Setup,
+		zoneiambinding.Setup,
 		cloudiambinding.Setup,
 		cloudiammember.Setup,
 		folderiambinding.Setup,
@@ -226,6 +228,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		transfer.SetupGated,
 		recordset.SetupGated,
 		zone.SetupGated,
+		zoneiambinding.SetupGated,
 		cloudiambinding.SetupGated,
 		cloudiammember.SetupGated,
 		folderiambinding.SetupGated,
@@ -316,6 +319,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		transfer.SetupWebhookWithManager,
 		recordset.SetupWebhookWithManager,
 		zone.SetupWebhookWithManager,
+		zoneiambinding.SetupWebhookWithManager,
 		cloudiambinding.SetupWebhookWithManager,
 		cloudiammember.SetupWebhookWithManager,
 		folderiambinding.SetupWebhookWithManager,

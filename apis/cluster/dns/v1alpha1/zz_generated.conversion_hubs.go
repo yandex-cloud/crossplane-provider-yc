@@ -25,3 +25,6 @@ func (tr *Recordset) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *Zone) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ZoneIAMBinding) Hub() {}

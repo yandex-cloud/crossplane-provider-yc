@@ -23,7 +23,9 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/config"
 
+	"github.com/yandex-cloud/crossplane-provider-yc/config/cluster/iam"
 	"github.com/yandex-cloud/crossplane-provider-yc/config/cluster/vpc"
+	"github.com/yandex-cloud/crossplane-provider-yc/config/common"
 )
 
 // Configure adds configurations for dns group.
@@ -31,6 +33,16 @@ func Configure(p *config.Provider) {
 	p.AddResourceConfigurator("yandex_dns_zone", func(r *config.Resource) {
 		r.References["private_networks"] = config.Reference{
 			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Network"),
+		}
+	})
+	p.AddResourceConfigurator("yandex_dns_zone_iam_binding", func(r *config.Resource) {
+		r.ExternalName = common.IAMBindingExternalName("dns_zone_id")
+		r.References["dns_zone_id"] = config.Reference{Type: "Zone"}
+		r.References["members"] = config.Reference{
+			Type:              fmt.Sprintf("%s.%s", iam.ApisPackagePath, iam.ServiceAccountType),
+			Extractor:         fmt.Sprintf("%s.%s", iam.ConfigPath, iam.ServiceAccountRefValueFn),
+			RefFieldName:      iam.ServiceAccountRefFieldName,
+			SelectorFieldName: iam.ServiceAccountSelectorFieldName,
 		}
 	})
 	p.AddResourceConfigurator("yandex_dns_recordset", func(r *config.Resource) {

@@ -1,0 +1,16 @@
+apiVersion: dns.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: ZoneIAMBinding
+metadata:
+  name: example-zone-iam-binding
+  annotations:
+    meta.upbound.io/example-id: dns/v1alpha1/zoneiambinding
+spec:
+  forProvider:
+    dnsZoneIdRef:
+      name: example-zone
+    role: dns.viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

@@ -81,6 +81,7 @@ func (Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_container_repository.NewResource,
 		yandex_datatransfer_endpoint.NewResource,
 		yandex_datatransfer_transfer.NewResource,
+		newDNSZoneIAMBinding,
 		yandex_iam_service_account.NewResource,
 		yandex_iam_service_account_iam_binding.NewResource,
 		yandex_iam_service_account_iam_member.NewResource,

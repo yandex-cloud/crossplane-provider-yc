@@ -1,0 +1,3 @@
+kind: Fixed
+body: Allow `CertificateIAMBinding` to resolve a certificate reference when `certificateId` is explicitly empty.
+time: 2026-12-23T16:38:21.140370143+03:00
