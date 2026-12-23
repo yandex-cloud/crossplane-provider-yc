@@ -29,6 +29,14 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	certificate "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/certificatemanager/framework/yandex_cm_certificate_iam_binding"
+	diskPlacementGroup "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_disk_placement_group_iam_binding"
+	filesystem "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_filesystem_iam_binding"
+	gpuCluster "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_gpu_cluster_iam_binding"
+	image "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_image_iam_binding"
+	instance "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_instance_iam_binding"
+	placementGroup "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_placement_group_iam_binding"
+	snapshot "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_snapshot_iam_binding"
+	snapshotSchedule "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_snapshot_schedule_iam_binding"
 	dns "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/dns/framework/yandex_dns_zone_iam_binding"
 	iam "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/iam/framework/iam_access"
 	"google.golang.org/grpc/codes"
@@ -43,20 +51,72 @@ type bindingResource interface {
 
 type iamBinding struct {
 	bindingResource
-	idField string
+	idField         string
+	protectExisting bool
+}
+
+func computeBinding(updater bindingResource, idField string) resource.Resource {
+	return &iamBinding{bindingResource: updater, idField: idField, protectExisting: true}
 }
 
 func newCertificateIAMBinding() resource.Resource {
 	return &iamBinding{bindingResource: &certificate.IAMUpdater{}, idField: "certificate_id"}
 }
 
+func newDiskPlacementGroupIAMBinding() resource.Resource {
+	return computeBinding(&diskPlacementGroup.IAMUpdater{}, "disk_placement_group_id")
+}
+
+func newFilesystemIAMBinding() resource.Resource {
+	return computeBinding(&filesystem.IAMUpdater{}, "filesystem_id")
+}
+
+func newGpuClusterIAMBinding() resource.Resource {
+	return computeBinding(&gpuCluster.IAMUpdater{}, "gpu_cluster_id")
+}
+
+func newImageIAMBinding() resource.Resource {
+	return computeBinding(&image.IAMUpdater{}, "image_id")
+}
+
+func newInstanceIAMBinding() resource.Resource {
+	return computeBinding(&instance.IAMUpdater{}, "instance_id")
+}
+
+func newPlacementGroupIAMBinding() resource.Resource {
+	return computeBinding(&placementGroup.IAMUpdater{}, "placement_group_id")
+}
+
+func newSnapshotIAMBinding() resource.Resource {
+	return computeBinding(&snapshot.IAMUpdater{}, "snapshot_id")
+}
+
+func newSnapshotScheduleIAMBinding() resource.Resource {
+	return computeBinding(&snapshotSchedule.IAMUpdater{}, "snapshot_schedule_id")
+}
+
 func newDNSZoneIAMBinding() resource.Resource {
 	return &iamBinding{bindingResource: &dns.IAMUpdater{}, idField: "dns_zone_id"}
 }
 
-// The upstream reader filters the role by the members in prior state. Read
-// the whole role as during import so that Upjet can reconcile extra grants.
 func (b *iamBinding) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	// Upjet constructs an initial state from the spec even without an import
+	// key. Returning an existing role here would immediately authorize Update
+	// to revoke grants that the new binding has never managed.
+	if b.protectExisting {
+		var id types.String
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("id"), &id)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+		if id.ValueString() == "" {
+			resp.State.RemoveResource(ctx)
+			return
+		}
+	}
+
+	// The upstream reader filters the role by the members in prior state. Read
+	// the whole role as during import so that Upjet can reconcile extra grants.
 	resp.Diagnostics.Append(req.State.SetAttribute(ctx, path.Root("members"), []string{})...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -65,7 +125,7 @@ func (b *iamBinding) Read(ctx context.Context, req resource.ReadRequest, resp *r
 }
 
 func (b *iamBinding) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics)
+	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics, !b.protectExisting)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -81,16 +141,16 @@ func (b *iamBinding) Create(ctx context.Context, req resource.CreateRequest, res
 }
 
 func (b *iamBinding) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics)
+	b.reconcileRole(ctx, tfsdk.State(req.Plan), &resp.State, &resp.Diagnostics, true)
 }
 
 func (b *iamBinding) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	b.reconcileRole(ctx, req.State, nil, &resp.Diagnostics)
+	b.reconcileRole(ctx, req.State, nil, &resp.Diagnostics, true)
 }
 
 // Replacing the whole policy from a snapshot can lose concurrent changes
 // to other roles. Send only deltas for the role owned by this binding.
-func (b *iamBinding) reconcileRole(ctx context.Context, state tfsdk.State, result *tfsdk.State, ds *diag.Diagnostics) {
+func (b *iamBinding) reconcileRole(ctx context.Context, state tfsdk.State, result *tfsdk.State, ds *diag.Diagnostics, allowRevocation bool) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 	defer cancel()
 	deleting := result == nil
@@ -120,6 +180,15 @@ func (b *iamBinding) reconcileRole(ctx context.Context, state tfsdk.State, resul
 	if err != nil {
 		ds.AddError("Invalid IAM binding", err.Error())
 		return
+	}
+	if !allowRevocation {
+		for _, change := range delta.Deltas {
+			if change.GetAction() == access.AccessBindingAction_REMOVE {
+				ds.AddError("IAM role already has other members", fmt.Sprintf(
+					"Include all existing members or import the role with crossplane.io/external-name=%s,%s to replace its membership.", id, role))
+				return
+			}
+		}
 	}
 	if len(delta.Deltas) > 0 {
 		if err := b.UpdateResourceIamPolicy(ctx, delta); err != nil {

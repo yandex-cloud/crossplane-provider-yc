@@ -1,0 +1,3 @@
+kind: Added
+body: Add cluster-scoped and namespaced IAM bindings for Compute instances, filesystems, disk placement groups, GPU clusters, images, placement groups, snapshots and snapshot schedules.
+time: 2026-12-23T21:05:06.372888184+03:00

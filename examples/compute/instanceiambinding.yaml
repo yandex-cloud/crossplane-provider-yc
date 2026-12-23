@@ -1,0 +1,16 @@
+apiVersion: compute.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: InstanceIAMBinding
+metadata:
+  name: example-instance-iam-binding
+  annotations:
+    meta.upbound.io/example-id: compute/v1alpha1/instanceiambinding
+spec:
+  forProvider:
+    instanceIdRef:
+      name: example-instance
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

@@ -1,0 +1,16 @@
+apiVersion: compute.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: SnapshotScheduleIAMBinding
+metadata:
+  name: example-ss-iam-binding
+  annotations:
+    meta.upbound.io/example-id: compute/v1alpha1/snapshotscheduleiambinding
+spec:
+  forProvider:
+    snapshotScheduleIdRef:
+      name: example-ss
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

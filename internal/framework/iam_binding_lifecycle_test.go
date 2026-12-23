@@ -80,18 +80,18 @@ func TestDNSZoneIAMBinding(t *testing.T) {
 			if err := tc.mr.SetParameters(params); err != nil {
 				t.Fatal(err)
 			}
-			testDNSBindingLifecycle(t, tc.mr, cfg)
+			testBindingLifecycle(t, tc.mr, cfg, "dns.v1.DnsZoneService", "zone", "dns.viewer")
 		})
 	}
 }
 
-func testDNSBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource) {
+func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, service, id, role string) {
 	t.Helper()
-	other := &access.AccessBinding{RoleId: "dns.editor", Subject: &access.Subject{Type: "serviceAccount", Id: "desired"}}
-	want := &access.AccessBinding{RoleId: "dns.viewer", Subject: other.GetSubject()}
-	extra := &access.AccessBinding{RoleId: "dns.viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "extra"}}
-	zone := &dnsZone{grants: []*access.AccessBinding{other}}
-	setup := zone.setup(t)
+	other := &access.AccessBinding{RoleId: "editor", Subject: &access.Subject{Type: "serviceAccount", Id: "desired"}}
+	want := &access.AccessBinding{RoleId: role, Subject: other.GetSubject()}
+	extra := &access.AccessBinding{RoleId: role, Subject: &access.Subject{Type: "serviceAccount", Id: "extra"}}
+	target := &bindingTarget{service: service, id: id, grants: []*access.AccessBinding{other}}
+	setup := target.setup(t)
 	log := logging.NewNopLogger()
 	observe := func(exists, upToDate bool) managed.ExternalClient {
 		t.Helper()
@@ -110,58 +110,90 @@ func testDNSBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfi
 	}
 
 	imported := mr.DeepCopyObject().(resource.Terraformed)
-	if _, err := observe(false, false).Create(t.Context(), mr); err != nil || mr.GetID() != "zone/dns.viewer" {
+	if _, err := observe(false, false).Create(t.Context(), mr); err != nil || mr.GetID() != id+"/"+role {
 		t.Fatalf("create returned ID %q, error %v", mr.GetID(), err)
 	}
-	zone.checkWrite(t, access.AccessBindingAction_ADD, want)
-	zone.grants = append(zone.grants, want)
+	target.checkWrite(t, access.AccessBindingAction_ADD, want)
+	target.grants = append(target.grants, want)
 
 	mr = imported
-	meta.SetExternalName(mr, "zone,dns.viewer")
+	meta.SetExternalName(mr, id+","+role)
 	observe(true, true)
-	if mr.GetID() != "zone/dns.viewer" || meta.GetExternalName(mr) != mr.GetID() {
+	if mr.GetID() != id+"/"+role || meta.GetExternalName(mr) != mr.GetID() {
 		t.Fatalf("import returned ID %q and external name %q", mr.GetID(), meta.GetExternalName(mr))
 	}
-	zone.grants = append(zone.grants, extra)
+	// Add a member, then remove it through a second update.
+	params, err := mr.GetParameters()
+	if err != nil {
+		t.Fatal(err)
+	}
+	params["members"] = []any{"serviceAccount:desired", "serviceAccount:extra"}
+	if err := mr.SetParameters(params); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := observe(true, false).Update(t.Context(), mr); err != nil {
 		t.Fatal(err)
 	}
-	zone.checkWrite(t, access.AccessBindingAction_REMOVE, extra)
-	zone.grants = []*access.AccessBinding{other, want}
+	target.checkWrite(t, access.AccessBindingAction_ADD, extra)
+	target.grants = append(target.grants, extra)
+	observe(true, true)
+	params["members"] = []any{"serviceAccount:desired"}
+	if err := mr.SetParameters(params); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := observe(true, false).Update(t.Context(), mr); err != nil {
+		t.Fatal(err)
+	}
+	target.checkWrite(t, access.AccessBindingAction_REMOVE, extra)
+	target.grants = []*access.AccessBinding{other, want}
+	observe(true, true)
+	// A member granted outside Terraform must be observed after a restart.
+	target.grants = append(target.grants, extra)
+	if _, err := observe(true, false).Update(t.Context(), mr); err != nil {
+		t.Fatal(err)
+	}
+	target.checkWrite(t, access.AccessBindingAction_REMOVE, extra)
+	target.grants = []*access.AccessBinding{other, want}
 	observe(true, true)
 	external := observe(true, true)
-	if len(zone.writes) != 0 {
-		t.Fatalf("unexpected writes during repeated observation: %v", zone.writes)
+	if len(target.writes) != 0 {
+		t.Fatalf("unexpected writes during repeated observation: %v", target.writes)
 	}
 	if _, err := external.Delete(t.Context(), mr); err != nil {
 		t.Fatal(err)
 	}
-	zone.checkWrite(t, access.AccessBindingAction_REMOVE, want)
-	zone.grants = []*access.AccessBinding{other}
+	target.checkWrite(t, access.AccessBindingAction_REMOVE, want)
+	target.grants = []*access.AccessBinding{other}
 	observe(false, false)
 }
 
-// Intercept only the DNS API. Upjet and the Terraform resource run normally.
-type dnsZone struct {
-	grants []*access.AccessBinding
-	writes []*access.UpdateAccessBindingsRequest
+// Intercept only the target service. Upjet and the Terraform resource run normally.
+type bindingTarget struct {
+	service string
+	id      string
+	grants  []*access.AccessBinding
+	writes  []*access.UpdateAccessBindingsRequest
 }
 
-func (z *dnsZone) checkWrite(t *testing.T, action access.AccessBindingAction, grant *access.AccessBinding) {
+func (b *bindingTarget) checkWrite(t *testing.T, action access.AccessBindingAction, grant *access.AccessBinding) {
 	t.Helper()
 	want := &access.UpdateAccessBindingsRequest{
-		ResourceId:          "zone",
+		ResourceId:          b.id,
 		AccessBindingDeltas: []*access.AccessBindingDelta{{Action: action, AccessBinding: grant}},
 	}
-	if len(z.writes) != 1 || !proto.Equal(z.writes[0], want) {
-		t.Fatalf("expected only %v, got %v", want, z.writes)
+	if len(b.writes) != 1 || !proto.Equal(b.writes[0], want) {
+		t.Fatalf("expected only %v, got %v", want, b.writes)
 	}
-	z.writes = nil
+	b.writes = nil
 }
 
-func (z *dnsZone) setup(t *testing.T) terraform.SetupFn {
+func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 	t.Helper()
-	empty, err := anypb.New(&emptypb.Empty{})
+	var result proto.Message = &access.AccessBindingsOperationResult{}
+	if b.service == "dns.v1.DnsZoneService" {
+		result = &emptypb.Empty{}
+	}
+	response, err := anypb.New(result)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -171,20 +203,20 @@ func (z *dnsZone) setup(t *testing.T) terraform.SetupFn {
 			"yandex.cloud": endpoints.NewEndpointParams("localhost:0"),
 		})),
 		options.WithCustomDialOptions(grpc.WithUnaryInterceptor(func(_ context.Context, method string, req, reply any, _ *grpc.ClientConn, _ grpc.UnaryInvoker, _ ...grpc.CallOption) error {
-			if !strings.HasPrefix(method, "/yandex.cloud.dns.v1.DnsZoneService/") {
+			if !strings.HasPrefix(method, "/yandex.cloud."+b.service+"/") {
 				return fmt.Errorf("unexpected service: %s", method)
 			}
 			switch r := req.(type) {
 			case *access.ListAccessBindingsRequest:
-				if r.GetResourceId() != "zone" {
-					return fmt.Errorf("unexpected zone: %s", r.GetResourceId())
+				if r.GetResourceId() != b.id {
+					return fmt.Errorf("unexpected target: %s", r.GetResourceId())
 				}
-				reply.(*access.ListAccessBindingsResponse).AccessBindings = z.grants
+				reply.(*access.ListAccessBindingsResponse).AccessBindings = b.grants
 			case *access.UpdateAccessBindingsRequest:
-				z.writes = append(z.writes, r)
+				b.writes = append(b.writes, r)
 				op := reply.(*operation.Operation)
 				op.Done = true
-				op.Result = &operation.Operation_Response{Response: empty}
+				op.Result = &operation.Operation_Response{Response: response}
 			default:
 				return fmt.Errorf("unexpected call: %s", method)
 			}

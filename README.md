@@ -91,6 +91,20 @@ spec:
 `ClusterProviderConfig`, in both `v1alpha1` and `v1beta1`. If omitted, the
 Terraform provider keeps its default `storage.yandexcloud.net` endpoint.
 
+### Manage Compute IAM bindings
+
+The [instance binding](examples/compute/instanceiambinding.yaml) and the bindings
+for filesystems, disk placement groups, GPU clusters, images, placement groups,
+snapshots and snapshot schedules manage one role on an existing resource.
+Use one binding per target and role. To change either, create a new binding.
+
+On first use, include all current members of that role. To take over the role
+and replace its membership, set `metadata.annotations["crossplane.io/external-name"]`
+to `<resource-id>,<role>`, for example `<instance-id>,viewer`. The provider stores
+the identity as `<resource-id>/<role>`. Reconciliation revokes grants omitted from
+the managed role. Deleting the binding revokes that role and preserves the
+target and its other roles.
+
 ### Update crossplane-provider-yc
 
 Update provider version on new tag (e.g. v0.4.1):

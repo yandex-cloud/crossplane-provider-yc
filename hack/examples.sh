@@ -8,7 +8,9 @@ function join {
   fi
 }
 
-all=$(find ${1} -name "*.yaml" -not -path "*/mdb/*" -not -path "*/datatransfer/*" -not -path "*/ydb/*" -not -path "*/organizationmanager/*" -not -path "*/alb/*" -not -path "*/compute/gpucluster.yaml")
+# Both the GPU cluster and its binding require GPU quota.
+all=$(find ${1} -name "*.yaml" -not -path "*/mdb/*" -not -path "*/datatransfer/*" -not -path "*/ydb/*" -not -path "*/organizationmanager/*" -not -path "*/alb/*" \
+  -not -path "*/compute/gpucluster.yaml" -not -path "*/compute/gpuclusteriambinding.yaml")
 
 
 join $all

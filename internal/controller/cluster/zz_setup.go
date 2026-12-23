@@ -36,14 +36,22 @@ import (
 	disk "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/disk"
 	diskiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/diskiambinding"
 	diskplacementgroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/diskplacementgroup"
+	diskplacementgroupiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/diskplacementgroupiambinding"
 	filesystem "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/filesystem"
+	filesystemiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/filesystemiambinding"
 	gpucluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/gpucluster"
+	gpuclusteriambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/gpuclusteriambinding"
 	image "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/image"
+	imageiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/imageiambinding"
 	instance "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/instance"
 	instancegroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/instancegroup"
+	instanceiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/instanceiambinding"
 	placementgroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/placementgroup"
+	placementgroupiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/placementgroupiambinding"
 	snapshot "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/snapshot"
+	snapshotiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/snapshotiambinding"
 	snapshotschedule "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/snapshotschedule"
+	snapshotscheduleiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/compute/snapshotscheduleiambinding"
 	registry "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/container/registry"
 	repository "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/container/repository"
 	endpoint "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/datatransfer/endpoint"
@@ -122,14 +130,22 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		disk.Setup,
 		diskiambinding.Setup,
 		diskplacementgroup.Setup,
+		diskplacementgroupiambinding.Setup,
 		filesystem.Setup,
+		filesystemiambinding.Setup,
 		gpucluster.Setup,
+		gpuclusteriambinding.Setup,
 		image.Setup,
+		imageiambinding.Setup,
 		instance.Setup,
 		instancegroup.Setup,
+		instanceiambinding.Setup,
 		placementgroup.Setup,
+		placementgroupiambinding.Setup,
 		snapshot.Setup,
+		snapshotiambinding.Setup,
 		snapshotschedule.Setup,
+		snapshotscheduleiambinding.Setup,
 		registry.Setup,
 		repository.Setup,
 		endpoint.Setup,
@@ -214,14 +230,22 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		disk.SetupGated,
 		diskiambinding.SetupGated,
 		diskplacementgroup.SetupGated,
+		diskplacementgroupiambinding.SetupGated,
 		filesystem.SetupGated,
+		filesystemiambinding.SetupGated,
 		gpucluster.SetupGated,
+		gpuclusteriambinding.SetupGated,
 		image.SetupGated,
+		imageiambinding.SetupGated,
 		instance.SetupGated,
 		instancegroup.SetupGated,
+		instanceiambinding.SetupGated,
 		placementgroup.SetupGated,
+		placementgroupiambinding.SetupGated,
 		snapshot.SetupGated,
+		snapshotiambinding.SetupGated,
 		snapshotschedule.SetupGated,
+		snapshotscheduleiambinding.SetupGated,
 		registry.SetupGated,
 		repository.SetupGated,
 		endpoint.SetupGated,
@@ -305,14 +329,22 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		disk.SetupWebhookWithManager,
 		diskiambinding.SetupWebhookWithManager,
 		diskplacementgroup.SetupWebhookWithManager,
+		diskplacementgroupiambinding.SetupWebhookWithManager,
 		filesystem.SetupWebhookWithManager,
+		filesystemiambinding.SetupWebhookWithManager,
 		gpucluster.SetupWebhookWithManager,
+		gpuclusteriambinding.SetupWebhookWithManager,
 		image.SetupWebhookWithManager,
+		imageiambinding.SetupWebhookWithManager,
 		instance.SetupWebhookWithManager,
 		instancegroup.SetupWebhookWithManager,
+		instanceiambinding.SetupWebhookWithManager,
 		placementgroup.SetupWebhookWithManager,
+		placementgroupiambinding.SetupWebhookWithManager,
 		snapshot.SetupWebhookWithManager,
+		snapshotiambinding.SetupWebhookWithManager,
 		snapshotschedule.SetupWebhookWithManager,
+		snapshotscheduleiambinding.SetupWebhookWithManager,
 		registry.SetupWebhookWithManager,
 		repository.SetupWebhookWithManager,
 		endpoint.SetupWebhookWithManager,

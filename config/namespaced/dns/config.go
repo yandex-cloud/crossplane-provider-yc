@@ -38,12 +38,7 @@ func Configure(p *config.Provider) {
 	p.AddResourceConfigurator("yandex_dns_zone_iam_binding", func(r *config.Resource) {
 		r.ExternalName = common.IAMBindingExternalName("dns_zone_id")
 		r.References["dns_zone_id"] = config.Reference{Type: "Zone"}
-		r.References["members"] = config.Reference{
-			Type:              fmt.Sprintf("%s.%s", iam.ApisPackagePath, iam.ServiceAccountType),
-			Extractor:         fmt.Sprintf("%s.%s", iam.ConfigPath, iam.ServiceAccountRefValueFn),
-			RefFieldName:      iam.ServiceAccountRefFieldName,
-			SelectorFieldName: iam.ServiceAccountSelectorFieldName,
-		}
+		r.References["members"] = iam.ServiceAccountReference()
 	})
 	p.AddResourceConfigurator("yandex_dns_recordset", func(r *config.Resource) {
 		r.References["zone_id"] = config.Reference{

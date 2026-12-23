@@ -83,3 +83,71 @@ func IAMBindingExternalName(idField string) config.ExternalName {
 	}
 	return name
 }
+
+// ConfigureIAM reuses the service account reference for all IAM grants in this scope.
+func ConfigureIAM(p *config.Provider, serviceAccount config.Reference) {
+	ConfigureCertificateManager(p, serviceAccount)
+	configureComputeIAMBindings(p, serviceAccount)
+
+	// References within the IAM API group use the unqualified type name.
+	localMember := serviceAccount
+	localMember.Type = ServiceAccountType
+	configureServiceAccounts(p, localMember)
+	configureResourceManagerIAM(p, localMember)
+}
+
+func configureComputeIAMBindings(p *config.Provider, serviceAccount config.Reference) {
+	// Disk keeps the original provider's state ID convention.
+	p.AddResourceConfigurator("yandex_compute_disk_iam_binding", func(r *config.Resource) {
+		r.ExternalName = IAMExternalName("disk_id", "role")
+		r.References["disk_id"] = config.Reference{Type: "Disk"}
+		r.References["members"] = serviceAccount
+	})
+
+	for target, kind := range map[string]string{
+		"disk_placement_group": "DiskPlacementGroup",
+		"filesystem":           "Filesystem",
+		"gpu_cluster":          "GpuCluster",
+		"image":                "Image",
+		"instance":             "Instance",
+		"placement_group":      "PlacementGroup",
+		"snapshot":             "Snapshot",
+		"snapshot_schedule":    "SnapshotSchedule",
+	} {
+		p.AddResourceConfigurator("yandex_compute_"+target+"_iam_binding", func(r *config.Resource) {
+			idField := target + "_id"
+			r.ExternalName = IAMBindingExternalName(idField)
+			r.References[idField] = config.Reference{Type: kind}
+			r.References["members"] = serviceAccount
+		})
+	}
+}
+
+func configureResourceManagerIAM(p *config.Provider, serviceAccount config.Reference) {
+	member := func(name, idField string) {
+		p.AddResourceConfigurator(name, func(r *config.Resource) {
+			r.ShortGroup = "iam"
+			r.ExternalName = IAMExternalName(idField, "role", "member")
+			r.References["member"] = serviceAccount
+		})
+	}
+	binding := func(name, idField string, members config.Reference) {
+		p.AddResourceConfigurator(name, func(r *config.Resource) {
+			r.ShortGroup = "iam"
+			r.ExternalName = IAMExternalName(idField, "role")
+			r.References["members"] = members
+		})
+	}
+
+	member("yandex_organizationmanager_group_iam_member", "group_id")
+	member("yandex_resourcemanager_cloud_iam_member", "cloud_id")
+	member("yandex_resourcemanager_folder_iam_member", "folder_id")
+	binding("yandex_organizationmanager_organization_iam_binding", "organization_id", serviceAccount)
+	binding("yandex_resourcemanager_cloud_iam_binding", "cloud_id", serviceAccount)
+
+	// Preserve the plural reference fields on the existing folder binding.
+	folderMember := serviceAccount
+	folderMember.RefFieldName = "ServiceAccountsRef"
+	folderMember.SelectorFieldName = "ServiceAccountsSelector"
+	binding("yandex_resourcemanager_folder_iam_binding", "folder_id", folderMember)
+}

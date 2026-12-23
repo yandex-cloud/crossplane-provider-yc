@@ -19,8 +19,6 @@ limitations under the License.
 package kms
 
 import (
-	"fmt"
-
 	"github.com/crossplane/upjet/v2/pkg/config"
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config/cluster/iam"
@@ -38,11 +36,6 @@ func Configure(p *config.Provider) {
 		r.References["symmetric_key_id"] = config.Reference{
 			Type: "SymmetricKey",
 		}
-		r.References["members"] = config.Reference{
-			Type:              fmt.Sprintf("%s.%s", iam.ApisPackagePath, "ServiceAccount"),
-			Extractor:         fmt.Sprintf("%s.%s", iam.ConfigPath, iam.ServiceAccountRefValueFn),
-			RefFieldName:      "ServiceAccountRef",
-			SelectorFieldName: "ServiceAccountSelector",
-		}
+		r.References["members"] = iam.ServiceAccountReference()
 	})
 }

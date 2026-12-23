@@ -202,15 +202,24 @@ func main() {
 		os.Exit(1)
 	}
 
-	for _, binding := range []struct{ file, idField, target string }{
-		{"cm.yandex-cloud.jet.crossplane.io_certificateiambindings.yaml", "certificateId", "certificate"},
-		{"cm.yandex-cloud.m.jet.crossplane.io_certificateiambindings.yaml", "certificateId", "certificate"},
-		{"dns.yandex-cloud.jet.crossplane.io_zoneiambindings.yaml", "dnsZoneId", "DNS zone"},
-		{"dns.yandex-cloud.m.jet.crossplane.io_zoneiambindings.yaml", "dnsZoneId", "DNS zone"},
+	for _, binding := range []struct{ group, plural, idField, target string }{
+		{"cm", "certificateiambindings", "certificateId", "certificate"},
+		{"compute", "diskplacementgroupiambindings", "diskPlacementGroupId", "disk placement group"},
+		{"compute", "filesystemiambindings", "filesystemId", "filesystem"},
+		{"compute", "gpuclusteriambindings", "gpuClusterId", "GPU cluster"},
+		{"compute", "imageiambindings", "imageId", "image"},
+		{"compute", "instanceiambindings", "instanceId", "instance"},
+		{"compute", "placementgroupiambindings", "placementGroupId", "placement group"},
+		{"compute", "snapshotiambindings", "snapshotId", "snapshot"},
+		{"compute", "snapshotscheduleiambindings", "snapshotScheduleId", "snapshot schedule"},
+		{"dns", "zoneiambindings", "dnsZoneId", "DNS zone"},
 	} {
-		if err := protectIAMBinding(filepath.Join(crdDir, binding.file), binding.idField, binding.target); err != nil {
-			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", binding.file, err)
-			os.Exit(1)
+		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
+			file := fmt.Sprintf("%s.%s_%s.yaml", binding.group, domain, binding.plural)
+			if err := protectIAMBinding(filepath.Join(crdDir, file), binding.idField, binding.target); err != nil {
+				fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+				os.Exit(1)
+			}
 		}
 	}
 

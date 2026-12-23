@@ -1,0 +1,16 @@
+apiVersion: compute.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: PlacementGroupIAMBinding
+metadata:
+  name: example-pg-iam-binding
+  annotations:
+    meta.upbound.io/example-id: compute/v1alpha1/placementgroupiambinding
+spec:
+  forProvider:
+    placementGroupIdRef:
+      name: example-pg
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default
