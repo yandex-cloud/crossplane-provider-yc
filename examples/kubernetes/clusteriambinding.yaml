@@ -1,0 +1,16 @@
+apiVersion: kubernetes.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: ClusterIAMBinding
+metadata:
+  name: example-cluster-iam-binding
+  annotations:
+    meta.upbound.io/example-id: kubernetes/v1alpha1/clusteriambinding
+spec:
+  forProvider:
+    clusterIdRef:
+      name: example-cluster
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

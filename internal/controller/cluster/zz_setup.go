@@ -74,6 +74,8 @@ import (
 	symmetrickey "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kms/symmetrickey"
 	symmetrickeyiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kms/symmetrickeyiambinding"
 	cluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kubernetes/cluster"
+	clusteriambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kubernetes/clusteriambinding"
+	clusteriammember "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kubernetes/clusteriammember"
 	nodegroup "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/kubernetes/nodegroup"
 	networkloadbalancer "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/lb/networkloadbalancer"
 	targetgrouplb "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/lb/targetgroup"
@@ -168,6 +170,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		symmetrickey.Setup,
 		symmetrickeyiambinding.Setup,
 		cluster.Setup,
+		clusteriambinding.Setup,
+		clusteriammember.Setup,
 		nodegroup.Setup,
 		networkloadbalancer.Setup,
 		targetgrouplb.Setup,
@@ -268,6 +272,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		symmetrickey.SetupGated,
 		symmetrickeyiambinding.SetupGated,
 		cluster.SetupGated,
+		clusteriambinding.SetupGated,
+		clusteriammember.SetupGated,
 		nodegroup.SetupGated,
 		networkloadbalancer.SetupGated,
 		targetgrouplb.SetupGated,
@@ -367,6 +373,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		symmetrickey.SetupWebhookWithManager,
 		symmetrickeyiambinding.SetupWebhookWithManager,
 		cluster.SetupWebhookWithManager,
+		clusteriambinding.SetupWebhookWithManager,
+		clusteriammember.SetupWebhookWithManager,
 		nodegroup.SetupWebhookWithManager,
 		networkloadbalancer.SetupWebhookWithManager,
 		targetgrouplb.SetupWebhookWithManager,

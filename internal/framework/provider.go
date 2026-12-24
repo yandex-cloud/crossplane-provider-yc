@@ -93,6 +93,8 @@ func (Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_iam_service_account.NewResource,
 		yandex_iam_service_account_iam_binding.NewResource,
 		yandex_iam_service_account_iam_member.NewResource,
+		newKubernetesClusterIAMBinding,
+		newKubernetesClusterIAMMember,
 		yandex_kms_symmetric_key.NewResource,
 		yandex_kms_symmetric_key_iam_binding.NewResource,
 		yandex_lb_target_group.NewResource,

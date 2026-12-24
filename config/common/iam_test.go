@@ -109,3 +109,50 @@ func TestIAMExternalName(t *testing.T) {
 		})
 	}
 }
+
+func TestIAMGrantExternalName(t *testing.T) {
+	for _, tc := range []struct {
+		fields []string
+		key    string
+		id     string
+	}{
+		{[]string{"cluster_id", "role"}, "cluster,viewer", "cluster/viewer"},
+		{[]string{"cluster_id", "role", "member"}, "cluster,viewer,system:group:organization:org:users", "cluster/viewer/system:group:organization:org:users"},
+	} {
+		t.Run(tc.key, func(t *testing.T) {
+			name := iamGrantExternalName(tc.fields...)
+			params := make(map[string]any)
+			for i, value := range strings.Split(tc.key, ",") {
+				params[tc.fields[i]] = value
+			}
+			for _, external := range []string{tc.key, tc.id} {
+				if got, err := name.GetIDFn(t.Context(), external, params, nil); err != nil || got != tc.id {
+					t.Errorf("state ID for %q = %q, %v", external, got, err)
+				}
+				if got, err := name.GetImportIDFn(t.Context(), external, params, nil); err != nil || got != tc.key {
+					t.Errorf("import key for %q = %q, %v", external, got, err)
+				}
+			}
+			for _, field := range tc.fields {
+				value := params[field]
+				for _, bad := range []string{"", "serviceAccount:other"} {
+					params[field] = bad
+					if _, err := name.GetIDFn(t.Context(), tc.key, params, nil); err == nil {
+						t.Errorf("accepted import with %s = %q", field, bad)
+					}
+				}
+				params[field] = value
+			}
+		})
+	}
+}
+
+func TestIAMGrantInvalidMember(t *testing.T) {
+	name := iamGrantExternalName("cluster_id", "role", "member")
+	for _, member := range []string{"missing-type", ":id", "serviceAccount:", "userAccount:one,userAccount:two"} {
+		params := map[string]any{"cluster_id": "cluster", "role": "viewer", "member": member}
+		if _, err := name.GetIDFn(t.Context(), "cluster,viewer,"+member, params, nil); err == nil {
+			t.Errorf("accepted malformed IAM member %q", member)
+		}
+	}
+}

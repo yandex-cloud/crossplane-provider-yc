@@ -19,6 +19,7 @@ package framework_test
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -80,41 +81,45 @@ func TestDNSZoneIAMBinding(t *testing.T) {
 			if err := tc.mr.SetParameters(params); err != nil {
 				t.Fatal(err)
 			}
-			testBindingLifecycle(t, tc.mr, cfg, "dns.v1.DnsZoneService", "zone", "dns.viewer")
+			target := &bindingTarget{service: "dns.v1.DnsZoneService", id: "zone"}
+			target.testBindingLifecycle(t, tc.mr, cfg, "dns.viewer")
 		})
 	}
 }
 
-func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, service, id, role string) {
+func observeGrant(t *testing.T, connector managed.ExternalConnector, mr resource.Terraformed, exists, upToDate bool) managed.ExternalClient {
 	t.Helper()
+	external, err := connector.Connect(t.Context(), mr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	obs, err := external.Observe(t.Context(), mr)
+	if err != nil || obs.ResourceExists != exists || (exists && obs.ResourceUpToDate != upToDate) {
+		t.Fatalf("want exists=%t, up to date=%t, got %+v, %v", exists, upToDate, obs, err)
+	}
+	return external
+}
+
+func (target *bindingTarget) testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, role string) {
+	t.Helper()
+	id := target.id
 	other := &access.AccessBinding{RoleId: "editor", Subject: &access.Subject{Type: "serviceAccount", Id: "desired"}}
 	want := &access.AccessBinding{RoleId: role, Subject: other.GetSubject()}
 	extra := &access.AccessBinding{RoleId: role, Subject: &access.Subject{Type: "serviceAccount", Id: "extra"}}
-	target := &bindingTarget{service: service, id: id, grants: []*access.AccessBinding{other}}
-	setup := target.setup(t)
-	log := logging.NewNopLogger()
+	target.grants = append(target.grants, other)
+	connect := target.connectorFactory(t, cfg)
 	observe := func(exists, upToDate bool) managed.ExternalClient {
 		t.Helper()
 		// Start with an empty state cache to exercise import and controller restarts.
-		connector := controller.NewTerraformPluginFrameworkConnector(nil, setup, cfg,
-			controller.NewOperationStore(log), controller.WithTerraformPluginFrameworkLogger(log))
-		external, err := connector.Connect(t.Context(), mr)
-		if err != nil {
-			t.Fatal(err)
-		}
-		obs, err := external.Observe(t.Context(), mr)
-		if err != nil || obs.ResourceExists != exists || (exists && obs.ResourceUpToDate != upToDate) {
-			t.Fatalf("want exists=%t, up to date=%t, got %+v, %v", exists, upToDate, obs, err)
-		}
-		return external
+		return observeGrant(t, connect(), mr, exists, upToDate)
 	}
 
 	imported := mr.DeepCopyObject().(resource.Terraformed)
-	if _, err := observe(false, false).Create(t.Context(), mr); err != nil || mr.GetID() != id+"/"+role {
-		t.Fatalf("create returned ID %q, error %v", mr.GetID(), err)
+	if _, err := observe(false, false).Create(t.Context(), mr); err != nil || mr.GetID() != id+"/"+role || meta.GetExternalName(mr) != mr.GetID() {
+		t.Fatalf("create returned ID %q, external name %q, error %v", mr.GetID(), meta.GetExternalName(mr), err)
 	}
 	target.checkWrite(t, access.AccessBindingAction_ADD, want)
-	target.grants = append(target.grants, want)
+	observe(true, true)
 
 	mr = imported
 	meta.SetExternalName(mr, id+","+role)
@@ -135,7 +140,6 @@ func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.R
 		t.Fatal(err)
 	}
 	target.checkWrite(t, access.AccessBindingAction_ADD, extra)
-	target.grants = append(target.grants, extra)
 	observe(true, true)
 	params["members"] = []any{"serviceAccount:desired"}
 	if err := mr.SetParameters(params); err != nil {
@@ -145,7 +149,6 @@ func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.R
 		t.Fatal(err)
 	}
 	target.checkWrite(t, access.AccessBindingAction_REMOVE, extra)
-	target.grants = []*access.AccessBinding{other, want}
 	observe(true, true)
 	// A member granted outside Terraform must be observed after a restart.
 	target.grants = append(target.grants, extra)
@@ -153,7 +156,6 @@ func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.R
 		t.Fatal(err)
 	}
 	target.checkWrite(t, access.AccessBindingAction_REMOVE, extra)
-	target.grants = []*access.AccessBinding{other, want}
 	observe(true, true)
 	external := observe(true, true)
 	if len(target.writes) != 0 {
@@ -163,7 +165,6 @@ func testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.R
 		t.Fatal(err)
 	}
 	target.checkWrite(t, access.AccessBindingAction_REMOVE, want)
-	target.grants = []*access.AccessBinding{other}
 	observe(false, false)
 }
 
@@ -185,6 +186,17 @@ func (b *bindingTarget) checkWrite(t *testing.T, action access.AccessBindingActi
 		t.Fatalf("expected only %v, got %v", want, b.writes)
 	}
 	b.writes = nil
+}
+
+func (b *bindingTarget) connectorFactory(t *testing.T, cfg *ujconfig.Resource) func() managed.ExternalConnector {
+	t.Helper()
+	setup := b.setup(t)
+	log := logging.NewNopLogger()
+	return func() managed.ExternalConnector {
+		return controller.NewTerraformPluginFrameworkConnector(nil, setup, cfg,
+			controller.NewOperationStore(log), controller.WithTerraformPluginFrameworkLogger(log),
+			controller.WithTerraformPluginFrameworkManagementPolicies(true))
+	}
 }
 
 func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
@@ -214,6 +226,20 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 				reply.(*access.ListAccessBindingsResponse).AccessBindings = b.grants
 			case *access.UpdateAccessBindingsRequest:
 				b.writes = append(b.writes, r)
+				// IAMMember reads back the new policy in the same Create call.
+				for _, delta := range r.GetAccessBindingDeltas() {
+					grant := delta.GetAccessBinding()
+					switch delta.GetAction() {
+					case access.AccessBindingAction_ADD:
+						b.grants = append(b.grants, grant)
+					case access.AccessBindingAction_REMOVE:
+						b.grants = slices.DeleteFunc(b.grants, func(g *access.AccessBinding) bool {
+							return proto.Equal(g, grant)
+						})
+					case access.AccessBindingAction_ACCESS_BINDING_ACTION_UNSPECIFIED:
+						return fmt.Errorf("unexpected IAM delta: %s", delta)
+					}
+				}
 				op := reply.(*operation.Operation)
 				op.Done = true
 				op.Result = &operation.Operation_Response{Response: response}

@@ -20,6 +20,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/crossplane/upjet/v2/pkg/config"
@@ -37,13 +38,9 @@ func IAMExternalName(identityFields ...string) config.ExternalName {
 				return id, nil
 			}
 
-			values := make([]string, 0, len(fields))
-			for _, field := range fields {
-				value, ok := tfState[field].(string)
-				if !ok || value == "" {
-					return "", fmt.Errorf("cannot reconstruct IAM external name: field %q is missing or empty in Terraform state", field)
-				}
-				values = append(values, value)
+			values, err := iamIdentityValues(tfState, fields)
+			if err != nil {
+				return "", err
 			}
 
 			id := strings.Join(values, "/")
@@ -61,25 +58,54 @@ func IAMExternalName(identityFields ...string) config.ExternalName {
 	}
 }
 
-// IAMBindingExternalName accepts both the Terraform import key and the state ID.
-// Upjet reconstructs Framework state directly, without calling ImportState.
+func iamIdentityValues(params map[string]any, fields []string) ([]string, error) {
+	values := make([]string, len(fields))
+	for i, field := range fields {
+		value, _ := params[field].(string)
+		if value == "" {
+			return nil, fmt.Errorf("cannot reconstruct IAM external name: field %q is missing or empty", field)
+		}
+		values[i] = value
+	}
+	return values, nil
+}
+
+// IAMBindingExternalName identifies the role managed by an IAM binding.
 func IAMBindingExternalName(idField string) config.ExternalName {
-	name := IAMExternalName(idField, "role")
+	return iamGrantExternalName(idField, "role")
+}
+
+// Upjet reconstructs Framework state without calling ImportState. Accept both
+// formats, but never let an import key point at a different grant than the spec.
+func iamGrantExternalName(fields ...string) config.ExternalName {
+	name := IAMExternalName(fields...)
+	singleMember := slices.Contains(fields, "member")
 	name.GetIDFn = func(_ context.Context, external string, params, _ map[string]any) (string, error) {
-		if external == "" {
+		// A member can already exist on first read. Its computed ID must
+		// match the plan even before Crossplane records the external name.
+		if singleMember {
+			member, _ := params["member"].(string)
+			kind, id, _ := strings.Cut(member, ":")
+			if kind == "" || id == "" || strings.Contains(member, ",") {
+				return "", fmt.Errorf("expected IAM member type:id, got %q", member)
+			}
+		} else if external == "" {
+			// A binding needs an explicit import before it can revoke grants.
 			return "", nil
 		}
-		target, _ := params[idField].(string)
-		role, _ := params["role"].(string)
-		id := target + "/" + role
-		if target == "" || role == "" || (external != id && external != target+","+role) {
-			return "", fmt.Errorf("%s and role must match the binding external name %q", idField, external)
+		values, err := iamIdentityValues(params, fields)
+		if err != nil {
+			return "", err
+		}
+		id := strings.Join(values, "/")
+		if external != "" && external != id && external != strings.Join(values, ",") {
+			return "", fmt.Errorf("%s must match the IAM external name %q", strings.Join(fields, ", "), external)
 		}
 		return id, nil
 	}
 	name.GetImportIDFn = func(ctx context.Context, external string, params, setup map[string]any) (string, error) {
 		id, err := name.GetIDFn(ctx, external, params, setup)
-		return strings.Replace(id, "/", ",", 1), err
+		return strings.Replace(id, "/", ",", len(fields)-1), err
 	}
 	return name
 }
@@ -88,12 +114,29 @@ func IAMBindingExternalName(idField string) config.ExternalName {
 func ConfigureIAM(p *config.Provider, serviceAccount config.Reference) {
 	ConfigureCertificateManager(p, serviceAccount)
 	configureComputeIAMBindings(p, serviceAccount)
+	configureKubernetesIAM(p, serviceAccount)
 
 	// References within the IAM API group use the unqualified type name.
 	localMember := serviceAccount
 	localMember.Type = ServiceAccountType
 	configureServiceAccounts(p, localMember)
 	configureResourceManagerIAM(p, localMember)
+}
+
+func configureKubernetesIAM(p *config.Provider, serviceAccount config.Reference) {
+	grant := func(name, field string, identity config.ExternalName) {
+		p.AddResourceConfigurator(name, func(r *config.Resource) {
+			r.ExternalName = identity
+			r.References["cluster_id"] = config.Reference{Type: "Cluster"}
+			r.References[field] = serviceAccount
+		})
+	}
+	// Async Create can finish before the external name is persisted. Keep the
+	// ID for binding state reconstruction without planning an empty ID.
+	binding := IAMBindingExternalName("cluster_id")
+	binding.TFPluginFrameworkOptions.ComputedIdentifierAttributes = []string{"id"}
+	grant("yandex_kubernetes_cluster_iam_binding", "members", binding)
+	grant("yandex_kubernetes_cluster_iam_member", "member", iamGrantExternalName("cluster_id", "role", "member"))
 }
 
 func configureComputeIAMBindings(p *config.Provider, serviceAccount config.Reference) {

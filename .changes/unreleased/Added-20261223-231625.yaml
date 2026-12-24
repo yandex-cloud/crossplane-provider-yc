@@ -1,0 +1,3 @@
+kind: Added
+body: Manage Kubernetes cluster access with cluster-scoped and namespaced `ClusterIAMBinding` and `ClusterIAMMember` resources.
+time: 2026-12-23T23:16:25.717528579+03:00

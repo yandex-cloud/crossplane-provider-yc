@@ -55,7 +55,7 @@ type iamBinding struct {
 	protectExisting bool
 }
 
-func computeBinding(updater bindingResource, idField string) resource.Resource {
+func protectedBinding(updater bindingResource, idField string) resource.Resource {
 	return &iamBinding{bindingResource: updater, idField: idField, protectExisting: true}
 }
 
@@ -64,35 +64,35 @@ func newCertificateIAMBinding() resource.Resource {
 }
 
 func newDiskPlacementGroupIAMBinding() resource.Resource {
-	return computeBinding(&diskPlacementGroup.IAMUpdater{}, "disk_placement_group_id")
+	return protectedBinding(&diskPlacementGroup.IAMUpdater{}, "disk_placement_group_id")
 }
 
 func newFilesystemIAMBinding() resource.Resource {
-	return computeBinding(&filesystem.IAMUpdater{}, "filesystem_id")
+	return protectedBinding(&filesystem.IAMUpdater{}, "filesystem_id")
 }
 
 func newGpuClusterIAMBinding() resource.Resource {
-	return computeBinding(&gpuCluster.IAMUpdater{}, "gpu_cluster_id")
+	return protectedBinding(&gpuCluster.IAMUpdater{}, "gpu_cluster_id")
 }
 
 func newImageIAMBinding() resource.Resource {
-	return computeBinding(&image.IAMUpdater{}, "image_id")
+	return protectedBinding(&image.IAMUpdater{}, "image_id")
 }
 
 func newInstanceIAMBinding() resource.Resource {
-	return computeBinding(&instance.IAMUpdater{}, "instance_id")
+	return protectedBinding(&instance.IAMUpdater{}, "instance_id")
 }
 
 func newPlacementGroupIAMBinding() resource.Resource {
-	return computeBinding(&placementGroup.IAMUpdater{}, "placement_group_id")
+	return protectedBinding(&placementGroup.IAMUpdater{}, "placement_group_id")
 }
 
 func newSnapshotIAMBinding() resource.Resource {
-	return computeBinding(&snapshot.IAMUpdater{}, "snapshot_id")
+	return protectedBinding(&snapshot.IAMUpdater{}, "snapshot_id")
 }
 
 func newSnapshotScheduleIAMBinding() resource.Resource {
-	return computeBinding(&snapshotSchedule.IAMUpdater{}, "snapshot_schedule_id")
+	return protectedBinding(&snapshotSchedule.IAMUpdater{}, "snapshot_schedule_id")
 }
 
 func newDNSZoneIAMBinding() resource.Resource {
@@ -134,7 +134,9 @@ func (b *iamBinding) Create(ctx context.Context, req resource.CreateRequest, res
 	if sleep.ValueInt64() > 0 {
 		select {
 		case <-ctx.Done():
-			resp.Diagnostics.AddError("Waiting for IAM grants", ctx.Err().Error())
+			// The grants are already applied. Failing the optional wait would
+			// prevent Upjet from recording the binding ID needed for deletion.
+			resp.Diagnostics.AddWarning("Waiting for IAM grants", ctx.Err().Error())
 		case <-time.After(time.Duration(sleep.ValueInt64()) * time.Second):
 		}
 	}

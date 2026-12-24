@@ -23,11 +23,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/meta"
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
-	"github.com/crossplane/upjet/v2/pkg/controller"
 	"github.com/crossplane/upjet/v2/pkg/resource"
 	"github.com/google/go-cmp/cmp"
 	"github.com/yandex-cloud/go-genproto/yandex/cloud/access"
@@ -112,32 +110,27 @@ func TestComputeIAMBindings(t *testing.T) {
 					t.Fatal(err)
 				}
 				service := "compute.v1." + kind + "Service"
-				testExistingComputeGrants(t, mr, cfg, service)
-				testBindingLifecycle(t, mr, cfg, service, "target-id", "viewer")
+				testExistingGrants(t, mr, cfg, service)
+				targetAPI := &bindingTarget{service: service, id: "target-id"}
+				targetAPI.testBindingLifecycle(t, mr, cfg, "viewer")
 			})
 		}
 	}
 }
 
-func testExistingComputeGrants(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, service string) {
+func testExistingGrants(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, service string) {
 	t.Helper()
 	existing := &access.AccessBinding{RoleId: "viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "existing"}}
 	target := &bindingTarget{service: service, id: "target-id", grants: []*access.AccessBinding{existing}}
-	setup := target.setup(t)
-	log := logging.NewNopLogger()
+	connect := target.connectorFactory(t, cfg)
 	for _, id := range []string{"existing", "desired"} {
 		existing.Subject.Id = id
 		fresh := mr.DeepCopyObject().(resource.Terraformed)
-		connector := controller.NewTerraformPluginFrameworkConnector(nil, setup, cfg,
-			controller.NewOperationStore(log), controller.WithTerraformPluginFrameworkLogger(log))
-		external, err := connector.Connect(t.Context(), fresh)
-		if err != nil {
-			t.Fatal(err)
+		external := observeGrant(t, connect(), fresh, false, false)
+		if meta.GetExternalName(fresh) != "" {
+			t.Fatalf("unexpected adoption: %q", meta.GetExternalName(fresh))
 		}
-		if obs, err := external.Observe(t.Context(), fresh); err != nil || obs.ResourceExists || meta.GetExternalName(fresh) != "" {
-			t.Fatalf("unexpected adoption: %+v, %v", obs, err)
-		}
-		_, err = external.Create(t.Context(), fresh)
+		_, err := external.Create(t.Context(), fresh)
 		if id == "existing" {
 			if err == nil || !strings.Contains(err.Error(), "target-id,viewer") {
 				t.Fatalf("expected import instructions, got %v", err)
@@ -158,12 +151,16 @@ type referenceBinding interface {
 
 func testBindingReferences(t *testing.T, reader client.Reader, mr resource.Terraformed, field string, want map[string]any) {
 	t.Helper()
+	accountRef := `[{"name":"account"}]`
+	if _, single := want["member"]; single {
+		accountRef = `{"name":"account"}`
+	}
 	for _, fields := range []string{
-		`"%sRef":{"name":"target"},"serviceAccountRef":[{"name":"account"}]`,
+		`"%sRef":{"name":"target"},"serviceAccountRef":` + accountRef,
 		`"%sSelector":{"matchLabels":{"name":"target"}},"serviceAccountSelector":{"matchLabels":{"name":"account"}}`,
 	} {
 		binding := mr.DeepCopyObject().(referenceBinding)
-		body := fmt.Sprintf(`{"spec":{"forProvider":{"role":"viewer",`+fields+`}}}`, field)
+		body := fmt.Sprintf(`{"spec":{"forProvider":{"role":%q,`+fields+`}}}`, want["role"], field)
 		if err := json.Unmarshal([]byte(body), binding); err != nil {
 			t.Fatal(err)
 		}

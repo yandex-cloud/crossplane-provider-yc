@@ -105,6 +105,32 @@ the identity as `<resource-id>/<role>`. Reconciliation revokes grants omitted fr
 the managed role. Deleting the binding revokes that role and preserves the
 target and its other roles.
 
+### Manage Kubernetes cluster access
+
+Choose one way to manage each role on a cluster, across both API scopes.
+The examples use different roles so they can run together.
+
+* [ClusterIAMBinding](examples/kubernetes/clusteriambinding.yaml) manages all
+  members of one role. Use one binding per role. On creation, include all
+  existing members or import the role to take over its membership.
+  Reconciliation revokes omitted grants. Deleting the binding revokes the
+  role for all its members.
+* [ClusterIAMMember](examples/kubernetes/clusteriammember.yaml) grants a role
+  to one subject. Deleting it preserves other members of the role.
+
+Both resources preserve the cluster and its other roles. To change the
+cluster, role or individual subject, create a new resource.
+
+To import a grant, set `metadata.annotations["crossplane.io/external-name"]`
+to the import key matching `spec.forProvider`. The provider records the state
+ID in `status.atProvider.id`. With `LateInitialize` enabled, it also replaces
+the import key in the annotation with that ID.
+
+| Resource | Import key | State ID |
+|---|---|---|
+| ClusterIAMBinding | `<cluster-id>,<role>` | `<cluster-id>/<role>` |
+| ClusterIAMMember | `<cluster-id>,<role>,serviceAccount:<id>` | `<cluster-id>/<role>/serviceAccount:<id>` |
+
 ### Update crossplane-provider-yc
 
 Update provider version on new tag (e.g. v0.4.1):

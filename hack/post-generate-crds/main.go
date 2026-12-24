@@ -145,20 +145,31 @@ func injectRoleImmutability(crdFile, resourceName string) error {
 	return nil
 }
 
-// The reference resolver treats both absent and empty IDs as unresolved.
-// Once set, the target ID and role identify the binding for its entire life.
-func protectIAMBinding(path, idField, target string) error {
+// Allow references to resolve once, then keep the grant identifiable for deletion.
+func protectIAMGrant(path, idField, target string, singleMember bool) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return err
 	}
 	const marker = "              forProvider:\n"
+	kind := "binding"
+	if singleMember {
+		kind = "membership"
+	}
 	validation := fmt.Sprintf(`                x-kubernetes-validations:
                 - rule: self.role == oldSelf.role
-                  message: Create a new binding to change the role.
-                - rule: '!has(oldSelf.%[1]s) || oldSelf.%[1]s == "" || (has(self.%[1]s) && self.%[1]s == oldSelf.%[1]s)'
-                  message: Create a new binding to change the %[2]s.
-`, idField, target)
+                  message: Create a new %s to change the role.
+`, kind)
+	// The reference resolver treats both absent and empty values as unresolved.
+	protectReference := func(field, label string) string {
+		return fmt.Sprintf(`                - rule: '!has(oldSelf.%[1]s) || oldSelf.%[1]s == "" || (has(self.%[1]s) && self.%[1]s == oldSelf.%[1]s)'
+                  message: Create a new %[2]s to change the %[3]s.
+`, field, kind, label)
+	}
+	validation += protectReference(idField, target)
+	if singleMember {
+		validation += protectReference("member", "member")
+	}
 	before, after, ok := strings.Cut(string(data), marker)
 	if !ok {
 		return fmt.Errorf("missing forProvider in %s", path)
@@ -202,7 +213,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	for _, binding := range []struct{ group, plural, idField, target string }{
+	for _, grant := range []struct{ group, plural, idField, target string }{
 		{"cm", "certificateiambindings", "certificateId", "certificate"},
 		{"compute", "diskplacementgroupiambindings", "diskPlacementGroupId", "disk placement group"},
 		{"compute", "filesystemiambindings", "filesystemId", "filesystem"},
@@ -213,10 +224,13 @@ func main() {
 		{"compute", "snapshotiambindings", "snapshotId", "snapshot"},
 		{"compute", "snapshotscheduleiambindings", "snapshotScheduleId", "snapshot schedule"},
 		{"dns", "zoneiambindings", "dnsZoneId", "DNS zone"},
+		{"kubernetes", "clusteriambindings", "clusterId", "cluster"},
+		{"kubernetes", "clusteriammembers", "clusterId", "cluster"},
 	} {
 		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
-			file := fmt.Sprintf("%s.%s_%s.yaml", binding.group, domain, binding.plural)
-			if err := protectIAMBinding(filepath.Join(crdDir, file), binding.idField, binding.target); err != nil {
+			file := fmt.Sprintf("%s.%s_%s.yaml", grant.group, domain, grant.plural)
+			singleMember := strings.HasSuffix(grant.plural, "iammembers")
+			if err := protectIAMGrant(filepath.Join(crdDir, file), grant.idField, grant.target, singleMember); err != nil {
 				fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
 				os.Exit(1)
 			}
