@@ -100,6 +100,58 @@ func observeGrant(t *testing.T, connector managed.ExternalConnector, mr resource
 	return external
 }
 
+func (target *bindingTarget) testGrantLifecycle(t *testing.T, p *ujconfig.Provider, bindingMR, memberMR resource.Terraformed, memberRole string) {
+	t.Helper()
+	peer := &access.AccessBinding{RoleId: memberRole, Subject: &access.Subject{Type: "serviceAccount", Id: "peer"}}
+	want := &access.AccessBinding{RoleId: memberRole, Subject: &access.Subject{Type: "serviceAccount", Id: "desired"}}
+	target.grants = append(target.grants, peer)
+	connect := target.connectorFactory(t, p.Resources[memberMR.GetTerraformResourceType()])
+	id := target.id + "/" + memberRole + "/serviceAccount:desired"
+	imported := memberMR.DeepCopyObject().(resource.Terraformed)
+	external := observeGrant(t, connect(), memberMR, false, false)
+	if _, err := external.Create(t.Context(), memberMR); err != nil || memberMR.GetID() != id || meta.GetExternalName(memberMR) != id {
+		t.Fatalf("create returned ID %q, external name %q, error %v", memberMR.GetID(), meta.GetExternalName(memberMR), err)
+	}
+	target.checkWrite(t, access.AccessBindingAction_ADD, want)
+	// A grant can already exist when a member is first reconciled.
+	observeGrant(t, connect(), imported.DeepCopyObject().(resource.Terraformed), true, true)
+
+	// Manage a different role on the same resource while both members exist.
+	target.testBindingLifecycle(t, bindingMR, p.Resources[bindingMR.GetTerraformResourceType()], "viewer")
+	meta.SetExternalName(imported, target.id+","+memberRole+",serviceAccount:desired")
+	connector := connect()
+	observeGrant(t, connector, imported, true, true)
+	if imported.GetID() != id || meta.GetExternalName(imported) != id {
+		t.Fatalf("import returned ID %q and external name %q", imported.GetID(), meta.GetExternalName(imported))
+	}
+
+	// Only sleep_after is mutable. Its update must converge without writing IAM.
+	params, err := imported.GetParameters()
+	if err != nil {
+		t.Fatal(err)
+	}
+	params["sleep_after"] = 1
+	if err := imported.SetParameters(params); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := observeGrant(t, connector, imported, true, false).Update(t.Context(), imported); err != nil {
+		t.Fatal(err)
+	}
+	observeGrant(t, connector, imported, true, true)
+	external = observeGrant(t, connect(), imported, true, true)
+	if len(target.writes) != 0 {
+		t.Fatalf("unexpected writes during member import or update: %v", target.writes)
+	}
+	if _, err := external.Delete(t.Context(), imported); err != nil {
+		t.Fatal(err)
+	}
+	target.checkWrite(t, access.AccessBindingAction_REMOVE, want)
+	observeGrant(t, connect(), imported, false, false)
+	if !slices.Contains(target.grants, peer) {
+		t.Fatal("member deletion also revoked the other subject's grant")
+	}
+}
+
 func (target *bindingTarget) testBindingLifecycle(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, role string) {
 	t.Helper()
 	id := target.id
@@ -170,10 +222,17 @@ func (target *bindingTarget) testBindingLifecycle(t *testing.T, mr resource.Terr
 
 // Intercept only the target service. Upjet and the Terraform resource run normally.
 type bindingTarget struct {
-	service string
-	id      string
-	grants  []*access.AccessBinding
-	writes  []*access.UpdateAccessBindingsRequest
+	kube        client.Client
+	accept      func()
+	service     string
+	id          string
+	grants      []*access.AccessBinding
+	writes      []*access.UpdateAccessBindingsRequest
+	listErr     error
+	updateErr   error
+	operationID string
+	pollErr     error
+	done        bool
 }
 
 func (b *bindingTarget) checkWrite(t *testing.T, action access.AccessBindingAction, grant *access.AccessBinding) {
@@ -193,7 +252,7 @@ func (b *bindingTarget) connectorFactory(t *testing.T, cfg *ujconfig.Resource) f
 	setup := b.setup(t)
 	log := logging.NewNopLogger()
 	return func() managed.ExternalConnector {
-		return controller.NewTerraformPluginFrameworkConnector(nil, setup, cfg,
+		return controller.NewTerraformPluginFrameworkConnector(b.kube, setup, cfg,
 			controller.NewOperationStore(log), controller.WithTerraformPluginFrameworkLogger(log),
 			controller.WithTerraformPluginFrameworkManagementPolicies(true))
 	}
@@ -202,7 +261,7 @@ func (b *bindingTarget) connectorFactory(t *testing.T, cfg *ujconfig.Resource) f
 func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 	t.Helper()
 	var result proto.Message = &access.AccessBindingsOperationResult{}
-	if b.service == "dns.v1.DnsZoneService" {
+	if b.service == "dns.v1.DnsZoneService" || b.service == "ydb.v1.DatabaseService" {
 		result = &emptypb.Empty{}
 	}
 	response, err := anypb.New(result)
@@ -215,6 +274,18 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 			"yandex.cloud": endpoints.NewEndpointParams("localhost:0"),
 		})),
 		options.WithCustomDialOptions(grpc.WithUnaryInterceptor(func(_ context.Context, method string, req, reply any, _ *grpc.ClientConn, _ grpc.UnaryInvoker, _ ...grpc.CallOption) error {
+			if get, ok := req.(*operation.GetOperationRequest); ok {
+				if b.operationID == "" || get.GetOperationId() != b.operationID {
+					return fmt.Errorf("unexpected operation: %v", get)
+				}
+				if b.pollErr != nil {
+					return b.pollErr
+				}
+				op := reply.(*operation.Operation)
+				op.Id = b.operationID
+				op.Done = b.done
+				return nil
+			}
 			if !strings.HasPrefix(method, "/yandex.cloud."+b.service+"/") {
 				return fmt.Errorf("unexpected service: %s", method)
 			}
@@ -223,10 +294,23 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 				if r.GetResourceId() != b.id {
 					return fmt.Errorf("unexpected target: %s", r.GetResourceId())
 				}
+				if b.listErr != nil {
+					return b.listErr
+				}
 				reply.(*access.ListAccessBindingsResponse).AccessBindings = b.grants
 			case *access.UpdateAccessBindingsRequest:
+				if b.updateErr != nil {
+					return b.updateErr
+				}
 				b.writes = append(b.writes, r)
-				// IAMMember reads back the new policy in the same Create call.
+				if b.accept != nil {
+					b.accept()
+				}
+				if b.operationID != "" && !b.done {
+					reply.(*operation.Operation).Id = b.operationID
+					return nil
+				}
+				// Apply the deltas only when the operation has completed.
 				for _, delta := range r.GetAccessBindingDeltas() {
 					grant := delta.GetAccessBinding()
 					switch delta.GetAction() {
@@ -253,8 +337,11 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = sdk.Shutdown(context.Background()) })
-	return func(context.Context, client.Client, xpresource.Managed) (terraform.Setup, error) {
+	return func(_ context.Context, kube client.Client, mg xpresource.Managed) (terraform.Setup, error) {
+		if b.service == ydbService && kube == nil {
+			kube = newYDBTestClient(t, mg)
+		}
 		cfg := &providerconfig.Config{SDK: sdk}
-		return terraform.Setup{Meta: cfg, FrameworkProvider: framework.Provider{SDKConfig: cfg}}, nil
+		return terraform.Setup{Meta: cfg, FrameworkProvider: framework.NewProvider(cfg, mg, kube)}, nil
 	}
 }

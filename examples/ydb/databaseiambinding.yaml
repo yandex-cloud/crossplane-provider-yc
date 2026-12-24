@@ -1,0 +1,15 @@
+apiVersion: ydb.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: DatabaseIAMBinding
+metadata:
+  name: example-database-iam-binding
+  annotations:
+    meta.upbound.io/example-id: ydb/v1alpha1/databaseiambinding
+spec:
+  forProvider:
+    databaseId: ${data.ydbDatabaseId}
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa
+    sleepAfter: 5
+  providerConfigRef:
+    name: default

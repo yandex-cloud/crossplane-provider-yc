@@ -18,7 +18,6 @@ package framework_test
 
 import (
 	"context"
-	"slices"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -27,7 +26,6 @@ import (
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/crossplane/upjet/v2/pkg/resource"
-	"github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -122,54 +120,8 @@ func TestKubernetesClusterIAM(t *testing.T) {
 				}
 			})
 
-			peer := &access.AccessBinding{RoleId: "k8s.viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "peer"}}
-			want := &access.AccessBinding{RoleId: "k8s.viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "desired"}}
-			target := &bindingTarget{service: service, id: "target-id", grants: []*access.AccessBinding{peer}}
-			connect := target.connectorFactory(t, member)
-			const id = "target-id/k8s.viewer/serviceAccount:desired"
-			imported := tc.member.DeepCopyObject().(resource.Terraformed)
-			external := observeGrant(t, connect(), tc.member, false, false)
-			if _, err := external.Create(t.Context(), tc.member); err != nil || tc.member.GetID() != id || meta.GetExternalName(tc.member) != id {
-				t.Fatalf("create returned ID %q, external name %q, error %v", tc.member.GetID(), meta.GetExternalName(tc.member), err)
-			}
-			target.checkWrite(t, access.AccessBindingAction_ADD, want)
-			// A grant can already exist when a member is first reconciled.
-			observeGrant(t, connect(), imported.DeepCopyObject().(resource.Terraformed), true, true)
-
-			// Manage a different role on the same cluster while both members exist.
-			target.testBindingLifecycle(t, tc.binding, binding, "viewer")
-			meta.SetExternalName(imported, "target-id,k8s.viewer,serviceAccount:desired")
-			connector := connect()
-			observeGrant(t, connector, imported, true, true)
-			if imported.GetID() != id || meta.GetExternalName(imported) != id {
-				t.Fatalf("import returned ID %q and external name %q", imported.GetID(), meta.GetExternalName(imported))
-			}
-
-			// Only sleep_after is mutable. Its update must converge without writing IAM.
-			params, err := imported.GetParameters()
-			if err != nil {
-				t.Fatal(err)
-			}
-			params["sleep_after"] = 1
-			if err := imported.SetParameters(params); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := observeGrant(t, connector, imported, true, false).Update(t.Context(), imported); err != nil {
-				t.Fatal(err)
-			}
-			observeGrant(t, connector, imported, true, true)
-			external = observeGrant(t, connect(), imported, true, true)
-			if len(target.writes) != 0 {
-				t.Fatalf("unexpected writes during member import or update: %v", target.writes)
-			}
-			if _, err := external.Delete(t.Context(), imported); err != nil {
-				t.Fatal(err)
-			}
-			target.checkWrite(t, access.AccessBindingAction_REMOVE, want)
-			observeGrant(t, connect(), imported, false, false)
-			if !slices.Contains(target.grants, peer) {
-				t.Fatal("member deletion also revoked the other subject's grant")
-			}
+			target := &bindingTarget{service: service, id: "target-id"}
+			target.testGrantLifecycle(t, tc.provider, tc.binding, tc.member, "k8s.viewer")
 		})
 	}
 }

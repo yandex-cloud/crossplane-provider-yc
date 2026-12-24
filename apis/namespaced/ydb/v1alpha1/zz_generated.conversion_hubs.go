@@ -24,4 +24,10 @@ package v1alpha1
 func (tr *DatabaseDedicated) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *DatabaseIAMBinding) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *DatabaseIAMMember) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *DatabaseServerless) Hub() {}

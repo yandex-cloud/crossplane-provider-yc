@@ -19,6 +19,7 @@ package framework
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -39,7 +40,10 @@ import (
 	snapshotSchedule "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/compute/framework/yandex_compute_snapshot_schedule_iam_binding"
 	dns "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/dns/framework/yandex_dns_zone_iam_binding"
 	iam "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/iam/framework/iam_access"
+	kubernetes "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/k8s/framework/yandex_kubernetes_cluster_iam_binding"
+	ydb "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/ydb/framework/yandex_ydb_database_iam_binding"
 	"google.golang.org/grpc/codes"
+	"k8s.io/apimachinery/pkg/util/sets"
 )
 
 // Keep the generated resource's schema, configuration, import and plan hooks.
@@ -53,9 +57,10 @@ type iamBinding struct {
 	bindingResource
 	idField         string
 	protectExisting bool
+	pending         ydbGrantWrite
 }
 
-func protectedBinding(updater bindingResource, idField string) resource.Resource {
+func protectedBinding(updater bindingResource, idField string) *iamBinding {
 	return &iamBinding{bindingResource: updater, idField: idField, protectExisting: true}
 }
 
@@ -99,7 +104,33 @@ func newDNSZoneIAMBinding() resource.Resource {
 	return &iamBinding{bindingResource: &dns.IAMUpdater{}, idField: "dns_zone_id"}
 }
 
+func newKubernetesClusterIAMBinding() resource.Resource {
+	return protectedBinding(&kubernetes.IAMUpdater{}, "cluster_id")
+}
+
+func (p Provider) newYDBDatabaseIAMBinding() resource.Resource {
+	b := protectedBinding(&ydb.IAMUpdater{}, "database_id")
+	b.pending = p.pending
+	return b
+}
+
 func (b *iamBinding) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	if err := b.pending.checkOperation(ctx); err != nil {
+		resp.Diagnostics.AddError("Checking YDB IAM operation", err.Error())
+		return
+	}
+	// A failed Create may have applied only some additions. During deletion
+	// let the upstream reader filter the role to those subjects.
+	if members := b.pending.members(ctx, req.State, &resp.Diagnostics); len(members) > 0 && b.pending.deleting() {
+		resp.Diagnostics.Append(req.State.SetAttribute(ctx, path.Root("members"), sets.List(members))...)
+		if !resp.Diagnostics.HasError() {
+			b.bindingResource.Read(ctx, req, resp)
+		}
+		return
+	}
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	// Upjet constructs an initial state from the spec even without an import
 	// key. Returning an existing role here would immediately authorize Update
 	// to revoke grants that the new binding has never managed.
@@ -129,6 +160,11 @@ func (b *iamBinding) Create(ctx context.Context, req resource.CreateRequest, res
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	b.pending.clear()
+	waitForGrants(ctx, resp)
+}
+
+func waitForGrants(ctx context.Context, resp *resource.CreateResponse) {
 	var sleep types.Int64
 	resp.Diagnostics.Append(resp.State.GetAttribute(ctx, path.Root("sleep_after"), &sleep)...)
 	if sleep.ValueInt64() > 0 {
@@ -183,24 +219,43 @@ func (b *iamBinding) reconcileRole(ctx context.Context, state tfsdk.State, resul
 		ds.AddError("Invalid IAM binding", err.Error())
 		return
 	}
+	b.applyDelta(ctx, state, id, role, delta, deleting, allowRevocation, ds)
+	if !deleting && !ds.HasError() {
+		ds.Append(state.SetAttribute(ctx, path.Root("id"), id+"/"+role)...)
+		*result = state
+	}
+}
+
+func (b *iamBinding) applyDelta(ctx context.Context, state tfsdk.State, id, role string, delta *iam.PolicyDelta, deleting, allowRevocation bool, ds *diag.Diagnostics) {
+	pending := b.pending.members(ctx, state, ds)
+	if ds.HasError() {
+		return
+	}
 	if !allowRevocation {
 		for _, change := range delta.Deltas {
-			if change.GetAction() == access.AccessBindingAction_REMOVE {
+			if change.GetAction() == access.AccessBindingAction_REMOVE && !pending.Has(iam.CanonicalMember(change.GetAccessBinding())) {
 				ds.AddError("IAM role already has other members", fmt.Sprintf(
 					"Include all existing members or import the role with crossplane.io/external-name=%s,%s to replace its membership.", id, role))
 				return
 			}
 		}
 	}
-	if len(delta.Deltas) > 0 {
-		if err := b.UpdateResourceIamPolicy(ctx, delta); err != nil {
-			ds.AddError("Updating IAM grants", err.Error())
-			return
-		}
+	if deleting && len(pending) > 0 {
+		delta.Deltas = slices.DeleteFunc(delta.Deltas, func(d *access.AccessBindingDelta) bool {
+			return !pending.Has(iam.CanonicalMember(d.GetAccessBinding()))
+		})
 	}
-	if !deleting {
-		ds.Append(state.SetAttribute(ctx, path.Root("id"), id+"/"+role)...)
-		*result = state
+	if len(delta.Deltas) == 0 {
+		return
+	}
+	var err error
+	if !deleting && b.pending.object != nil {
+		err = b.pending.apply(ctx, id, role, delta.Deltas, !allowRevocation)
+	} else {
+		err = b.UpdateResourceIamPolicy(ctx, delta)
+	}
+	if err != nil {
+		ds.AddError("Updating IAM grants", err.Error())
 	}
 }
 

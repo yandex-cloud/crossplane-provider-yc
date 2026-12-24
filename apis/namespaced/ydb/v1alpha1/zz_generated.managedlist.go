@@ -30,6 +30,24 @@ func (l *DatabaseDedicatedList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this DatabaseIAMBindingList.
+func (l *DatabaseIAMBindingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this DatabaseIAMMemberList.
+func (l *DatabaseIAMMemberList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this DatabaseServerlessList.
 func (l *DatabaseServerlessList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

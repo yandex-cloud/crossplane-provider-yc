@@ -114,7 +114,10 @@ func iamGrantExternalName(fields ...string) config.ExternalName {
 func ConfigureIAM(p *config.Provider, serviceAccount config.Reference) {
 	ConfigureCertificateManager(p, serviceAccount)
 	configureComputeIAMBindings(p, serviceAccount)
-	configureKubernetesIAM(p, serviceAccount)
+	configureIAMGrants(p, serviceAccount, "yandex_kubernetes_cluster", "cluster_id", "Cluster")
+	// Both DatabaseDedicated and DatabaseServerless use the same IAM API.
+	// Accept the database ID directly instead of limiting references to one kind.
+	configureIAMGrants(p, serviceAccount, "yandex_ydb_database", "database_id", "")
 
 	// References within the IAM API group use the unqualified type name.
 	localMember := serviceAccount
@@ -123,20 +126,27 @@ func ConfigureIAM(p *config.Provider, serviceAccount config.Reference) {
 	configureResourceManagerIAM(p, localMember)
 }
 
-func configureKubernetesIAM(p *config.Provider, serviceAccount config.Reference) {
+func configureIAMGrants(p *config.Provider, serviceAccount config.Reference, target, idField, kind string) {
 	grant := func(name, field string, identity config.ExternalName) {
 		p.AddResourceConfigurator(name, func(r *config.Resource) {
 			r.ExternalName = identity
-			r.References["cluster_id"] = config.Reference{Type: "Cluster"}
+			// Persist the grant or pending operation ID with the result of
+			// Create, even if the controller restarts before the next read.
+			if target == "yandex_ydb_database" {
+				r.UseAsync = false
+			}
+			if kind != "" {
+				r.References[idField] = config.Reference{Type: kind}
+			}
 			r.References[field] = serviceAccount
 		})
 	}
 	// Async Create can finish before the external name is persisted. Keep the
 	// ID for binding state reconstruction without planning an empty ID.
-	binding := IAMBindingExternalName("cluster_id")
+	binding := IAMBindingExternalName(idField)
 	binding.TFPluginFrameworkOptions.ComputedIdentifierAttributes = []string{"id"}
-	grant("yandex_kubernetes_cluster_iam_binding", "members", binding)
-	grant("yandex_kubernetes_cluster_iam_member", "member", iamGrantExternalName("cluster_id", "role", "member"))
+	grant(target+"_iam_binding", "members", binding)
+	grant(target+"_iam_member", "member", iamGrantExternalName(idField, "role", "member"))
 }
 
 func configureComputeIAMBindings(p *config.Provider, serviceAccount config.Reference) {

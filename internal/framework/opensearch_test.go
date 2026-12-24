@@ -132,9 +132,9 @@ func (r *osReconciler) serve(t *testing.T, rpc func(req, reply any) error) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = sdk.Shutdown(context.Background()) })
-	r.setup = func(_ context.Context, _ client.Client, mg xpresource.Managed) (terraform.Setup, error) {
+	r.setup = func(_ context.Context, kube client.Client, mg xpresource.Managed) (terraform.Setup, error) {
 		cfg := &providerconfig.Config{SDK: sdk}
-		return terraform.Setup{Meta: cfg, FrameworkProvider: framework.NewProvider(cfg, mg)}, nil
+		return terraform.Setup{Meta: cfg, FrameworkProvider: framework.NewProvider(cfg, mg, kube)}, nil
 	}
 }
 

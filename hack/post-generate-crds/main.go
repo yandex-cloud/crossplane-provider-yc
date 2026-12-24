@@ -231,6 +231,8 @@ func main() {
 		{"kubernetes", "clusteriambindings", "clusterId", "cluster"},
 		{"kubernetes", "clusteriammembers", "clusterId", "cluster"},
 		{"mdb", "opensearchclusteriambindings", "clusterId", "OpenSearch cluster"},
+		{"ydb", "databaseiambindings", "databaseId", "database"},
+		{"ydb", "databaseiammembers", "databaseId", "database"},
 	} {
 		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
 			file := fmt.Sprintf("%s.%s_%s.yaml", grant.group, domain, grant.plural)

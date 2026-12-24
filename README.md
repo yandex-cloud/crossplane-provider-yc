@@ -131,6 +131,42 @@ the import key in the annotation with that ID.
 | ClusterIAMBinding | `<cluster-id>,<role>` | `<cluster-id>/<role>` |
 | ClusterIAMMember | `<cluster-id>,<role>,serviceAccount:<id>` | `<cluster-id>/<role>/serviceAccount:<id>` |
 
+### Manage YDB database access
+
+Set `spec.forProvider.databaseId` to the ID of a dedicated or serverless database.
+The [binding](examples/ydb/databaseiambinding.yaml) and
+[member](examples/ydb/databaseiammember.yaml) examples use different roles
+on the same database. Replace `${data.ydbDatabaseId}` with the database ID
+or set `YDB_DATABASE_ID` for UpTest.
+
+Choose one management method per database and role across both API scopes.
+
+* Use one `DatabaseIAMBinding` to manage the entire role. Include all existing
+  members on creation or explicitly import the role. Reconciliation revokes
+  omitted grants. Deleting the binding revokes the role from all its members.
+* Use `DatabaseIAMMember` to grant the role to one subject. Deleting the
+  membership preserves the grants of other subjects.
+
+The provider waits for unfinished IAM writes before retrying or deleting a
+grant. If it loses the response before receiving an operation ID,
+`ydb.yandex-cloud.jet.crossplane.io/pending-operation` stays `unconfirmed`.
+Check the database IAM operation in Yandex Cloud. Once it has finished or
+you have confirmed that YDB never accepted the write, remove only that
+annotation to resume reconciliation. Keep
+`ydb.yandex-cloud.jet.crossplane.io/pending-grants` so deletion of a failed
+binding can clean up attempted additions and preserve prior members.
+
+Both resources preserve the database and other roles. Create a new resource
+to change the database, role or individual subject.
+
+For import, set `metadata.annotations["crossplane.io/external-name"]` to the
+key matching `spec.forProvider`. The provider stores the ID in `status.atProvider.id`.
+
+| Resource | Import key | State ID |
+|---|---|---|
+| DatabaseIAMBinding | `<database-id>,<role>` | `<database-id>/<role>` |
+| DatabaseIAMMember | `<database-id>,<role>,<type>:<id>` | `<database-id>/<role>/<type>:<id>` |
+
 ### Update crossplane-provider-yc
 
 Update provider version on new tag (e.g. v0.4.1):

@@ -115,6 +115,8 @@ import (
 	securitygrouprule "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/vpc/securitygrouprule"
 	subnet "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/vpc/subnet"
 	databasededicated "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/ydb/databasededicated"
+	databaseiambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/ydb/databaseiambinding"
+	databaseiammember "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/ydb/databaseiammember"
 	databaseserverless "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/ydb/databaseserverless"
 )
 
@@ -214,6 +216,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		securitygrouprule.Setup,
 		subnet.Setup,
 		databasededicated.Setup,
+		databaseiambinding.Setup,
+		databaseiammember.Setup,
 		databaseserverless.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -319,6 +323,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		securitygrouprule.SetupGated,
 		subnet.SetupGated,
 		databasededicated.SetupGated,
+		databaseiambinding.SetupGated,
+		databaseiammember.SetupGated,
 		databaseserverless.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -423,6 +429,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		securitygrouprule.SetupWebhookWithManager,
 		subnet.SetupWebhookWithManager,
 		databasededicated.SetupWebhookWithManager,
+		databaseiambinding.SetupWebhookWithManager,
+		databaseiammember.SetupWebhookWithManager,
 		databaseserverless.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {

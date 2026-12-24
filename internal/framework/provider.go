@@ -22,6 +22,7 @@ import (
 	"context"
 	"slices"
 
+	"github.com/crossplane/crossplane-runtime/v2/pkg/meta"
 	xpresource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
@@ -59,6 +60,7 @@ import (
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex/services/resourcemanager/framework/yandex_resourcemanager_folder_iam_binding"
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex/services/resourcemanager/framework/yandex_resourcemanager_folder_iam_member"
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex/services/vpc/framework/vpc_security_group_rule"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
 const providerName = "yandex"
@@ -68,17 +70,24 @@ const providerName = "yandex"
 type Provider struct {
 	SDKConfig   *yandex.Config
 	observeOnly bool
+	pending     ydbGrantWrite
 }
 
 // NewProvider distinguishes a managed update from an observation before
 // import or deletion. Upjet asks Terraform to plan in all three cases.
-func NewProvider(sdk *yandex.Config, mg xpresource.Managed) Provider {
+func NewProvider(sdk *yandex.Config, mg xpresource.Managed, kube client.Writer) Provider {
 	policies := mg.GetManagementPolicies()
 	readOnly := len(policies) > 0 &&
 		!slices.Contains(policies, xpv2.ManagementActionAll) &&
 		!slices.Contains(policies, xpv2.ManagementActionCreate) &&
 		!slices.Contains(policies, xpv2.ManagementActionUpdate)
-	return Provider{SDKConfig: sdk, observeOnly: readOnly || mg.GetDeletionTimestamp() != nil}
+	p := Provider{SDKConfig: sdk, observeOnly: readOnly || mg.GetDeletionTimestamp() != nil}
+	// Capture ownership before Observe can populate the external name.
+	// Only synchronous YDB resources checkpoint additions on the object.
+	if sdk != nil {
+		p.pending = ydbGrantWrite{object: mg, kube: kube, sdk: sdk.SDK, owned: meta.GetExternalName(mg) != ""}
+	}
+	return p
 }
 
 func (Provider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
@@ -129,6 +138,8 @@ func (p Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_resourcemanager_folder_iam_binding.NewResource,
 		yandex_resourcemanager_folder_iam_member.NewResource,
 		vpc_security_group_rule.NewResource,
+		p.newYDBDatabaseIAMBinding,
+		p.newYDBDatabaseIAMMember,
 	}
 }
 

@@ -6,6 +6,7 @@ mkdir -p _output/tests
 cat <<EOF | sed -e "s@<<FOLDER_ID>>@${FOLDER_ID}@g" -e "s@<<CLOUD_ID>>@${CLOUD_ID}@g" -e "s@<<ZONE>>@${UPTEST_ZONE}@g" -e "s@<<RANDOM_ID>>@$RANDOM@g" >_output/tests/data.yaml
 folderId: <<FOLDER_ID>>
 cloudId: <<CLOUD_ID>>
+ydbDatabaseId: "${YDB_DATABASE_ID:-}"
 zone: <<ZONE>>
 randomId: <<RANDOM_ID>>
 freezeStart: "$(date -u -d '+2 days' +%Y-%m-%dT09:00:00Z)"
