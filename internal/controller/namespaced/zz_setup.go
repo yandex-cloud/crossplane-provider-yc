@@ -90,6 +90,9 @@ import (
 	mysqlcluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mysqlcluster"
 	mysqldatabase "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mysqldatabase"
 	mysqluser "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mysqluser"
+	opensearchcluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/opensearchcluster"
+	opensearchclusterchangefreeze "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/opensearchclusterchangefreeze"
+	opensearchclusteriambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/opensearchclusteriambinding"
 	postgresqlcluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/postgresqlcluster"
 	postgresqldatabase "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/postgresqldatabase"
 	postgresqluser "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/postgresqluser"
@@ -186,6 +189,9 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		mysqlcluster.Setup,
 		mysqldatabase.Setup,
 		mysqluser.Setup,
+		opensearchcluster.Setup,
+		opensearchclusterchangefreeze.Setup,
+		opensearchclusteriambinding.Setup,
 		postgresqlcluster.Setup,
 		postgresqldatabase.Setup,
 		postgresqluser.Setup,
@@ -288,6 +294,9 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		mysqlcluster.SetupGated,
 		mysqldatabase.SetupGated,
 		mysqluser.SetupGated,
+		opensearchcluster.SetupGated,
+		opensearchclusterchangefreeze.SetupGated,
+		opensearchclusteriambinding.SetupGated,
 		postgresqlcluster.SetupGated,
 		postgresqldatabase.SetupGated,
 		postgresqluser.SetupGated,
@@ -389,6 +398,9 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		mysqlcluster.SetupWebhookWithManager,
 		mysqldatabase.SetupWebhookWithManager,
 		mysqluser.SetupWebhookWithManager,
+		opensearchcluster.SetupWebhookWithManager,
+		opensearchclusterchangefreeze.SetupWebhookWithManager,
+		opensearchclusteriambinding.SetupWebhookWithManager,
 		postgresqlcluster.SetupWebhookWithManager,
 		postgresqldatabase.SetupWebhookWithManager,
 		postgresqluser.SetupWebhookWithManager,

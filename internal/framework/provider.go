@@ -20,6 +20,10 @@ package framework
 
 import (
 	"context"
+	"slices"
+
+	xpresource "github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
@@ -62,14 +66,26 @@ const providerName = "yandex"
 // Provider uses the SDK client configured for the current reconciliation.
 // Generation only requires metadata and resource factories.
 type Provider struct {
-	SDKConfig *yandex.Config
+	SDKConfig   *yandex.Config
+	observeOnly bool
+}
+
+// NewProvider distinguishes a managed update from an observation before
+// import or deletion. Upjet asks Terraform to plan in all three cases.
+func NewProvider(sdk *yandex.Config, mg xpresource.Managed) Provider {
+	policies := mg.GetManagementPolicies()
+	readOnly := len(policies) > 0 &&
+		!slices.Contains(policies, xpv2.ManagementActionAll) &&
+		!slices.Contains(policies, xpv2.ManagementActionCreate) &&
+		!slices.Contains(policies, xpv2.ManagementActionUpdate)
+	return Provider{SDKConfig: sdk, observeOnly: readOnly || mg.GetDeletionTimestamp() != nil}
 }
 
 func (Provider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
 	resp.TypeName = providerName
 }
 
-func (Provider) Resources(context.Context) []func() resource.Resource {
+func (p Provider) Resources(context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
 		newCertificateIAMBinding,
 		yandex_cm_certificate_iam_member.NewResource,
@@ -100,6 +116,9 @@ func (Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_lb_target_group.NewResource,
 		mdb_mongodb_database.NewResource,
 		mdb_mongodb_user.NewResource,
+		p.newOpenSearchCluster,
+		newOpenSearchClusterIAMBinding,
+		p.newOpenSearchClusterChangeFreeze,
 		yandex_organizationmanager_group.NewResource,
 		yandex_organizationmanager_group_iam_member.NewResource,
 		yandex_organizationmanager_organization_iam_binding.NewResource,

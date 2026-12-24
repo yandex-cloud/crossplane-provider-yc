@@ -1,0 +1,13 @@
+apiVersion: mdb.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: OpensearchClusterChangeFreeze
+metadata:
+  name: opensearch-freeze
+  annotations:
+    uptest.upbound.io/conditions: Ready,Synced
+spec:
+  forProvider:
+    resourceIdRef:
+      name: opensearch-cluster
+    startAt: "${data.freezeStart}"
+    endAt: "${data.freezeEnd}"
+    reason: Scheduled release

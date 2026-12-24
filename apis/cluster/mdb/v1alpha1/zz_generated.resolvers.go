@@ -26,6 +26,7 @@ import (
 	v1alpha12 "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/iam/v1alpha1"
 	v1alpha1 "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/resourcemanager/v1alpha1"
 	v1alpha11 "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/vpc/v1alpha1"
+	iam "github.com/yandex-cloud/crossplane-provider-yc/config/cluster/iam"
 	client "sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -932,6 +933,300 @@ func (mg *MySQLUser) ResolveReferences(ctx context.Context, c client.Reader) err
 	}
 	mg.Spec.InitProvider.ClusterID = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.InitProvider.ClusterIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this OpensearchCluster.
+func (mg *OpensearchCluster) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var mrsp reference.MultiResolutionResponse
+	var err error
+
+	if mg.Spec.ForProvider.Config != nil {
+		if mg.Spec.ForProvider.Config.Dashboards != nil {
+			for i5 := 0; i5 < len(mg.Spec.ForProvider.Config.Dashboards.NodeGroups); i5++ {
+				mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+					CurrentValues: reference.FromPtrValues(mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIds),
+					Extract:       reference.ExternalName(),
+					Namespace:     mg.GetNamespace(),
+					References:    mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsRefs,
+					Selector:      mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsSelector,
+					To: reference.To{
+						List:    &v1alpha11.SubnetList{},
+						Managed: &v1alpha11.Subnet{},
+					},
+				})
+				if err != nil {
+					return errors.Wrap(err, "mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIds")
+				}
+				mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIds = reference.ToPtrValues(mrsp.ResolvedValues)
+				mg.Spec.ForProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsRefs = mrsp.ResolvedReferences
+
+			}
+		}
+	}
+	if mg.Spec.ForProvider.Config != nil {
+		if mg.Spec.ForProvider.Config.Opensearch != nil {
+			for i5 := 0; i5 < len(mg.Spec.ForProvider.Config.Opensearch.NodeGroups); i5++ {
+				mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+					CurrentValues: reference.FromPtrValues(mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIds),
+					Extract:       reference.ExternalName(),
+					Namespace:     mg.GetNamespace(),
+					References:    mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsRefs,
+					Selector:      mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsSelector,
+					To: reference.To{
+						List:    &v1alpha11.SubnetList{},
+						Managed: &v1alpha11.Subnet{},
+					},
+				})
+				if err != nil {
+					return errors.Wrap(err, "mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIds")
+				}
+				mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIds = reference.ToPtrValues(mrsp.ResolvedValues)
+				mg.Spec.ForProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsRefs = mrsp.ResolvedReferences
+
+			}
+		}
+	}
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.FolderID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.FolderIDRef,
+		Selector:     mg.Spec.ForProvider.FolderIDSelector,
+		To: reference.To{
+			List:    &v1alpha1.FolderList{},
+			Managed: &v1alpha1.Folder{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.FolderID")
+	}
+	mg.Spec.ForProvider.FolderID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.FolderIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.NetworkID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.NetworkIDRef,
+		Selector:     mg.Spec.ForProvider.NetworkIDSelector,
+		To: reference.To{
+			List:    &v1alpha11.NetworkList{},
+			Managed: &v1alpha11.Network{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.NetworkID")
+	}
+	mg.Spec.ForProvider.NetworkID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.NetworkIDRef = rsp.ResolvedReference
+
+	mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+		CurrentValues: reference.FromPtrValues(mg.Spec.ForProvider.SecurityGroupIds),
+		Extract:       reference.ExternalName(),
+		Namespace:     mg.GetNamespace(),
+		References:    mg.Spec.ForProvider.SecurityGroupIdsRefs,
+		Selector:      mg.Spec.ForProvider.SecurityGroupIdsSelector,
+		To: reference.To{
+			List:    &v1alpha11.SecurityGroupList{},
+			Managed: &v1alpha11.SecurityGroup{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.SecurityGroupIds")
+	}
+	mg.Spec.ForProvider.SecurityGroupIds = reference.ToPtrValues(mrsp.ResolvedValues)
+	mg.Spec.ForProvider.SecurityGroupIdsRefs = mrsp.ResolvedReferences
+
+	if mg.Spec.InitProvider.Config != nil {
+		if mg.Spec.InitProvider.Config.Dashboards != nil {
+			for i5 := 0; i5 < len(mg.Spec.InitProvider.Config.Dashboards.NodeGroups); i5++ {
+				mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+					CurrentValues: reference.FromPtrValues(mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIds),
+					Extract:       reference.ExternalName(),
+					Namespace:     mg.GetNamespace(),
+					References:    mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsRefs,
+					Selector:      mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsSelector,
+					To: reference.To{
+						List:    &v1alpha11.SubnetList{},
+						Managed: &v1alpha11.Subnet{},
+					},
+				})
+				if err != nil {
+					return errors.Wrap(err, "mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIds")
+				}
+				mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIds = reference.ToPtrValues(mrsp.ResolvedValues)
+				mg.Spec.InitProvider.Config.Dashboards.NodeGroups[i5].SubnetIdsRefs = mrsp.ResolvedReferences
+
+			}
+		}
+	}
+	if mg.Spec.InitProvider.Config != nil {
+		if mg.Spec.InitProvider.Config.Opensearch != nil {
+			for i5 := 0; i5 < len(mg.Spec.InitProvider.Config.Opensearch.NodeGroups); i5++ {
+				mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+					CurrentValues: reference.FromPtrValues(mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIds),
+					Extract:       reference.ExternalName(),
+					Namespace:     mg.GetNamespace(),
+					References:    mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsRefs,
+					Selector:      mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsSelector,
+					To: reference.To{
+						List:    &v1alpha11.SubnetList{},
+						Managed: &v1alpha11.Subnet{},
+					},
+				})
+				if err != nil {
+					return errors.Wrap(err, "mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIds")
+				}
+				mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIds = reference.ToPtrValues(mrsp.ResolvedValues)
+				mg.Spec.InitProvider.Config.Opensearch.NodeGroups[i5].SubnetIdsRefs = mrsp.ResolvedReferences
+
+			}
+		}
+	}
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.FolderID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.FolderIDRef,
+		Selector:     mg.Spec.InitProvider.FolderIDSelector,
+		To: reference.To{
+			List:    &v1alpha1.FolderList{},
+			Managed: &v1alpha1.Folder{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.FolderID")
+	}
+	mg.Spec.InitProvider.FolderID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.FolderIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.NetworkID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.NetworkIDRef,
+		Selector:     mg.Spec.InitProvider.NetworkIDSelector,
+		To: reference.To{
+			List:    &v1alpha11.NetworkList{},
+			Managed: &v1alpha11.Network{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.NetworkID")
+	}
+	mg.Spec.InitProvider.NetworkID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.NetworkIDRef = rsp.ResolvedReference
+
+	mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+		CurrentValues: reference.FromPtrValues(mg.Spec.InitProvider.SecurityGroupIds),
+		Extract:       reference.ExternalName(),
+		Namespace:     mg.GetNamespace(),
+		References:    mg.Spec.InitProvider.SecurityGroupIdsRefs,
+		Selector:      mg.Spec.InitProvider.SecurityGroupIdsSelector,
+		To: reference.To{
+			List:    &v1alpha11.SecurityGroupList{},
+			Managed: &v1alpha11.SecurityGroup{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.SecurityGroupIds")
+	}
+	mg.Spec.InitProvider.SecurityGroupIds = reference.ToPtrValues(mrsp.ResolvedValues)
+	mg.Spec.InitProvider.SecurityGroupIdsRefs = mrsp.ResolvedReferences
+
+	return nil
+}
+
+// ResolveReferences of this OpensearchClusterChangeFreeze.
+func (mg *OpensearchClusterChangeFreeze) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ResourceID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ResourceIDRef,
+		Selector:     mg.Spec.ForProvider.ResourceIDSelector,
+		To: reference.To{
+			List:    &OpensearchClusterList{},
+			Managed: &OpensearchCluster{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ResourceID")
+	}
+	mg.Spec.ForProvider.ResourceID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ResourceIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this OpensearchClusterIAMBinding.
+func (mg *OpensearchClusterIAMBinding) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var mrsp reference.MultiResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ClusterID),
+		Extract:      reference.ExternalName(),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.ClusterIDRef,
+		Selector:     mg.Spec.ForProvider.ClusterIDSelector,
+		To: reference.To{
+			List:    &OpensearchClusterList{},
+			Managed: &OpensearchCluster{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ClusterID")
+	}
+	mg.Spec.ForProvider.ClusterID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ClusterIDRef = rsp.ResolvedReference
+
+	mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+		CurrentValues: reference.FromPtrValues(mg.Spec.ForProvider.Members),
+		Extract:       iam.ServiceAccountRefValue(),
+		Namespace:     mg.GetNamespace(),
+		References:    mg.Spec.ForProvider.ServiceAccountRef,
+		Selector:      mg.Spec.ForProvider.ServiceAccountSelector,
+		To: reference.To{
+			List:    &v1alpha12.ServiceAccountList{},
+			Managed: &v1alpha12.ServiceAccount{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Members")
+	}
+	mg.Spec.ForProvider.Members = reference.ToPtrValues(mrsp.ResolvedValues)
+	mg.Spec.ForProvider.ServiceAccountRef = mrsp.ResolvedReferences
+
+	mrsp, err = r.ResolveMultiple(ctx, reference.MultiResolutionRequest{
+		CurrentValues: reference.FromPtrValues(mg.Spec.InitProvider.Members),
+		Extract:       iam.ServiceAccountRefValue(),
+		Namespace:     mg.GetNamespace(),
+		References:    mg.Spec.InitProvider.ServiceAccountRef,
+		Selector:      mg.Spec.InitProvider.ServiceAccountSelector,
+		To: reference.To{
+			List:    &v1alpha12.ServiceAccountList{},
+			Managed: &v1alpha12.ServiceAccount{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Members")
+	}
+	mg.Spec.InitProvider.Members = reference.ToPtrValues(mrsp.ResolvedValues)
+	mg.Spec.InitProvider.ServiceAccountRef = mrsp.ResolvedReferences
 
 	return nil
 }

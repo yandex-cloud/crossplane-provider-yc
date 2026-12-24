@@ -303,21 +303,7 @@ func opensearchConnDetails(attr map[string]interface{}) map[string][]byte {
 
 // Configure adds configurations for mdb group.
 func Configure(p *config.Provider) {
-	p.AddResourceConfigurator("yandex_mdb_opensearch_cluster", func(r *config.Resource) {
-		r.References["network_id"] = config.Reference{
-			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Network"),
-		}
-		r.References["config.opensearch.node_groups.subnet_ids"] = config.Reference{
-			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Subnet"),
-		}
-		r.References["security_group_ids"] = config.Reference{
-			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "SecurityGroup"),
-		}
-		r.UseAsync = true
-		r.Sensitive.AdditionalConnectionDetailsFn = func(attr map[string]interface{}) (map[string][]byte, error) {
-			return opensearchConnDetails(attr), nil
-		}
-	})
+	common.ConfigureOpenSearch(p, vpc.ApisPackagePath, iam.ServiceAccountReference(), opensearchConnDetails)
 	p.AddResourceConfigurator("yandex_mdb_postgresql_cluster", func(r *config.Resource) {
 		common.ConfigurePostgreSQLPoolDiscard(r)
 		r.References["network_id"] = config.Reference{

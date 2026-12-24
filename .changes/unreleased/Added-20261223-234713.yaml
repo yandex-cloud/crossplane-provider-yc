@@ -1,0 +1,3 @@
+kind: Added
+body: Add OpenSearch clusters, cluster IAM bindings and change freezes in both cluster-scoped and namespaced APIs.
+time: 2026-12-23T23:47:13+03:00

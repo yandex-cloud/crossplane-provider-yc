@@ -185,7 +185,7 @@ func TerraformSetupBuilder(providerCtx context.Context, version, providerSource,
 			return ps, err
 		}
 		ps.Meta = meta
-		ps.FrameworkProvider = framework.Provider{SDKConfig: meta}
+		ps.FrameworkProvider = framework.NewProvider(meta, mg)
 
 		return ps, nil
 	}

@@ -147,11 +147,6 @@ func injectRoleImmutability(crdFile, resourceName string) error {
 
 // Allow references to resolve once, then keep the grant identifiable for deletion.
 func protectIAMGrant(path, idField, target string, singleMember bool) error {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return err
-	}
-	const marker = "              forProvider:\n"
 	kind := "binding"
 	if singleMember {
 		kind = "membership"
@@ -170,6 +165,15 @@ func protectIAMGrant(path, idField, target string, singleMember bool) error {
 	if singleMember {
 		validation += protectReference("member", "member")
 	}
+	return addProviderValidation(path, validation)
+}
+
+func addProviderValidation(path, validation string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	const marker = "              forProvider:\n"
 	before, after, ok := strings.Cut(string(data), marker)
 	if !ok {
 		return fmt.Errorf("missing forProvider in %s", path)
@@ -226,6 +230,7 @@ func main() {
 		{"dns", "zoneiambindings", "dnsZoneId", "DNS zone"},
 		{"kubernetes", "clusteriambindings", "clusterId", "cluster"},
 		{"kubernetes", "clusteriammembers", "clusterId", "cluster"},
+		{"mdb", "opensearchclusteriambindings", "clusterId", "OpenSearch cluster"},
 	} {
 		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
 			file := fmt.Sprintf("%s.%s_%s.yaml", grant.group, domain, grant.plural)
@@ -237,5 +242,22 @@ func main() {
 		}
 	}
 
+	const freezeValidation = `                x-kubernetes-validations:
+                - rule: '!has(oldSelf.resourceId) || oldSelf.resourceId == "" || (has(self.resourceId) && self.resourceId == oldSelf.resourceId)'
+                  message: Create a new change freeze to change the OpenSearch cluster.
+                - rule: '!has(oldSelf.startAt) || (has(self.startAt) && self.startAt == oldSelf.startAt)'
+                  message: To change startAt, delete and recreate only the OpensearchClusterChangeFreeze.
+                - rule: '!has(oldSelf.endAt) || (has(self.endAt) && self.endAt == oldSelf.endAt)'
+                  message: To change endAt, delete and recreate only the OpensearchClusterChangeFreeze.
+                - rule: '!has(oldSelf.reason) || (has(self.reason) && self.reason == oldSelf.reason)'
+                  message: To change the reason, delete and recreate only the OpensearchClusterChangeFreeze.
+`
+	for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
+		file := "mdb." + domain + "_opensearchclusterchangefreezes.yaml"
+		if err := addProviderValidation(filepath.Join(crdDir, file), freezeValidation); err != nil {
+			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+			os.Exit(1)
+		}
+	}
 	fmt.Println("Post-processing complete!")
 }

@@ -1,0 +1,2643 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.21.0
+  name: opensearchclusters.mdb.yandex-cloud.jet.crossplane.io
+spec:
+  group: mdb.yandex-cloud.jet.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - yandex-cloud
+    kind: OpensearchCluster
+    listKind: OpensearchClusterList
+    plural: opensearchclusters
+    singular: opensearchcluster
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: OpensearchCluster is the Schema for the OpensearchClusters API.
+          Manages the yandex_mdb_opensearch_cluster resource.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: OpensearchClusterSpec defines the desired state of OpensearchCluster
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  authSettings:
+                    description: '[Block]. Authentication settings for Dashboards.'
+                    properties:
+                      saml:
+                        description: '[Block]. SAML authentication options.'
+                        properties:
+                          dashboardsUrl:
+                            description: |-
+                              (String). Dashboards URL.
+                              Dashboards URL.
+                            type: string
+                          enabled:
+                            description: |-
+                              (Bool). Enables SAML authentication.
+                              Enables SAML authentication.
+                            type: boolean
+                          idpEntityId:
+                            description: |-
+                              (String). ID of the SAML Identity Provider.
+                              ID of the SAML Identity Provider.
+                            type: string
+                          idpMetadataFileContent:
+                            description: |-
+                              (String). Metadata file content of the SAML Identity Provider. You can either put file content manually or use file function
+                              Metadata file content of the SAML Identity Provider. You can either put file content manually or use [`file` function](https://developer.hashicorp
+                            type: string
+                          rolesKey:
+                            description: |-
+                              (String). Roles key.
+                              Roles key.
+                            type: string
+                          spEntityId:
+                            description: |-
+                              (String). Service provider entity ID.
+                              Service provider entity ID.
+                            type: string
+                          subjectKey:
+                            description: |-
+                              (String). Subject key.
+                              Subject key.
+                            type: string
+                        type: object
+                    type: object
+                  config:
+                    description: |-
+                      [Block]. Configuration of the OpenSearch cluster.
+                      Configuration of the OpenSearch cluster.
+                    properties:
+                      access:
+                        description: |-
+                          [Block]. Enable access to the Yandex Cloud services.
+                          Enable access to the Yandex Cloud services.
+                        properties:
+                          dataTransfer:
+                            description: |-
+                              (Bool). Enable access to the Data Transfer service.
+                              Enable access to the [Data Transfer](https://yandex.cloud/docs/data-transfer) service.
+                            type: boolean
+                          serverless:
+                            description: |-
+                              (Bool). Enable access to the Cloud Functions service.
+                              Enable access to the [Cloud Functions](https://yandex.cloud/docs/functions) service.
+                            type: boolean
+                        type: object
+                      adminPasswordSecretRef:
+                        description: |-
+                          (String). Password for admin user of OpenSearch.
+                          Password for admin user of OpenSearch.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      adminPasswordWoSecretRef:
+                        description: |-
+                          only and is not stored in state. Requires admin_password_wo_version to trigger updates.11 and later.
+                          Password for the OpenSearch admin user. This attribute is write-only and is not stored in state. Requires `admin_password_wo_version` to trigger updates.11 and later.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      adminPasswordWoVersion:
+                        description: |-
+                          only administrator password. Increment this value to update the password.
+                          Version number for the write-only administrator password. Increment this value to update the password.
+                        type: number
+                      auditLog:
+                        description: '[Block]. OpenSearch audit logs settings.'
+                        properties:
+                          complianceEnabled:
+                            description: |-
+                              (Bool). Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see OpenSearch documentation.
+                              Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#audit-user-account-manipulation).
+                            type: boolean
+                          logAuthenticatedRequests:
+                            description: |-
+                              (Bool). Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                              Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                            type: boolean
+                          logBackupOperations:
+                            description: |-
+                              (Bool). Enables snapshots and repositories requests logging.
+                              For details, see None.
+                              Enables snapshots and repositories requests logging.
+                              For details, see None.
+                            type: boolean
+                          logBadHeaders:
+                            description: |-
+                              (Bool). Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                              Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                            type: boolean
+                          logDataModifications:
+                            description: |-
+                              (Bool). Enables indices data write request logging.
+                              For details, see None.
+                              Enables indices data write request logging.
+                              For details, see None.
+                            type: boolean
+                          logIndexEvents:
+                            description: |-
+                              level events, such as creating or deleting an index.
+                              For details, see None.
+                              Enables logging of index-level events, such as creating or deleting an index.
+                              For details, see None.
+                            type: boolean
+                          logIndexMaintenance:
+                            description: |-
+                              (Bool). Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                              Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                            type: boolean
+                          logIndexMetadataAccess:
+                            description: |-
+                              (Bool). Enables indices metadata requests logging.
+                              For details, see None.
+                              Enables indices metadata requests logging.
+                              For details, see None.
+                            type: boolean
+                          logMonitoringChecks:
+                            description: |-
+                              (Bool). Enables monitoring data requests logging.
+                              For details, see None.
+                              Enables monitoring data requests logging.
+                              For details, see None.
+                            type: boolean
+                          logRequestBody:
+                            description: |-
+                              (Bool). Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see OpenSearch documentation.
+                              Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#disable-request-body-logging).
+                            type: boolean
+                          logSearchQueries:
+                            description: |-
+                              (Bool). Enables indices data read requests logging.
+                              For details, see None.
+                              Enables indices data read requests logging.
+                              For details, see None.
+                            type: boolean
+                        type: object
+                      dashboards:
+                        description: |-
+                          [Block]. Configuration for Dashboards node groups.
+                          Configuration for Dashboards node groups.
+                        properties:
+                          nodeGroups:
+                            description: '[Block].'
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                subnetIdsRefs:
+                                  description: References to Subnet in vpc to populate
+                                    subnetIds.
+                                  items:
+                                    description: A Reference to a named object.
+                                    properties:
+                                      name:
+                                        description: Name of the referenced object.
+                                        type: string
+                                      policy:
+                                        description: Policies for referencing.
+                                        properties:
+                                          resolution:
+                                            default: Required
+                                            description: |-
+                                              Resolution specifies whether resolution of this reference is required.
+                                              The default is 'Required', which means the reconcile will fail if the
+                                              reference cannot be resolved. 'Optional' means this reference will be
+                                              a no-op if it cannot be resolved.
+                                            enum:
+                                            - Required
+                                            - Optional
+                                            type: string
+                                          resolve:
+                                            description: |-
+                                              Resolve specifies when this reference should be resolved. The default
+                                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                                              the corresponding field is not present. Use 'Always' to resolve the
+                                              reference on every reconcile.
+                                            enum:
+                                            - Always
+                                            - IfNotPresent
+                                            type: string
+                                        type: object
+                                    required:
+                                    - name
+                                    type: object
+                                  type: array
+                                subnetIdsSelector:
+                                  description: Selector for a list of Subnet in vpc
+                                    to populate subnetIds.
+                                  properties:
+                                    matchControllerRef:
+                                      description: |-
+                                        MatchControllerRef ensures an object with the same controller reference
+                                        as the selecting object is selected.
+                                      type: boolean
+                                    matchLabels:
+                                      additionalProperties:
+                                        type: string
+                                      description: MatchLabels ensures an object with
+                                        matching labels is selected.
+                                      type: object
+                                    policy:
+                                      description: Policies for selection.
+                                      properties:
+                                        resolution:
+                                          default: Required
+                                          description: |-
+                                            Resolution specifies whether resolution of this reference is required.
+                                            The default is 'Required', which means the reconcile will fail if the
+                                            reference cannot be resolved. 'Optional' means this reference will be
+                                            a no-op if it cannot be resolved.
+                                          enum:
+                                          - Required
+                                          - Optional
+                                          type: string
+                                        resolve:
+                                          description: |-
+                                            Resolve specifies when this reference should be resolved. The default
+                                            is 'IfNotPresent', which will attempt to resolve the reference only when
+                                            the corresponding field is not present. Use 'Always' to resolve the
+                                            reference on every reconcile.
+                                          enum:
+                                          - Always
+                                          - IfNotPresent
+                                          type: string
+                                      type: object
+                                  type: object
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                        type: object
+                      opensearch:
+                        description: |-
+                          [Block]. Configuration for OpenSearch node groups.
+                          Configuration for OpenSearch node groups.
+                        properties:
+                          config:
+                            description: '[Block]. Configuration of the OpenSearch
+                              cluster.'
+                            properties:
+                              fielddataCacheSize:
+                                description: |-
+                                  (String). The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the indices.breaker.fielddata.limit
+                                  For details, see OpenSearch documentation.
+                                  The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the **indices.breaker.fielddata.limit**
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: string
+                              httpMaxInitialLineLength:
+                                description: |-
+                                  (String). Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is 4kb.
+                                  For details, see OpenSearch documentation.
+                                  Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is **4kb**.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/network-settings/#advanced-http-settings).
+                                type: string
+                              maxClauseCount:
+                                description: |-
+                                  (Number). Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see OpenSearch documentation.
+                                  Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: number
+                              reindexRemoteWhitelist:
+                                description: |-
+                                  (String). Allowed remote hosts
+                                  For details, see OpenSearch documentation.
+                                  Allowed remote hosts
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/#remote-cluster-allow-list).
+                                type: string
+                              searchMaxBuckets:
+                                description: |-
+                                  (Number). The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see OpenSearch documentation.
+                                  The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/search-settings).
+                                type: number
+                            type: object
+                          nodeGroups:
+                            description: |-
+                              [Block].
+                              A set of named OpenSearch node group configurations.
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                diskSizeAutoscaling:
+                                  description: '[Block]. Node group disk size autoscaling
+                                    settings.'
+                                  properties:
+                                    diskSizeGbLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of disk_size_limit or disk_size_gb_limit must be set in configuration.
+                                        The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of `disk_size_limit` or `disk_size_gb_limit` must be set in configuration.
+                                      type: number
+                                    diskSizeLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size that limit all autoscaling iterations. See the documentation for details.
+                                        The overall maximum for disk size that limit all autoscaling iterations. See the [documentation](https://yandex.cloud/en/docs/managed-opensearch/concepts/storage#auto-rescale) for details.
+                                      type: number
+                                    emergencyUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                      type: number
+                                    plannedUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                      type: number
+                                  type: object
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                roles:
+                                  description: |-
+                                    Only) (Set Of String). The roles of the deployed host. Can contain any combination of DATA, MANAGER, WARM and INGEST roles. Will be empty for DASHBOARDS type.
+                                    A set of OpenSearch roles assigned to hosts. Available roles are: `DATA`, `MANAGER`, `WARM` and `INGEST`. Default: [`DATA`, `MANAGER`].
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                subnetIdsRefs:
+                                  description: References to Subnet in vpc to populate
+                                    subnetIds.
+                                  items:
+                                    description: A Reference to a named object.
+                                    properties:
+                                      name:
+                                        description: Name of the referenced object.
+                                        type: string
+                                      policy:
+                                        description: Policies for referencing.
+                                        properties:
+                                          resolution:
+                                            default: Required
+                                            description: |-
+                                              Resolution specifies whether resolution of this reference is required.
+                                              The default is 'Required', which means the reconcile will fail if the
+                                              reference cannot be resolved. 'Optional' means this reference will be
+                                              a no-op if it cannot be resolved.
+                                            enum:
+                                            - Required
+                                            - Optional
+                                            type: string
+                                          resolve:
+                                            description: |-
+                                              Resolve specifies when this reference should be resolved. The default
+                                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                                              the corresponding field is not present. Use 'Always' to resolve the
+                                              reference on every reconcile.
+                                            enum:
+                                            - Always
+                                            - IfNotPresent
+                                            type: string
+                                        type: object
+                                    required:
+                                    - name
+                                    type: object
+                                  type: array
+                                subnetIdsSelector:
+                                  description: Selector for a list of Subnet in vpc
+                                    to populate subnetIds.
+                                  properties:
+                                    matchControllerRef:
+                                      description: |-
+                                        MatchControllerRef ensures an object with the same controller reference
+                                        as the selecting object is selected.
+                                      type: boolean
+                                    matchLabels:
+                                      additionalProperties:
+                                        type: string
+                                      description: MatchLabels ensures an object with
+                                        matching labels is selected.
+                                      type: object
+                                    policy:
+                                      description: Policies for selection.
+                                      properties:
+                                        resolution:
+                                          default: Required
+                                          description: |-
+                                            Resolution specifies whether resolution of this reference is required.
+                                            The default is 'Required', which means the reconcile will fail if the
+                                            reference cannot be resolved. 'Optional' means this reference will be
+                                            a no-op if it cannot be resolved.
+                                          enum:
+                                          - Required
+                                          - Optional
+                                          type: string
+                                        resolve:
+                                          description: |-
+                                            Resolve specifies when this reference should be resolved. The default
+                                            is 'IfNotPresent', which will attempt to resolve the reference only when
+                                            the corresponding field is not present. Use 'Always' to resolve the
+                                            reference on every reconcile.
+                                          enum:
+                                          - Always
+                                          - IfNotPresent
+                                          type: string
+                                      type: object
+                                  type: object
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                          plugins:
+                            description: |-
+                              (Set Of String). A set of requested OpenSearch plugins.
+                              A set of requested OpenSearch plugins.
+                            items:
+                              type: string
+                            type: array
+                            x-kubernetes-list-type: set
+                        type: object
+                      version:
+                        description: |-
+                          (String). Version of OpenSearch.
+                          Version of OpenSearch.
+                        type: string
+                    type: object
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  diskEncryptionKeyId:
+                    description: |-
+                      (String). ID of the KMS key for cluster disk encryption.
+                      ID of the KMS key for cluster disk encryption.
+                    type: string
+                  environment:
+                    description: |-
+                      (String). Deployment environment of the OpenSearch cluster. Can be either PRESTABLE or PRODUCTION. Default: PRODUCTION. It is not possible to change this value after cluster creation.
+                      Deployment environment of the OpenSearch cluster. Can be either `PRESTABLE` or `PRODUCTION`. Default: `PRODUCTION`. **It is not possible to change this value after cluster creation**.
+                    type: string
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  folderIdRef:
+                    description: Reference to a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  folderIdSelector:
+                    description: Selector for a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  maintenanceWindow:
+                    description: '[Block].'
+                    properties:
+                      day:
+                        description: '(String). UTC weekday: MON, TUE, WED, THU, FRI,
+                          SAT or SUN.'
+                        type: string
+                      hour:
+                        description: (Number).
+                        type: number
+                      type:
+                        description: Only) (String). The type of the deployed host.
+                          Can be either OPENSEARCH or DASHBOARDS.
+                        type: string
+                    type: object
+                  maintenanceWindows:
+                    description: '[Block]. Maintenance schedule. Conflicts with maintenance_window.
+                      Times are UTC. Omitting both attributes preserves the existing
+                      schedule; set ANYTIME explicitly to remove time restrictions.'
+                    properties:
+                      slot:
+                        description: '[Block]. Unordered weekly slots. Must not overlap,
+                          including across the end of the week. At least one slot
+                          must permit temporary unavailability.'
+                        items:
+                          properties:
+                            allowTemporaryUnavailability:
+                              description: |-
+                                (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                                Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                              type: boolean
+                            day:
+                              description: |-
+                                (String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                              type: string
+                            duration:
+                              description: |-
+                                (String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                                Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                              type: string
+                            startTime:
+                              description: |-
+                                (String). UTC start time in HH:MM:00 format, with minute precision.
+                                UTC start time in HH:MM:00 format, with minute precision.
+                              type: string
+                          type: object
+                        type: array
+                      type:
+                        description: |-
+                          Only) (String). The type of the deployed host. Can be either OPENSEARCH or DASHBOARDS.
+                          ANYTIME or WEEKLY. ANYTIME forbids slots; WEEKLY requires at least one.
+                        type: string
+                    type: object
+                  name:
+                    description: |-
+                      (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                      Name of the OpenSearch cluster. The name must be unique within the folder.
+                    type: string
+                  networkId:
+                    description: |-
+                      (String). The VPC Network ID of subnets which resource attached to.
+                      The `VPC Network ID` of subnets which resource attached to.
+                    type: string
+                  networkIdRef:
+                    description: Reference to a Network in vpc to populate networkId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  networkIdSelector:
+                    description: Selector for a Network in vpc to populate networkId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  securityGroupIds:
+                    description: |-
+                      (Set Of String). The list of security groups applied to resource or their components.
+                      The list of security groups applied to resource or their components.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  securityGroupIdsRefs:
+                    description: References to SecurityGroup in vpc to populate securityGroupIds.
+                    items:
+                      description: A Reference to a named object.
+                      properties:
+                        name:
+                          description: Name of the referenced object.
+                          type: string
+                        policy:
+                          description: Policies for referencing.
+                          properties:
+                            resolution:
+                              default: Required
+                              description: |-
+                                Resolution specifies whether resolution of this reference is required.
+                                The default is 'Required', which means the reconcile will fail if the
+                                reference cannot be resolved. 'Optional' means this reference will be
+                                a no-op if it cannot be resolved.
+                              enum:
+                              - Required
+                              - Optional
+                              type: string
+                            resolve:
+                              description: |-
+                                Resolve specifies when this reference should be resolved. The default
+                                is 'IfNotPresent', which will attempt to resolve the reference only when
+                                the corresponding field is not present. Use 'Always' to resolve the
+                                reference on every reconcile.
+                              enum:
+                              - Always
+                              - IfNotPresent
+                              type: string
+                          type: object
+                      required:
+                      - name
+                      type: object
+                    type: array
+                  securityGroupIdsSelector:
+                    description: Selector for a list of SecurityGroup in vpc to populate
+                      securityGroupIds.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  serviceAccountId:
+                    description: |-
+                      (String). ID of the service account authorized for this cluster.
+                      ID of the service account authorized for this cluster.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  authSettings:
+                    description: '[Block]. Authentication settings for Dashboards.'
+                    properties:
+                      saml:
+                        description: '[Block]. SAML authentication options.'
+                        properties:
+                          dashboardsUrl:
+                            description: |-
+                              (String). Dashboards URL.
+                              Dashboards URL.
+                            type: string
+                          enabled:
+                            description: |-
+                              (Bool). Enables SAML authentication.
+                              Enables SAML authentication.
+                            type: boolean
+                          idpEntityId:
+                            description: |-
+                              (String). ID of the SAML Identity Provider.
+                              ID of the SAML Identity Provider.
+                            type: string
+                          idpMetadataFileContent:
+                            description: |-
+                              (String). Metadata file content of the SAML Identity Provider. You can either put file content manually or use file function
+                              Metadata file content of the SAML Identity Provider. You can either put file content manually or use [`file` function](https://developer.hashicorp
+                            type: string
+                          rolesKey:
+                            description: |-
+                              (String). Roles key.
+                              Roles key.
+                            type: string
+                          spEntityId:
+                            description: |-
+                              (String). Service provider entity ID.
+                              Service provider entity ID.
+                            type: string
+                          subjectKey:
+                            description: |-
+                              (String). Subject key.
+                              Subject key.
+                            type: string
+                        type: object
+                    type: object
+                  config:
+                    description: |-
+                      [Block]. Configuration of the OpenSearch cluster.
+                      Configuration of the OpenSearch cluster.
+                    properties:
+                      access:
+                        description: |-
+                          [Block]. Enable access to the Yandex Cloud services.
+                          Enable access to the Yandex Cloud services.
+                        properties:
+                          dataTransfer:
+                            description: |-
+                              (Bool). Enable access to the Data Transfer service.
+                              Enable access to the [Data Transfer](https://yandex.cloud/docs/data-transfer) service.
+                            type: boolean
+                          serverless:
+                            description: |-
+                              (Bool). Enable access to the Cloud Functions service.
+                              Enable access to the [Cloud Functions](https://yandex.cloud/docs/functions) service.
+                            type: boolean
+                        type: object
+                      adminPasswordSecretRef:
+                        description: |-
+                          (String). Password for admin user of OpenSearch.
+                          Password for admin user of OpenSearch.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      adminPasswordWoSecretRef:
+                        description: |-
+                          only and is not stored in state. Requires admin_password_wo_version to trigger updates.11 and later.
+                          Password for the OpenSearch admin user. This attribute is write-only and is not stored in state. Requires `admin_password_wo_version` to trigger updates.11 and later.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      adminPasswordWoVersion:
+                        description: |-
+                          only administrator password. Increment this value to update the password.
+                          Version number for the write-only administrator password. Increment this value to update the password.
+                        type: number
+                      auditLog:
+                        description: '[Block]. OpenSearch audit logs settings.'
+                        properties:
+                          complianceEnabled:
+                            description: |-
+                              (Bool). Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see OpenSearch documentation.
+                              Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#audit-user-account-manipulation).
+                            type: boolean
+                          logAuthenticatedRequests:
+                            description: |-
+                              (Bool). Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                              Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                            type: boolean
+                          logBackupOperations:
+                            description: |-
+                              (Bool). Enables snapshots and repositories requests logging.
+                              For details, see None.
+                              Enables snapshots and repositories requests logging.
+                              For details, see None.
+                            type: boolean
+                          logBadHeaders:
+                            description: |-
+                              (Bool). Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                              Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                            type: boolean
+                          logDataModifications:
+                            description: |-
+                              (Bool). Enables indices data write request logging.
+                              For details, see None.
+                              Enables indices data write request logging.
+                              For details, see None.
+                            type: boolean
+                          logIndexEvents:
+                            description: |-
+                              level events, such as creating or deleting an index.
+                              For details, see None.
+                              Enables logging of index-level events, such as creating or deleting an index.
+                              For details, see None.
+                            type: boolean
+                          logIndexMaintenance:
+                            description: |-
+                              (Bool). Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                              Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                            type: boolean
+                          logIndexMetadataAccess:
+                            description: |-
+                              (Bool). Enables indices metadata requests logging.
+                              For details, see None.
+                              Enables indices metadata requests logging.
+                              For details, see None.
+                            type: boolean
+                          logMonitoringChecks:
+                            description: |-
+                              (Bool). Enables monitoring data requests logging.
+                              For details, see None.
+                              Enables monitoring data requests logging.
+                              For details, see None.
+                            type: boolean
+                          logRequestBody:
+                            description: |-
+                              (Bool). Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see OpenSearch documentation.
+                              Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#disable-request-body-logging).
+                            type: boolean
+                          logSearchQueries:
+                            description: |-
+                              (Bool). Enables indices data read requests logging.
+                              For details, see None.
+                              Enables indices data read requests logging.
+                              For details, see None.
+                            type: boolean
+                        type: object
+                      dashboards:
+                        description: |-
+                          [Block]. Configuration for Dashboards node groups.
+                          Configuration for Dashboards node groups.
+                        properties:
+                          nodeGroups:
+                            description: '[Block].'
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                subnetIdsRefs:
+                                  description: References to Subnet in vpc to populate
+                                    subnetIds.
+                                  items:
+                                    description: A Reference to a named object.
+                                    properties:
+                                      name:
+                                        description: Name of the referenced object.
+                                        type: string
+                                      policy:
+                                        description: Policies for referencing.
+                                        properties:
+                                          resolution:
+                                            default: Required
+                                            description: |-
+                                              Resolution specifies whether resolution of this reference is required.
+                                              The default is 'Required', which means the reconcile will fail if the
+                                              reference cannot be resolved. 'Optional' means this reference will be
+                                              a no-op if it cannot be resolved.
+                                            enum:
+                                            - Required
+                                            - Optional
+                                            type: string
+                                          resolve:
+                                            description: |-
+                                              Resolve specifies when this reference should be resolved. The default
+                                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                                              the corresponding field is not present. Use 'Always' to resolve the
+                                              reference on every reconcile.
+                                            enum:
+                                            - Always
+                                            - IfNotPresent
+                                            type: string
+                                        type: object
+                                    required:
+                                    - name
+                                    type: object
+                                  type: array
+                                subnetIdsSelector:
+                                  description: Selector for a list of Subnet in vpc
+                                    to populate subnetIds.
+                                  properties:
+                                    matchControllerRef:
+                                      description: |-
+                                        MatchControllerRef ensures an object with the same controller reference
+                                        as the selecting object is selected.
+                                      type: boolean
+                                    matchLabels:
+                                      additionalProperties:
+                                        type: string
+                                      description: MatchLabels ensures an object with
+                                        matching labels is selected.
+                                      type: object
+                                    policy:
+                                      description: Policies for selection.
+                                      properties:
+                                        resolution:
+                                          default: Required
+                                          description: |-
+                                            Resolution specifies whether resolution of this reference is required.
+                                            The default is 'Required', which means the reconcile will fail if the
+                                            reference cannot be resolved. 'Optional' means this reference will be
+                                            a no-op if it cannot be resolved.
+                                          enum:
+                                          - Required
+                                          - Optional
+                                          type: string
+                                        resolve:
+                                          description: |-
+                                            Resolve specifies when this reference should be resolved. The default
+                                            is 'IfNotPresent', which will attempt to resolve the reference only when
+                                            the corresponding field is not present. Use 'Always' to resolve the
+                                            reference on every reconcile.
+                                          enum:
+                                          - Always
+                                          - IfNotPresent
+                                          type: string
+                                      type: object
+                                  type: object
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                        type: object
+                      opensearch:
+                        description: |-
+                          [Block]. Configuration for OpenSearch node groups.
+                          Configuration for OpenSearch node groups.
+                        properties:
+                          config:
+                            description: '[Block]. Configuration of the OpenSearch
+                              cluster.'
+                            properties:
+                              fielddataCacheSize:
+                                description: |-
+                                  (String). The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the indices.breaker.fielddata.limit
+                                  For details, see OpenSearch documentation.
+                                  The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the **indices.breaker.fielddata.limit**
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: string
+                              httpMaxInitialLineLength:
+                                description: |-
+                                  (String). Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is 4kb.
+                                  For details, see OpenSearch documentation.
+                                  Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is **4kb**.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/network-settings/#advanced-http-settings).
+                                type: string
+                              maxClauseCount:
+                                description: |-
+                                  (Number). Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see OpenSearch documentation.
+                                  Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: number
+                              reindexRemoteWhitelist:
+                                description: |-
+                                  (String). Allowed remote hosts
+                                  For details, see OpenSearch documentation.
+                                  Allowed remote hosts
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/#remote-cluster-allow-list).
+                                type: string
+                              searchMaxBuckets:
+                                description: |-
+                                  (Number). The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see OpenSearch documentation.
+                                  The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/search-settings).
+                                type: number
+                            type: object
+                          nodeGroups:
+                            description: |-
+                              [Block].
+                              A set of named OpenSearch node group configurations.
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                diskSizeAutoscaling:
+                                  description: '[Block]. Node group disk size autoscaling
+                                    settings.'
+                                  properties:
+                                    diskSizeGbLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of disk_size_limit or disk_size_gb_limit must be set in configuration.
+                                        The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of `disk_size_limit` or `disk_size_gb_limit` must be set in configuration.
+                                      type: number
+                                    diskSizeLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size that limit all autoscaling iterations. See the documentation for details.
+                                        The overall maximum for disk size that limit all autoscaling iterations. See the [documentation](https://yandex.cloud/en/docs/managed-opensearch/concepts/storage#auto-rescale) for details.
+                                      type: number
+                                    emergencyUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                      type: number
+                                    plannedUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                      type: number
+                                  type: object
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                roles:
+                                  description: |-
+                                    Only) (Set Of String). The roles of the deployed host. Can contain any combination of DATA, MANAGER, WARM and INGEST roles. Will be empty for DASHBOARDS type.
+                                    A set of OpenSearch roles assigned to hosts. Available roles are: `DATA`, `MANAGER`, `WARM` and `INGEST`. Default: [`DATA`, `MANAGER`].
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                subnetIdsRefs:
+                                  description: References to Subnet in vpc to populate
+                                    subnetIds.
+                                  items:
+                                    description: A Reference to a named object.
+                                    properties:
+                                      name:
+                                        description: Name of the referenced object.
+                                        type: string
+                                      policy:
+                                        description: Policies for referencing.
+                                        properties:
+                                          resolution:
+                                            default: Required
+                                            description: |-
+                                              Resolution specifies whether resolution of this reference is required.
+                                              The default is 'Required', which means the reconcile will fail if the
+                                              reference cannot be resolved. 'Optional' means this reference will be
+                                              a no-op if it cannot be resolved.
+                                            enum:
+                                            - Required
+                                            - Optional
+                                            type: string
+                                          resolve:
+                                            description: |-
+                                              Resolve specifies when this reference should be resolved. The default
+                                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                                              the corresponding field is not present. Use 'Always' to resolve the
+                                              reference on every reconcile.
+                                            enum:
+                                            - Always
+                                            - IfNotPresent
+                                            type: string
+                                        type: object
+                                    required:
+                                    - name
+                                    type: object
+                                  type: array
+                                subnetIdsSelector:
+                                  description: Selector for a list of Subnet in vpc
+                                    to populate subnetIds.
+                                  properties:
+                                    matchControllerRef:
+                                      description: |-
+                                        MatchControllerRef ensures an object with the same controller reference
+                                        as the selecting object is selected.
+                                      type: boolean
+                                    matchLabels:
+                                      additionalProperties:
+                                        type: string
+                                      description: MatchLabels ensures an object with
+                                        matching labels is selected.
+                                      type: object
+                                    policy:
+                                      description: Policies for selection.
+                                      properties:
+                                        resolution:
+                                          default: Required
+                                          description: |-
+                                            Resolution specifies whether resolution of this reference is required.
+                                            The default is 'Required', which means the reconcile will fail if the
+                                            reference cannot be resolved. 'Optional' means this reference will be
+                                            a no-op if it cannot be resolved.
+                                          enum:
+                                          - Required
+                                          - Optional
+                                          type: string
+                                        resolve:
+                                          description: |-
+                                            Resolve specifies when this reference should be resolved. The default
+                                            is 'IfNotPresent', which will attempt to resolve the reference only when
+                                            the corresponding field is not present. Use 'Always' to resolve the
+                                            reference on every reconcile.
+                                          enum:
+                                          - Always
+                                          - IfNotPresent
+                                          type: string
+                                      type: object
+                                  type: object
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                          plugins:
+                            description: |-
+                              (Set Of String). A set of requested OpenSearch plugins.
+                              A set of requested OpenSearch plugins.
+                            items:
+                              type: string
+                            type: array
+                            x-kubernetes-list-type: set
+                        type: object
+                      version:
+                        description: |-
+                          (String). Version of OpenSearch.
+                          Version of OpenSearch.
+                        type: string
+                    type: object
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  diskEncryptionKeyId:
+                    description: |-
+                      (String). ID of the KMS key for cluster disk encryption.
+                      ID of the KMS key for cluster disk encryption.
+                    type: string
+                  environment:
+                    description: |-
+                      (String). Deployment environment of the OpenSearch cluster. Can be either PRESTABLE or PRODUCTION. Default: PRODUCTION. It is not possible to change this value after cluster creation.
+                      Deployment environment of the OpenSearch cluster. Can be either `PRESTABLE` or `PRODUCTION`. Default: `PRODUCTION`. **It is not possible to change this value after cluster creation**.
+                    type: string
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  folderIdRef:
+                    description: Reference to a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  folderIdSelector:
+                    description: Selector for a Folder in resourcemanager to populate
+                      folderId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  maintenanceWindow:
+                    description: '[Block].'
+                    properties:
+                      day:
+                        description: '(String). UTC weekday: MON, TUE, WED, THU, FRI,
+                          SAT or SUN.'
+                        type: string
+                      hour:
+                        description: (Number).
+                        type: number
+                      type:
+                        description: Only) (String). The type of the deployed host.
+                          Can be either OPENSEARCH or DASHBOARDS.
+                        type: string
+                    type: object
+                  maintenanceWindows:
+                    description: '[Block]. Maintenance schedule. Conflicts with maintenance_window.
+                      Times are UTC. Omitting both attributes preserves the existing
+                      schedule; set ANYTIME explicitly to remove time restrictions.'
+                    properties:
+                      slot:
+                        description: '[Block]. Unordered weekly slots. Must not overlap,
+                          including across the end of the week. At least one slot
+                          must permit temporary unavailability.'
+                        items:
+                          properties:
+                            allowTemporaryUnavailability:
+                              description: |-
+                                (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                                Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                              type: boolean
+                            day:
+                              description: |-
+                                (String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                              type: string
+                            duration:
+                              description: |-
+                                (String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                                Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                              type: string
+                            startTime:
+                              description: |-
+                                (String). UTC start time in HH:MM:00 format, with minute precision.
+                                UTC start time in HH:MM:00 format, with minute precision.
+                              type: string
+                          type: object
+                        type: array
+                      type:
+                        description: |-
+                          Only) (String). The type of the deployed host. Can be either OPENSEARCH or DASHBOARDS.
+                          ANYTIME or WEEKLY. ANYTIME forbids slots; WEEKLY requires at least one.
+                        type: string
+                    type: object
+                  name:
+                    description: |-
+                      (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                      Name of the OpenSearch cluster. The name must be unique within the folder.
+                    type: string
+                  networkId:
+                    description: |-
+                      (String). The VPC Network ID of subnets which resource attached to.
+                      The `VPC Network ID` of subnets which resource attached to.
+                    type: string
+                  networkIdRef:
+                    description: Reference to a Network in vpc to populate networkId.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  networkIdSelector:
+                    description: Selector for a Network in vpc to populate networkId.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  securityGroupIds:
+                    description: |-
+                      (Set Of String). The list of security groups applied to resource or their components.
+                      The list of security groups applied to resource or their components.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  securityGroupIdsRefs:
+                    description: References to SecurityGroup in vpc to populate securityGroupIds.
+                    items:
+                      description: A Reference to a named object.
+                      properties:
+                        name:
+                          description: Name of the referenced object.
+                          type: string
+                        policy:
+                          description: Policies for referencing.
+                          properties:
+                            resolution:
+                              default: Required
+                              description: |-
+                                Resolution specifies whether resolution of this reference is required.
+                                The default is 'Required', which means the reconcile will fail if the
+                                reference cannot be resolved. 'Optional' means this reference will be
+                                a no-op if it cannot be resolved.
+                              enum:
+                              - Required
+                              - Optional
+                              type: string
+                            resolve:
+                              description: |-
+                                Resolve specifies when this reference should be resolved. The default
+                                is 'IfNotPresent', which will attempt to resolve the reference only when
+                                the corresponding field is not present. Use 'Always' to resolve the
+                                reference on every reconcile.
+                              enum:
+                              - Always
+                              - IfNotPresent
+                              type: string
+                          type: object
+                      required:
+                      - name
+                      type: object
+                    type: array
+                  securityGroupIdsSelector:
+                    description: Selector for a list of SecurityGroup in vpc to populate
+                      securityGroupIds.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  serviceAccountId:
+                    description: |-
+                      (String). ID of the service account authorized for this cluster.
+                      ID of the service account authorized for this cluster.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: OpensearchClusterStatus defines the observed state of OpensearchCluster.
+            properties:
+              atProvider:
+                properties:
+                  authSettings:
+                    description: '[Block]. Authentication settings for Dashboards.'
+                    properties:
+                      saml:
+                        description: '[Block]. SAML authentication options.'
+                        properties:
+                          dashboardsUrl:
+                            description: |-
+                              (String). Dashboards URL.
+                              Dashboards URL.
+                            type: string
+                          enabled:
+                            description: |-
+                              (Bool). Enables SAML authentication.
+                              Enables SAML authentication.
+                            type: boolean
+                          idpEntityId:
+                            description: |-
+                              (String). ID of the SAML Identity Provider.
+                              ID of the SAML Identity Provider.
+                            type: string
+                          idpMetadataFileContent:
+                            description: |-
+                              (String). Metadata file content of the SAML Identity Provider. You can either put file content manually or use file function
+                              Metadata file content of the SAML Identity Provider. You can either put file content manually or use [`file` function](https://developer.hashicorp
+                            type: string
+                          rolesKey:
+                            description: |-
+                              (String). Roles key.
+                              Roles key.
+                            type: string
+                          spEntityId:
+                            description: |-
+                              (String). Service provider entity ID.
+                              Service provider entity ID.
+                            type: string
+                          subjectKey:
+                            description: |-
+                              (String). Subject key.
+                              Subject key.
+                            type: string
+                        type: object
+                    type: object
+                  clusterId:
+                    description: |-
+                      (String). The ID of the OpenSearch cluster that the resource belongs to.
+                      The ID of the OpenSearch cluster that the resource belongs to.
+                    type: string
+                  config:
+                    description: |-
+                      [Block]. Configuration of the OpenSearch cluster.
+                      Configuration of the OpenSearch cluster.
+                    properties:
+                      access:
+                        description: |-
+                          [Block]. Enable access to the Yandex Cloud services.
+                          Enable access to the Yandex Cloud services.
+                        properties:
+                          dataTransfer:
+                            description: |-
+                              (Bool). Enable access to the Data Transfer service.
+                              Enable access to the [Data Transfer](https://yandex.cloud/docs/data-transfer) service.
+                            type: boolean
+                          serverless:
+                            description: |-
+                              (Bool). Enable access to the Cloud Functions service.
+                              Enable access to the [Cloud Functions](https://yandex.cloud/docs/functions) service.
+                            type: boolean
+                        type: object
+                      adminPasswordWoVersion:
+                        description: |-
+                          only administrator password. Increment this value to update the password.
+                          Version number for the write-only administrator password. Increment this value to update the password.
+                        type: number
+                      auditLog:
+                        description: '[Block]. OpenSearch audit logs settings.'
+                        properties:
+                          complianceEnabled:
+                            description: |-
+                              (Bool). Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see OpenSearch documentation.
+                              Enables audit logging on changes to a security index, such as changes to roles mappings and role creation or deletion.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#audit-user-account-manipulation).
+                            type: boolean
+                          logAuthenticatedRequests:
+                            description: |-
+                              (Bool). Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                              Enables logging of successfully authenticated REST requests.
+                              For details, see None.
+                            type: boolean
+                          logBackupOperations:
+                            description: |-
+                              (Bool). Enables snapshots and repositories requests logging.
+                              For details, see None.
+                              Enables snapshots and repositories requests logging.
+                              For details, see None.
+                            type: boolean
+                          logBadHeaders:
+                            description: |-
+                              (Bool). Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                              Enables logging of REST requests containing bad or spoofed security headers.
+                              For details, see None.
+                            type: boolean
+                          logDataModifications:
+                            description: |-
+                              (Bool). Enables indices data write request logging.
+                              For details, see None.
+                              Enables indices data write request logging.
+                              For details, see None.
+                            type: boolean
+                          logIndexEvents:
+                            description: |-
+                              level events, such as creating or deleting an index.
+                              For details, see None.
+                              Enables logging of index-level events, such as creating or deleting an index.
+                              For details, see None.
+                            type: boolean
+                          logIndexMaintenance:
+                            description: |-
+                              (Bool). Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                              Enables indices maintenance requests logging, such as indices refreshes, flushes and merges.
+                              For details, see None.
+                            type: boolean
+                          logIndexMetadataAccess:
+                            description: |-
+                              (Bool). Enables indices metadata requests logging.
+                              For details, see None.
+                              Enables indices metadata requests logging.
+                              For details, see None.
+                            type: boolean
+                          logMonitoringChecks:
+                            description: |-
+                              (Bool). Enables monitoring data requests logging.
+                              For details, see None.
+                              Enables monitoring data requests logging.
+                              For details, see None.
+                            type: boolean
+                          logRequestBody:
+                            description: |-
+                              (Bool). Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see OpenSearch documentation.
+                              Includes the body of the request (if available) for both REST and the transport layer.
+                              For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/security/audit-logs/index/#disable-request-body-logging).
+                            type: boolean
+                          logSearchQueries:
+                            description: |-
+                              (Bool). Enables indices data read requests logging.
+                              For details, see None.
+                              Enables indices data read requests logging.
+                              For details, see None.
+                            type: boolean
+                        type: object
+                      dashboards:
+                        description: |-
+                          [Block]. Configuration for Dashboards node groups.
+                          Configuration for Dashboards node groups.
+                        properties:
+                          nodeGroups:
+                            description: '[Block].'
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                        type: object
+                      opensearch:
+                        description: |-
+                          [Block]. Configuration for OpenSearch node groups.
+                          Configuration for OpenSearch node groups.
+                        properties:
+                          config:
+                            description: '[Block]. Configuration of the OpenSearch
+                              cluster.'
+                            properties:
+                              fielddataCacheSize:
+                                description: |-
+                                  (String). The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the indices.breaker.fielddata.limit
+                                  For details, see OpenSearch documentation.
+                                  The maximum size of the field data cache.
+                                  May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%).
+                                  This setting is dynamic. If you don't specify this setting, the maximum size is 35%.
+                                  This value should be smaller than the **indices.breaker.fielddata.limit**
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: string
+                              httpMaxInitialLineLength:
+                                description: |-
+                                  (String). Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is 4kb.
+                                  For details, see OpenSearch documentation.
+                                  Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is **4kb**.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/network-settings/#advanced-http-settings).
+                                type: string
+                              maxClauseCount:
+                                description: |-
+                                  (Number). Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see OpenSearch documentation.
+                                  Defines the maximum product of fields and terms that are queryable simultaneously.
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings).
+                                type: number
+                              reindexRemoteWhitelist:
+                                description: |-
+                                  (String). Allowed remote hosts
+                                  For details, see OpenSearch documentation.
+                                  Allowed remote hosts
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/#remote-cluster-allow-list).
+                                type: string
+                              searchMaxBuckets:
+                                description: |-
+                                  (Number). The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see OpenSearch documentation.
+                                  The maximum number of aggregation buckets allowed in a single response. Default is 65535
+                                  For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/search-settings).
+                                type: number
+                            type: object
+                          nodeGroups:
+                            description: |-
+                              [Block].
+                              A set of named OpenSearch node group configurations.
+                            items:
+                              properties:
+                                assignPublicIp:
+                                  description: |-
+                                    (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                                    Sets whether the hosts should get a public IP address.
+                                  type: boolean
+                                diskSizeAutoscaling:
+                                  description: '[Block]. Node group disk size autoscaling
+                                    settings.'
+                                  properties:
+                                    diskSizeGbLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of disk_size_limit or disk_size_gb_limit must be set in configuration.
+                                        The overall maximum for disk size in gibibytes (GiB) that limit all autoscaling iterations. Exactly one of `disk_size_limit` or `disk_size_gb_limit` must be set in configuration.
+                                      type: number
+                                    diskSizeLimit:
+                                      description: |-
+                                        (Number). The overall maximum for disk size that limit all autoscaling iterations. See the documentation for details.
+                                        The overall maximum for disk size that limit all autoscaling iterations. See the [documentation](https://yandex.cloud/en/docs/managed-opensearch/concepts/storage#auto-rescale) for details.
+                                      type: number
+                                    emergencyUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
+                                      type: number
+                                    plannedUsageThreshold:
+                                      description: |-
+                                        (Number). Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                        Threshold of storage usage (in percent) that triggers automatic scaling of the storage during the maintenance window. Zero value means disabled threshold.
+                                      type: number
+                                  type: object
+                                hostsCount:
+                                  description: |-
+                                    (Number). Number of hosts in this node group.
+                                    Number of hosts in this node group.
+                                  type: number
+                                name:
+                                  description: |-
+                                    (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                                    Name of OpenSearch node group.
+                                  type: string
+                                resources:
+                                  description: |-
+                                    [Block]. Resources allocated to hosts of this OpenSearch node group.
+                                    Resources allocated to hosts of this OpenSearch node group.
+                                  properties:
+                                    diskSize:
+                                      description: |-
+                                        (Number). Volume of the storage available to a host, in bytes. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Volume of the storage available to a host, in bytes. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskSizeGb:
+                                      description: |-
+                                        (Number). Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of disk_size or disk_size_gb must be set in configuration.
+                                        Same disk volume in gibibytes (GiB); converted to bytes for the API. Exactly one of `disk_size` or `disk_size_gb` must be set in configuration.
+                                      type: number
+                                    diskTypeId:
+                                      description: |-
+                                        (String). Type of the storage of OpenSearch hosts.
+                                        Type of the storage of OpenSearch hosts.
+                                      type: string
+                                    resourcePresetId:
+                                      description: |-
+                                        (String). The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see the official documentation.
+                                        The ID of the preset for computational resources available to a host (CPU, memory etc.). For more information, see [the official documentation](https://yandex.cloud/docs/managed-opensearch/concepts).
+                                      type: string
+                                  type: object
+                                roles:
+                                  description: |-
+                                    Only) (Set Of String). The roles of the deployed host. Can contain any combination of DATA, MANAGER, WARM and INGEST roles. Will be empty for DASHBOARDS type.
+                                    A set of OpenSearch roles assigned to hosts. Available roles are: `DATA`, `MANAGER`, `WARM` and `INGEST`. Default: [`DATA`, `MANAGER`].
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                                subnetIds:
+                                  description: |-
+                                    (List Of String). A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                    A set of the subnets, to which the hosts belongs. The subnets must be a part of the network to which the cluster belongs.
+                                  items:
+                                    type: string
+                                  type: array
+                                zoneIds:
+                                  description: |-
+                                    (Set Of String). A set of availability zones where hosts of node group may be allocated.
+                                    A set of availability zones where hosts of node group may be allocated.
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: set
+                              type: object
+                            type: array
+                          plugins:
+                            description: |-
+                              (Set Of String). A set of requested OpenSearch plugins.
+                              A set of requested OpenSearch plugins.
+                            items:
+                              type: string
+                            type: array
+                            x-kubernetes-list-type: set
+                        type: object
+                      version:
+                        description: |-
+                          (String). Version of OpenSearch.
+                          Version of OpenSearch.
+                        type: string
+                    type: object
+                  createdAt:
+                    description: |-
+                      Only) (String). The creation timestamp of the resource.
+                      The creation timestamp of the resource.
+                    type: string
+                  deletionProtection:
+                    description: |-
+                      (Bool). The true value means that resource is protected from accidental deletion.
+                      The `true` value means that resource is protected from accidental deletion.
+                    type: boolean
+                  description:
+                    description: |-
+                      (String). The resource description.
+                      The resource description.
+                    type: string
+                  diskEncryptionKeyId:
+                    description: |-
+                      (String). ID of the KMS key for cluster disk encryption.
+                      ID of the KMS key for cluster disk encryption.
+                    type: string
+                  environment:
+                    description: |-
+                      (String). Deployment environment of the OpenSearch cluster. Can be either PRESTABLE or PRODUCTION. Default: PRODUCTION. It is not possible to change this value after cluster creation.
+                      Deployment environment of the OpenSearch cluster. Can be either `PRESTABLE` or `PRODUCTION`. Default: `PRODUCTION`. **It is not possible to change this value after cluster creation**.
+                    type: string
+                  folderId:
+                    description: |-
+                      id is used.
+                      The folder identifier that resource belongs to. If it is not provided, the default provider `folder-id` is used.
+                    type: string
+                  health:
+                    description: |-
+                      Only) (String). Aggregated health of the cluster. Can be either ALIVE, DEGRADED, DEAD or HEALTH_UNKNOWN. For more information see health field of JSON representation in the official documentation.
+                      Aggregated health of the cluster. Can be either `ALIVE`, `DEGRADED`, `DEAD` or `HEALTH_UNKNOWN`. For more information see `health` field of JSON representation in [the official documentation](https://yandex.cloud/docs/managed-opensearch/api-ref/Cluster/).
+                    type: string
+                  hosts:
+                    description: '[Block]. A hosts of the OpenSearch cluster.'
+                    items:
+                      properties:
+                        assignPublicIp:
+                          description: |-
+                            (Bool). Sets whether the host should get a public IP address. Can be either true or false.
+                            Sets whether the host should get a public IP address. Can be either `true` or `false`.
+                          type: boolean
+                        fqdn:
+                          description: |-
+                            Only) (String). The fully qualified domain name of the host.
+                            The fully qualified domain name of the host.
+                          type: string
+                        nodeGroup:
+                          description: |-
+                            Only) (String). Name of the node group.
+                            Name of the node group.
+                          type: string
+                        roles:
+                          description: |-
+                            Only) (Set Of String). The roles of the deployed host. Can contain any combination of DATA, MANAGER, WARM and INGEST roles. Will be empty for DASHBOARDS type.
+                            The roles of the deployed host. Can contain any combination of `DATA`, `MANAGER`, `WARM` and `INGEST` roles. Will be empty for `DASHBOARDS` type.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
+                        subnetId:
+                          description: |-
+                            (String). The ID of the subnet, to which the host belongs. The subnet must be a part of the network to which the cluster belongs.
+                            The ID of the subnet, to which the host belongs. The subnet must be a part of the network to which the cluster belongs.
+                          type: string
+                        type:
+                          description: |-
+                            Only) (String). The type of the deployed host. Can be either OPENSEARCH or DASHBOARDS.
+                            The type of the deployed host. Can be either `OPENSEARCH` or `DASHBOARDS`.
+                          type: string
+                        zone:
+                          description: |-
+                            Only) (String). The availability zone where the OpenSearch host will be created. For more information see the official documentation.
+                            The availability zone where the OpenSearch host will be created. For more information see [the official documentation](https://yandex.cloud/docs/overview/concepts/geo-scope).
+                          type: string
+                      type: object
+                    type: array
+                  id:
+                    description: Only) (String). The resource identifier.
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      (Map Of String). A set of key/value label pairs which assigned to resource.
+                      A set of key/value label pairs which assigned to resource.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  maintenanceWindow:
+                    description: '[Block].'
+                    properties:
+                      day:
+                        description: '(String). UTC weekday: MON, TUE, WED, THU, FRI,
+                          SAT or SUN.'
+                        type: string
+                      hour:
+                        description: (Number).
+                        type: number
+                      type:
+                        description: Only) (String). The type of the deployed host.
+                          Can be either OPENSEARCH or DASHBOARDS.
+                        type: string
+                    type: object
+                  maintenanceWindows:
+                    description: '[Block]. Maintenance schedule. Conflicts with maintenance_window.
+                      Times are UTC. Omitting both attributes preserves the existing
+                      schedule; set ANYTIME explicitly to remove time restrictions.'
+                    properties:
+                      slot:
+                        description: '[Block]. Unordered weekly slots. Must not overlap,
+                          including across the end of the week. At least one slot
+                          must permit temporary unavailability.'
+                        items:
+                          properties:
+                            allowTemporaryUnavailability:
+                              description: |-
+                                (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                                Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+                              type: boolean
+                            day:
+                              description: |-
+                                (String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                                UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+                              type: string
+                            duration:
+                              description: |-
+                                (String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                                Duration from 1h through 24h with minute precision, for example 3h or 90m.
+                              type: string
+                            startTime:
+                              description: |-
+                                (String). UTC start time in HH:MM:00 format, with minute precision.
+                                UTC start time in HH:MM:00 format, with minute precision.
+                              type: string
+                          type: object
+                        type: array
+                      type:
+                        description: |-
+                          Only) (String). The type of the deployed host. Can be either OPENSEARCH or DASHBOARDS.
+                          ANYTIME or WEEKLY. ANYTIME forbids slots; WEEKLY requires at least one.
+                        type: string
+                    type: object
+                  name:
+                    description: |-
+                      (String). Name of the OpenSearch cluster. The name must be unique within the folder.
+                      Name of the OpenSearch cluster. The name must be unique within the folder.
+                    type: string
+                  networkId:
+                    description: |-
+                      (String). The VPC Network ID of subnets which resource attached to.
+                      The `VPC Network ID` of subnets which resource attached to.
+                    type: string
+                  securityGroupIds:
+                    description: |-
+                      (Set Of String). The list of security groups applied to resource or their components.
+                      The list of security groups applied to resource or their components.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  serviceAccountId:
+                    description: |-
+                      (String). ID of the service account authorized for this cluster.
+                      ID of the service account authorized for this cluster.
+                    type: string
+                  status:
+                    description: |-
+                      Only) (String).  Status of the cluster. Can be either CREATING, STARTING, RUNNING, UPDATING, STOPPING, STOPPED, ERROR or STATUS_UNKNOWN. For more information see status field of JSON representation in the official documentation.
+                      Status of the cluster. Can be either `CREATING`, `STARTING`, `RUNNING`, `UPDATING`, `STOPPING`, `STOPPED`, `ERROR` or `STATUS_UNKNOWN`. For more information see `status` field of JSON representation in [the official documentation](https://yandex.cloud/docs/managed-opensearch/api-ref/Cluster/).
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

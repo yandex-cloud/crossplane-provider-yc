@@ -1,0 +1,40 @@
+apiVersion: mdb.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: OpensearchCluster
+metadata:
+  name: opensearch-namespaced-cluster
+  namespace: default
+  annotations:
+    uptest.upbound.io/conditions: Ready,Synced
+spec:
+  forProvider:
+    name: opensearch-namespaced-cluster
+    environment: PRESTABLE
+    networkIdRef:
+      name: example-net
+    config:
+      adminPasswordSecretRef:
+        name: opensearch-namespaced
+        key: password
+      opensearch:
+        nodeGroups:
+          - name: group0
+            hostsCount: 1
+            roles:
+              - data
+              - manager
+            resources:
+              resourcePresetId: s2.micro
+              diskTypeId: network-ssd
+              diskSizeGb: 10
+            assignPublicIp: false
+            subnetIdsRefs:
+              - name: example-subnet-a
+            zoneIds:
+              - ${data.zone}
+    maintenanceWindow:
+      type: ANYTIME
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+  writeConnectionSecretToRef:
+    name: opensearch-namespaced-conn
