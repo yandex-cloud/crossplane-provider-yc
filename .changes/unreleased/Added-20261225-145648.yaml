@@ -1,0 +1,3 @@
+kind: Added
+body: Manage IAM role bindings and maintenance freezes on existing Kafka clusters in both cluster-scoped and namespaced APIs.
+time: 2026-12-25T14:56:48+03:00

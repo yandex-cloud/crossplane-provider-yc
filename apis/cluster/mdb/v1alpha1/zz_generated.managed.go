@@ -121,6 +121,106 @@ func (mg *KafkaCluster) SetWriteConnectionSecretToReference(r *xpv2.SecretRefere
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this KafkaClusterChangeFreeze.
+func (mg *KafkaClusterChangeFreeze) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this KafkaClusterIAMBinding.
+func (mg *KafkaClusterIAMBinding) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this KafkaConnector.
 func (mg *KafkaConnector) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)

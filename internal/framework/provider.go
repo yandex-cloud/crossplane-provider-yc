@@ -70,7 +70,9 @@ const providerName = "yandex"
 type Provider struct {
 	SDKConfig   *yandex.Config
 	observeOnly bool
-	pending     ydbGrantWrite
+	uid         string
+	created     bool
+	pending     grantWrite
 }
 
 // NewProvider distinguishes a managed update from an observation before
@@ -81,11 +83,16 @@ func NewProvider(sdk *yandex.Config, mg xpresource.Managed, kube client.Writer) 
 		!slices.Contains(policies, xpv2.ManagementActionAll) &&
 		!slices.Contains(policies, xpv2.ManagementActionCreate) &&
 		!slices.Contains(policies, xpv2.ManagementActionUpdate)
-	p := Provider{SDKConfig: sdk, observeOnly: readOnly || mg.GetDeletionTimestamp() != nil}
+	p := Provider{
+		SDKConfig:   sdk,
+		observeOnly: readOnly || mg.GetDeletionTimestamp() != nil,
+		uid:         string(mg.GetUID()),
+		created:     !meta.GetExternalCreateSucceeded(mg).IsZero(),
+	}
 	// Capture ownership before Observe can populate the external name.
-	// Only synchronous YDB resources checkpoint additions on the object.
+	// Only synchronous IAM resources checkpoint additions on the object.
 	if sdk != nil {
-		p.pending = ydbGrantWrite{object: mg, kube: kube, sdk: sdk.SDK, owned: meta.GetExternalName(mg) != ""}
+		p.pending = grantWrite{object: mg, kube: kube, sdk: sdk.SDK, owned: meta.GetExternalName(mg) != ""}
 	}
 	return p
 }
@@ -123,6 +130,8 @@ func (p Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_kms_symmetric_key.NewResource,
 		yandex_kms_symmetric_key_iam_binding.NewResource,
 		yandex_lb_target_group.NewResource,
+		p.newKafkaClusterIAMBinding,
+		p.newKafkaClusterChangeFreeze,
 		mdb_mongodb_database.NewResource,
 		mdb_mongodb_user.NewResource,
 		p.newOpenSearchCluster,

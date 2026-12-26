@@ -1,0 +1,13 @@
+apiVersion: mdb.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: KafkaClusterIAMBinding
+metadata:
+  name: kafka-viewers
+  annotations:
+    uptest.upbound.io/conditions: Ready,Synced
+spec:
+  forProvider:
+    clusterIdRef:
+      name: kafka-cluster
+    role: viewer
+    serviceAccountRef:
+      - name: example-sa

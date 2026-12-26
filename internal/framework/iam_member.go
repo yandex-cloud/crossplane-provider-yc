@@ -43,10 +43,11 @@ func newKubernetesClusterIAMMember() resource.Resource {
 
 type ydbIAMMember struct {
 	iamMember
-	pending ydbGrantWrite
+	pending grantWrite
 }
 
 func (p Provider) newYDBDatabaseIAMMember() resource.Resource {
+	p.pending.grantTarget = ydbGrants
 	return &ydbIAMMember{iamMember: iamMember{&ydb.IAMMemberUpdater{}}, pending: p.pending}
 }
 

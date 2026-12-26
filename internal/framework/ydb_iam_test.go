@@ -29,9 +29,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	cluster "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/ydb/v1alpha1"
 	namespaced "github.com/yandex-cloud/crossplane-provider-yc/apis/namespaced/ydb/v1alpha1"
@@ -76,8 +74,8 @@ func TestYDBDatabaseIAM(t *testing.T) {
 			if binding.UseAsync || member.UseAsync {
 				t.Fatal("YDB grants must persist the creation result and operation ID together")
 			}
-			testPendingOperation(t, tc.binding.DeepCopyObject().(resource.Terraformed), binding)
-			testPendingOperation(t, tc.member.DeepCopyObject().(resource.Terraformed), member)
+			testPendingOperation(t, tc.binding.DeepCopyObject().(resource.Terraformed), binding, ydbService)
+			testPendingOperation(t, tc.member.DeepCopyObject().(resource.Terraformed), member, ydbService)
 			for _, cancel := range []bool{false, true} {
 				testPendingBindingUpdate(t, tc.binding.DeepCopyObject().(resource.Terraformed), binding, cancel)
 			}
@@ -88,76 +86,6 @@ func TestYDBDatabaseIAM(t *testing.T) {
 			target.testGrantLifecycle(t, tc.provider, tc.binding, tc.member, "ydb.viewer")
 		})
 	}
-}
-
-func testPendingOperation(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource) {
-	t.Helper()
-	target := &bindingTarget{service: ydbService, id: "target-id", operationID: "op-1", pollErr: status.Error(codes.Internal, "poll failed")}
-	connect := target.connectorFactory(t, cfg)
-	// If the first RPC times out, YDB may have accepted the write without
-	// returning an operation ID. An empty role is not proof of rejection.
-	target.updateErr = status.Error(codes.DeadlineExceeded, "no response")
-	unconfirmed := mr.DeepCopyObject().(resource.Terraformed)
-	if _, err := observeGrant(t, connect(), unconfirmed, false, false).Create(t.Context(), unconfirmed); err == nil {
-		t.Fatal("expected a YDB dispatch timeout")
-	}
-	target.updateErr = nil
-	deleting := unconfirmed.DeepCopyObject().(resource.Terraformed)
-	now := metav1.Now()
-	deleting.SetDeletionTimestamp(&now)
-	checkUnconfirmed(t, target, cfg, deleting)
-
-	external := observeGrant(t, connect(), mr, false, false)
-	if _, err := external.Create(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "poll failed") {
-		t.Fatalf("expected the YDB polling error, got %v", err)
-	}
-	grant := target.writes[0].GetAccessBindingDeltas()[0].GetAccessBinding()
-	target.checkWrite(t, access.AccessBindingAction_ADD, grant)
-
-	// The operation was accepted but no grant is visible yet. Reconstruct
-	// from annotations after a restart, first on retry and then on deletion.
-	target.pollErr = nil
-	for _, deleting := range []bool{false, true} {
-		if deleting {
-			now := metav1.Now()
-			mr.SetDeletionTimestamp(&now)
-		}
-		external, err := connect().Connect(t.Context(), mr)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if _, err := external.Observe(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "op-1 is still running") {
-			t.Fatalf("treated in-flight operation as absent (deleting=%v): %v", deleting, err)
-		}
-	}
-	target.done = true
-	target.grants = []*access.AccessBinding{grant}
-	if _, err := observeGrant(t, connect(), mr, true, true).Delete(t.Context(), mr); err != nil {
-		t.Fatal(err)
-	}
-	target.checkWrite(t, access.AccessBindingAction_REMOVE, grant)
-}
-
-func checkUnconfirmed(t *testing.T, target *bindingTarget, cfg *ujconfig.Resource, mr resource.Terraformed) {
-	t.Helper()
-	external, err := target.connectorFactory(t, cfg)().Connect(t.Context(), mr)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := external.Observe(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "write outcome unknown") {
-		t.Fatalf("unconfirmed YDB write did not block reconciliation: %v", err)
-	}
-}
-
-func newYDBTestClient(t *testing.T, mr client.Object) client.Client {
-	t.Helper()
-	scheme := runtime.NewScheme()
-	for _, add := range []func(*runtime.Scheme) error{cluster.AddToScheme, namespaced.AddToScheme} {
-		if err := add(scheme); err != nil {
-			t.Fatal(err)
-		}
-	}
-	return fake.NewClientBuilder().WithScheme(scheme).WithObjects(mr).Build()
 }
 
 func testPendingBindingUpdate(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, expire bool) {
@@ -171,7 +99,7 @@ func testPendingBindingUpdate(t *testing.T, mr resource.Terraformed, cfg *ujconf
 	if err := mr.SetParameters(params); err != nil {
 		t.Fatal(err)
 	}
-	kube := newYDBTestClient(t, mr)
+	kube := newGrantTestClient(t, mr)
 	target := &bindingTarget{
 		kube: kube, service: ydbService, id: "target-id", operationID: "op-2", pollErr: status.Error(codes.Internal, "poll failed"),
 		grants: []*access.AccessBinding{{RoleId: "viewer", Subject: &access.Subject{Type: "serviceAccount", Id: "old"}}},

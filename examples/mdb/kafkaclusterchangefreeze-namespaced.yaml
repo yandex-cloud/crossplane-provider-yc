@@ -1,0 +1,17 @@
+apiVersion: mdb.yandex-cloud.m.jet.crossplane.io/v1alpha1
+kind: KafkaClusterChangeFreeze
+metadata:
+  name: kafka-namespaced-freeze
+  namespace: default
+  annotations:
+    uptest.upbound.io/conditions: Ready,Synced
+spec:
+  forProvider:
+    resourceIdRef:
+      name: kafka-cluster
+    startAt: "${data.freezeStart}"
+    endAt: "${data.freezeEnd}"
+    reason: Scheduled release
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

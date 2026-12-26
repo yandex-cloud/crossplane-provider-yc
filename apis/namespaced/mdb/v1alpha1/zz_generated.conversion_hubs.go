@@ -27,6 +27,12 @@ func (tr *ClickhouseCluster) Hub() {}
 func (tr *KafkaCluster) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *KafkaClusterChangeFreeze) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *KafkaClusterIAMBinding) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *KafkaConnector) Hub() {}
 
 // Hub marks this type as a conversion hub.

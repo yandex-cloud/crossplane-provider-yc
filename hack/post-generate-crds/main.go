@@ -230,6 +230,7 @@ func main() {
 		{"dns", "zoneiambindings", "dnsZoneId", "DNS zone"},
 		{"kubernetes", "clusteriambindings", "clusterId", "cluster"},
 		{"kubernetes", "clusteriammembers", "clusterId", "cluster"},
+		{"mdb", "kafkaclusteriambindings", "clusterId", "Kafka cluster"},
 		{"mdb", "opensearchclusteriambindings", "clusterId", "OpenSearch cluster"},
 		{"ydb", "databaseiambindings", "databaseId", "database"},
 		{"ydb", "databaseiammembers", "databaseId", "database"},
@@ -246,19 +247,22 @@ func main() {
 
 	const freezeValidation = `                x-kubernetes-validations:
                 - rule: '!has(oldSelf.resourceId) || oldSelf.resourceId == "" || (has(self.resourceId) && self.resourceId == oldSelf.resourceId)'
-                  message: Create a new change freeze to change the OpenSearch cluster.
+                  message: Create a new change freeze to change the %[1]s cluster.
                 - rule: '!has(oldSelf.startAt) || (has(self.startAt) && self.startAt == oldSelf.startAt)'
-                  message: To change startAt, delete and recreate only the OpensearchClusterChangeFreeze.
+                  message: To change startAt, delete and recreate only the %[2]s.
                 - rule: '!has(oldSelf.endAt) || (has(self.endAt) && self.endAt == oldSelf.endAt)'
-                  message: To change endAt, delete and recreate only the OpensearchClusterChangeFreeze.
+                  message: To change endAt, delete and recreate only the %[2]s.
                 - rule: '!has(oldSelf.reason) || (has(self.reason) && self.reason == oldSelf.reason)'
-                  message: To change the reason, delete and recreate only the OpensearchClusterChangeFreeze.
+                  message: To change the reason, delete and recreate only the %[2]s.
 `
-	for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
-		file := "mdb." + domain + "_opensearchclusterchangefreezes.yaml"
-		if err := addProviderValidation(filepath.Join(crdDir, file), freezeValidation); err != nil {
-			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
-			os.Exit(1)
+	for service, kind := range map[string]string{"Kafka": "KafkaClusterChangeFreeze", "OpenSearch": "OpensearchClusterChangeFreeze"} {
+		validation := fmt.Sprintf(freezeValidation, service, kind)
+		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
+			file := "mdb." + domain + "_" + strings.ToLower(kind) + "s.yaml"
+			if err := addProviderValidation(filepath.Join(crdDir, file), validation); err != nil {
+				fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+				os.Exit(1)
+			}
 		}
 	}
 	fmt.Println("Post-processing complete!")

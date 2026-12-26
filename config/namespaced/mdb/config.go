@@ -303,6 +303,7 @@ func opensearchConnDetails(attr map[string]interface{}) map[string][]byte {
 
 // Configure adds configurations for mdb group.
 func Configure(p *config.Provider) {
+	common.ConfigureKafkaSettings(p, iam.ServiceAccountReference())
 	common.ConfigureOpenSearch(p, vpc.ApisPackagePath, iam.ServiceAccountReference(), opensearchConnDetails)
 	p.AddResourceConfigurator("yandex_mdb_postgresql_cluster", func(r *config.Resource) {
 		common.ConfigurePostgreSQLPoolDiscard(r)

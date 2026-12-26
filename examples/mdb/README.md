@@ -1,3 +1,42 @@
+# Kafka cluster settings
+
+Use the plain files for cluster-scoped resources or the `-namespaced` files
+for the `default` namespace. Both examples reference an existing
+`KafkaCluster` named `kafka-cluster` in the same scope. The IAM example
+also references the Yandex Cloud `ServiceAccount` named `example-sa`.
+
+| Kind | Cluster reference | Import key for `crossplane.io/external-name` |
+| --- | --- | --- |
+| `KafkaClusterIAMBinding` | `clusterIdRef` | `<cluster_id>,<role>` |
+| `KafkaClusterChangeFreeze` | `resourceIdRef` | `<cluster_id>:<change_freeze_id>` |
+
+Start imports with `managementPolicies: [Observe]`. For a binding, specify
+the same cluster and role as in the import key. The provider stores
+`<cluster_id>/<role>` as the binding ID. Use one binding per role and
+include every member you want to keep. Deleting the binding revokes that
+role from all its members and leaves other roles unchanged.
+
+If an IAM write loses its response, the controller waits for the recorded
+operation before retrying or deleting the binding. If the
+`mdb.yandex-cloud.jet.crossplane.io/pending-operation` annotation is
+`unconfirmed`, check the cluster's IAM operations and role membership
+before clearing that annotation. Leave `pending-grants` in place so the
+controller can distinguish attempted additions from existing grants.
+
+For a new freeze, set `${data.freezeStart}` and `${data.freezeEnd}` to
+future RFC 3339 timestamps. An imported freeze retains both IDs in
+`status.atProvider`. To change the dates or reason, delete only the
+`KafkaClusterChangeFreeze` and apply the new interval without the old
+external name. An active freeze blocks replacement. Explicit deletion
+terminates it early. Completed intervals stay completed after a restart.
+Deleting either setting leaves the Kafka cluster in place.
+
+Let other operations on the cluster finish before creating a freeze.
+Kafka can report a conflict after recording the interval. If a retry
+reports an overlap, check the cluster's freeze history. Verify the owner,
+dates, reason and creator before importing the confirmed ID. The provider
+does not claim an existing freeze based on dates alone.
+
 # OpenSearch
 
 Choose the plain files for cluster-scoped resources or the `-namespaced`

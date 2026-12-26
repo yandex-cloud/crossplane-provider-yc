@@ -81,6 +81,8 @@ import (
 	targetgrouplb "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/lb/targetgroup"
 	clickhousecluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/clickhousecluster"
 	kafkacluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkacluster"
+	kafkaclusterchangefreeze "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkaclusterchangefreeze"
+	kafkaclusteriambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkaclusteriambinding"
 	kafkaconnector "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkaconnector"
 	kafkatopic "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkatopic"
 	kafkauser "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/cluster/mdb/kafkauser"
@@ -182,6 +184,8 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		targetgrouplb.Setup,
 		clickhousecluster.Setup,
 		kafkacluster.Setup,
+		kafkaclusterchangefreeze.Setup,
+		kafkaclusteriambinding.Setup,
 		kafkaconnector.Setup,
 		kafkatopic.Setup,
 		kafkauser.Setup,
@@ -289,6 +293,8 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		targetgrouplb.SetupGated,
 		clickhousecluster.SetupGated,
 		kafkacluster.SetupGated,
+		kafkaclusterchangefreeze.SetupGated,
+		kafkaclusteriambinding.SetupGated,
 		kafkaconnector.SetupGated,
 		kafkatopic.SetupGated,
 		kafkauser.SetupGated,
@@ -395,6 +401,8 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		targetgrouplb.SetupWebhookWithManager,
 		clickhousecluster.SetupWebhookWithManager,
 		kafkacluster.SetupWebhookWithManager,
+		kafkaclusterchangefreeze.SetupWebhookWithManager,
+		kafkaclusteriambinding.SetupWebhookWithManager,
 		kafkaconnector.SetupWebhookWithManager,
 		kafkatopic.SetupWebhookWithManager,
 		kafkauser.SetupWebhookWithManager,

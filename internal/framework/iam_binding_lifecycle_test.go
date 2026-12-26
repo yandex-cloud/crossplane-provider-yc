@@ -40,13 +40,22 @@ import (
 	"github.com/yandex-cloud/go-sdk/v2/pkg/options"
 	"github.com/yandex-cloud/terraform-provider-yandex/yandex/providerconfig"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
 	"google.golang.org/protobuf/types/known/emptypb"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	cluster "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/dns/v1alpha1"
+	clustermdb "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/mdb/v1alpha1"
+	clusterydb "github.com/yandex-cloud/crossplane-provider-yc/apis/cluster/ydb/v1alpha1"
 	namespaced "github.com/yandex-cloud/crossplane-provider-yc/apis/namespaced/dns/v1alpha1"
+	namespacedmdb "github.com/yandex-cloud/crossplane-provider-yc/apis/namespaced/mdb/v1alpha1"
+	namespacedydb "github.com/yandex-cloud/crossplane-provider-yc/apis/namespaced/ydb/v1alpha1"
 	"github.com/yandex-cloud/crossplane-provider-yc/config"
 	"github.com/yandex-cloud/crossplane-provider-yc/internal/framework"
 )
@@ -338,10 +347,83 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 	}
 	t.Cleanup(func() { _ = sdk.Shutdown(context.Background()) })
 	return func(_ context.Context, kube client.Client, mg xpresource.Managed) (terraform.Setup, error) {
-		if b.service == ydbService && kube == nil {
-			kube = newYDBTestClient(t, mg)
+		if (b.service == ydbService || b.service == "mdb.kafka.v1.ClusterService") && kube == nil {
+			kube = newGrantTestClient(t, mg)
 		}
 		cfg := &providerconfig.Config{SDK: sdk}
 		return terraform.Setup{Meta: cfg, FrameworkProvider: framework.NewProvider(cfg, mg, kube)}, nil
 	}
+}
+
+func testPendingOperation(t *testing.T, mr resource.Terraformed, cfg *ujconfig.Resource, service string) {
+	t.Helper()
+	target := &bindingTarget{service: service, id: "target-id", operationID: "op-1", pollErr: status.Error(codes.Internal, "poll failed")}
+	connect := target.connectorFactory(t, cfg)
+	// If the first RPC times out, the service may have accepted the write without
+	// returning an operation ID. An empty role is not proof of rejection.
+	target.updateErr = status.Error(codes.DeadlineExceeded, "no response")
+	unconfirmed := mr.DeepCopyObject().(resource.Terraformed)
+	if _, err := observeGrant(t, connect(), unconfirmed, false, false).Create(t.Context(), unconfirmed); err == nil {
+		t.Fatal("expected an IAM dispatch timeout")
+	}
+	target.updateErr = nil
+	deleting := unconfirmed.DeepCopyObject().(resource.Terraformed)
+	now := metav1.Now()
+	deleting.SetDeletionTimestamp(&now)
+	checkUnconfirmed(t, target, cfg, deleting)
+
+	external := observeGrant(t, connect(), mr, false, false)
+	if _, err := external.Create(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "poll failed") {
+		t.Fatalf("expected the IAM polling error, got %v", err)
+	}
+	grant := target.writes[0].GetAccessBindingDeltas()[0].GetAccessBinding()
+	target.checkWrite(t, access.AccessBindingAction_ADD, grant)
+
+	// The operation was accepted but no grant is visible yet. Reconstruct
+	// from annotations after a restart, first on retry and then on deletion.
+	target.pollErr = nil
+	for _, deleting := range []bool{false, true} {
+		if deleting {
+			now := metav1.Now()
+			mr.SetDeletionTimestamp(&now)
+		}
+		external, err := connect().Connect(t.Context(), mr)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := external.Observe(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "op-1 is still running") {
+			t.Fatalf("treated in-flight operation as absent (deleting=%v): %v", deleting, err)
+		}
+	}
+	target.done = true
+	target.grants = []*access.AccessBinding{grant}
+	if _, err := observeGrant(t, connect(), mr, true, true).Delete(t.Context(), mr); err != nil {
+		t.Fatal(err)
+	}
+	target.checkWrite(t, access.AccessBindingAction_REMOVE, grant)
+}
+
+func checkUnconfirmed(t *testing.T, target *bindingTarget, cfg *ujconfig.Resource, mr resource.Terraformed) {
+	t.Helper()
+	external, err := target.connectorFactory(t, cfg)().Connect(t.Context(), mr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := external.Observe(t.Context(), mr); err == nil || !strings.Contains(err.Error(), "write outcome unknown") {
+		t.Fatalf("unconfirmed IAM write did not block reconciliation: %v", err)
+	}
+}
+
+func newGrantTestClient(t *testing.T, mr client.Object) client.Client {
+	t.Helper()
+	scheme := runtime.NewScheme()
+	for _, add := range []func(*runtime.Scheme) error{
+		clusterydb.AddToScheme, namespacedydb.AddToScheme,
+		clustermdb.AddToScheme, namespacedmdb.AddToScheme,
+	} {
+		if err := add(scheme); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return fake.NewClientBuilder().WithScheme(scheme).WithObjects(mr).Build()
 }

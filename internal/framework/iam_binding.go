@@ -57,7 +57,7 @@ type iamBinding struct {
 	bindingResource
 	idField         string
 	protectExisting bool
-	pending         ydbGrantWrite
+	pending         grantWrite
 }
 
 func protectedBinding(updater bindingResource, idField string) *iamBinding {
@@ -111,12 +111,13 @@ func newKubernetesClusterIAMBinding() resource.Resource {
 func (p Provider) newYDBDatabaseIAMBinding() resource.Resource {
 	b := protectedBinding(&ydb.IAMUpdater{}, "database_id")
 	b.pending = p.pending
+	b.pending.grantTarget = ydbGrants
 	return b
 }
 
 func (b *iamBinding) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
 	if err := b.pending.checkOperation(ctx); err != nil {
-		resp.Diagnostics.AddError("Checking YDB IAM operation", err.Error())
+		resp.Diagnostics.AddError("Checking IAM operation", err.Error())
 		return
 	}
 	// A failed Create may have applied only some additions. During deletion
