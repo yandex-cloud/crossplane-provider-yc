@@ -79,6 +79,17 @@ reports an overlap, check the cluster's freeze history. Verify the owner,
 dates, reason and creator before importing the confirmed ID. The provider
 does not claim an existing freeze based on dates alone.
 
+# Kafka user updates
+
+Before rotating the password in the Secret referenced by `passwordSecretRef`,
+record the `lastTransitionTime` of `LastAsyncOperation`. The previous success
+remains visible until the controller detects the change.
+
+During the update, `AsyncOperation` is `False` and `LastAsyncOperation` is
+`Unknown`. Wait for `AsyncOperation=True` and a newer `LastAsyncOperation`.
+A result of `True` means the update succeeded. For `False`, check the reason
+and message on `LastAsyncOperation`.
+
 # OpenSearch
 
 Choose the plain files for cluster-scoped resources or the `-namespaced`

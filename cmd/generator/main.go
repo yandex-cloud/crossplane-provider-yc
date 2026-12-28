@@ -31,6 +31,7 @@ import (
 
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/crossplane/upjet/v2/pkg/pipeline"
+	"github.com/crossplane/upjet/v2/pkg/pipeline/templates"
 
 	"github.com/yandex-cloud/crossplane-provider-yc/config"
 )
@@ -46,6 +47,8 @@ func main() {
 	}
 	cluster := config.GetProvider()
 	namespaced := config.GetProviderNamespaced()
+	cluster.ControllerTemplate = controllerTemplate()
+	namespaced.ControllerTemplate = cluster.ControllerTemplate
 	pipeline.Run(cluster, namespaced, absRootDir)
 
 	controllers, err := os.OpenRoot(filepath.Join(absRootDir, "internal", "controller"))
@@ -111,4 +114,22 @@ func setMinPollInterval(controllers *os.Root, path string) error {
 		return err
 	}
 	return controllers.WriteFile(path, src, 0o600)
+}
+
+// Keep Upjet's controller template and customize only KafkaUser in both API scopes.
+func controllerTemplate() string {
+	const kafkaUser = `{{ if eq .ResourceType "yandex_mdb_kafka_user" }}`
+	tmpl := templates.ControllerTemplate
+	for _, edit := range []struct{ original, replacement string }{
+		{"{{ .Imports }}", `"github.com/yandex-cloud/crossplane-provider-yc/internal/async"
+	{{ .Imports }}`},
+		{"managed.WithExternalConnecter(", "async.WithUpdates(mgr.GetClient(), "},
+		{"tjcontroller.WithCallbackProvider(ac)", "async.WithCallbackProvider(ac)"},
+	} {
+		if strings.Count(tmpl, edit.original) != 1 {
+			panic("unexpected Upjet controller template: " + edit.original)
+		}
+		tmpl = strings.Replace(tmpl, edit.original, kafkaUser+edit.replacement+"{{ else }}"+edit.original+"{{ end }}", 1)
+	}
+	return tmpl
 }
