@@ -65,9 +65,11 @@ func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
 	var initializers managed.InitializerChain
 	eventHandler := handler.NewEventHandler(handler.WithLogger(o.Logger.WithValues("gvk", v1alpha1.KafkaUser_GroupVersionKind)))
 	ac := tjcontroller.NewAPICallbacks(mgr, xpresource.ManagedKind(v1alpha1.KafkaUser_GroupVersionKind), tjcontroller.WithEventHandler(eventHandler))
+	updates := async.NewUpdates(mgr.GetClient(), mgr.GetAPIReader(), ac, eventHandler)
+	initializers = append(initializers, updates)
 	opts := []managed.ReconcilerOption{
-		async.WithUpdates(mgr.GetClient(), tjcontroller.NewConnector(mgr.GetClient(), o.WorkspaceStore, o.SetupFn, o.Provider.Resources["yandex_mdb_kafka_user"], tjcontroller.WithLogger(o.Logger), tjcontroller.WithConnectorEventHandler(eventHandler),
-			async.WithCallbackProvider(ac),
+		updates.WithConnector(tjcontroller.NewConnector(mgr.GetClient(), o.WorkspaceStore, o.SetupFn, o.Provider.Resources["yandex_mdb_kafka_user"], tjcontroller.WithLogger(o.Logger), tjcontroller.WithConnectorEventHandler(eventHandler),
+			tjcontroller.WithCallbackProvider(updates),
 		)),
 		managed.WithLogger(o.Logger.WithValues("controller", name)),
 		managed.WithRecorder(event.NewAPIRecorder(mgr.GetEventRecorderFor(name))),
@@ -107,5 +109,5 @@ func Setup(mgr ctrl.Manager, o tjcontroller.Options) error {
 		WithOptions(o.ForControllerRuntime()).
 		WithEventFilter(xpresource.DesiredStateChanged()).
 		Watches(&v1alpha1.KafkaUser{}, eventHandler).
-		Complete(ratelimiter.NewReconciler(name, r, o.GlobalRateLimiter))
+		Complete(ratelimiter.NewReconciler(name, updates.WithRecovery(r), o.GlobalRateLimiter))
 }

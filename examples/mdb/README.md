@@ -88,7 +88,9 @@ remains visible until the controller detects the change.
 During the update, `AsyncOperation` is `False` and `LastAsyncOperation` is
 `Unknown`. Wait for `AsyncOperation=True` and a newer `LastAsyncOperation`.
 A result of `True` means the update succeeded. For `False`, check the reason
-and message on `LastAsyncOperation`.
+and message on `LastAsyncOperation`. If the provider restarts and loses the
+result, the condition stays `Unknown` with reason `ResultUnavailable`. Verify
+the credentials before using them.
 
 # OpenSearch
 

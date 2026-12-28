@@ -123,8 +123,12 @@ func controllerTemplate() string {
 	for _, edit := range []struct{ original, replacement string }{
 		{"{{ .Imports }}", `"github.com/yandex-cloud/crossplane-provider-yc/internal/async"
 	{{ .Imports }}`},
-		{"managed.WithExternalConnecter(", "async.WithUpdates(mgr.GetClient(), "},
-		{"tjcontroller.WithCallbackProvider(ac)", "async.WithCallbackProvider(ac)"},
+		{"opts := []managed.ReconcilerOption", `updates := async.NewUpdates(mgr.GetClient(), mgr.GetAPIReader(), ac, eventHandler)
+    initializers = append(initializers, updates)
+    opts := []managed.ReconcilerOption`},
+		{"managed.WithExternalConnecter(", "updates.WithConnector("},
+		{"tjcontroller.WithCallbackProvider(ac)", "tjcontroller.WithCallbackProvider(updates)"},
+		{"ratelimiter.NewReconciler(name, r,", "ratelimiter.NewReconciler(name, updates.WithRecovery(r),"},
 	} {
 		if strings.Count(tmpl, edit.original) != 1 {
 			panic("unexpected Upjet controller template: " + edit.original)
