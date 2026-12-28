@@ -86,7 +86,10 @@ import (
 	kafkaconnector "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/kafkaconnector"
 	kafkatopic "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/kafkatopic"
 	kafkauser "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/kafkauser"
+	mongodbbackupretentionpolicy "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbbackupretentionpolicy"
 	mongodbcluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbcluster"
+	mongodbclusterchangefreeze "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbclusterchangefreeze"
+	mongodbclusteriambinding "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbclusteriambinding"
 	mongodbdatabase "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbdatabase"
 	mongodbuser "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mongodbuser"
 	mysqlcluster "github.com/yandex-cloud/crossplane-provider-yc/internal/controller/namespaced/mdb/mysqlcluster"
@@ -189,7 +192,10 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		kafkaconnector.Setup,
 		kafkatopic.Setup,
 		kafkauser.Setup,
+		mongodbbackupretentionpolicy.Setup,
 		mongodbcluster.Setup,
+		mongodbclusterchangefreeze.Setup,
+		mongodbclusteriambinding.Setup,
 		mongodbdatabase.Setup,
 		mongodbuser.Setup,
 		mysqlcluster.Setup,
@@ -298,7 +304,10 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		kafkaconnector.SetupGated,
 		kafkatopic.SetupGated,
 		kafkauser.SetupGated,
+		mongodbbackupretentionpolicy.SetupGated,
 		mongodbcluster.SetupGated,
+		mongodbclusterchangefreeze.SetupGated,
+		mongodbclusteriambinding.SetupGated,
 		mongodbdatabase.SetupGated,
 		mongodbuser.SetupGated,
 		mysqlcluster.SetupGated,
@@ -406,7 +415,10 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		kafkaconnector.SetupWebhookWithManager,
 		kafkatopic.SetupWebhookWithManager,
 		kafkauser.SetupWebhookWithManager,
+		mongodbbackupretentionpolicy.SetupWebhookWithManager,
 		mongodbcluster.SetupWebhookWithManager,
+		mongodbclusterchangefreeze.SetupWebhookWithManager,
+		mongodbclusteriambinding.SetupWebhookWithManager,
 		mongodbdatabase.SetupWebhookWithManager,
 		mongodbuser.SetupWebhookWithManager,
 		mysqlcluster.SetupWebhookWithManager,

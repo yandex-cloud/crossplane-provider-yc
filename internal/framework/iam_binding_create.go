@@ -32,9 +32,12 @@ import (
 	"github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	ycsdk "github.com/yandex-cloud/go-sdk/v2"
 	sdkop "github.com/yandex-cloud/go-sdk/v2/pkg/operation"
+	"github.com/yandex-cloud/go-sdk/v2/pkg/transport"
 	kafka "github.com/yandex-cloud/go-sdk/v2/services/mdb/kafka/v1"
+	mongodb "github.com/yandex-cloud/go-sdk/v2/services/mdb/mongodb/v1"
 	ydb "github.com/yandex-cloud/go-sdk/v2/services/ydb/v1"
 	iam "github.com/yandex-cloud/terraform-provider-yandex/yandex/services/iam/framework/iam_access"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/reflect/protoreflect"
@@ -64,18 +67,31 @@ var ydbGrants = grantTarget{
 	},
 }
 
-var kafkaGrants = grantTarget{
-	idField:          "cluster_id",
-	pendingGrants:    "mdb.yandex-cloud.jet.crossplane.io/pending-grants",
-	pendingOperation: "mdb.yandex-cloud.jet.crossplane.io/pending-operation",
-	poller:           kafka.ClusterOperationPoller,
-	dispatch: func(ctx context.Context, sdk *ycsdk.SDK, req *access.UpdateAccessBindingsRequest) (sdkop.AbstractOperation, error) {
-		op, err := kafka.NewClusterClient(sdk).UpdateAccessBindings(ctx, req)
-		if err != nil {
-			return nil, err
-		}
-		return op.Abstract(), nil
-	},
+var kafkaGrants = clusterGrants(kafka.ClusterOperationPoller, kafka.NewClusterClient)
+var mongoDBGrants = clusterGrants(mongodb.ClusterOperationPoller, mongodb.NewClusterClient)
+
+type grantOperation interface {
+	Abstract() sdkop.AbstractOperation
+}
+
+type clusterClient[O grantOperation] interface {
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest, ...grpc.CallOption) (O, error)
+}
+
+func clusterGrants[O grantOperation, C clusterClient[O]](poller protoreflect.FullName, newClient func(transport.Connector) C) grantTarget {
+	return grantTarget{
+		idField:          "cluster_id",
+		pendingGrants:    "mdb.yandex-cloud.jet.crossplane.io/pending-grants",
+		pendingOperation: "mdb.yandex-cloud.jet.crossplane.io/pending-operation",
+		poller:           poller,
+		dispatch: func(ctx context.Context, sdk *ycsdk.SDK, req *access.UpdateAccessBindingsRequest) (sdkop.AbstractOperation, error) {
+			op, err := newClient(sdk).UpdateAccessBindings(ctx, req)
+			if err != nil {
+				return nil, err
+			}
+			return op.Abstract(), nil
+		},
+	}
 }
 
 // Crossplane persists annotations even when synchronous Create fails. Record

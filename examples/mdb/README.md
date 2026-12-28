@@ -1,3 +1,45 @@
+# MongoDB cluster settings
+
+The examples use a ready `MongodbCluster` named `example-mongodb`. Choose
+the plain files for cluster-scoped resources or the `-namespaced` files
+for resources in `default`. The cluster and the referenced Yandex Cloud
+`ServiceAccount` named `example-sa` must be in the same scope as the settings.
+
+| Kind | Cluster reference | Import key for `crossplane.io/external-name` |
+| --- | --- | --- |
+| `MongodbClusterIAMBinding` | `clusterIdRef` | `<cluster_id>,<role>` |
+| `MongodbClusterChangeFreeze` | `resourceIdRef` | `<cluster_id>:<change_freeze_id>` |
+| `MongodbBackupRetentionPolicy` | `clusterIdRef` | `<cluster_id>:<policy_id>` |
+
+Start imports with `managementPolicies: [Observe]`. Check `status.atProvider`
+before enabling writes. Each setting can be deleted independently of the cluster.
+
+Use one binding per role. Supply the cluster and role from the import key.
+The provider stores the binding ID as `<cluster_id>/<role>`. Include all
+members you want to keep. Deleting the binding revokes that role from all
+members and preserves other roles.
+
+Set `${data.freezeStart}` and `${data.freezeEnd}` to future RFC 3339 timestamps.
+Changing either boundary requires a new freeze. The provider blocks replacement
+while a freeze is active. Explicit deletion ends it early. A completed interval
+stays completed.
+
+To change `retainForDays`, save the policy's `clusterIdRef`, `policyName`,
+`description` and `cron` first. For an imported policy, copy the schedule from
+`status.atProvider.cron`. Delete only the `MongodbBackupRetentionPolicy`, wait
+for deletion, then apply the saved settings with the new duration and without
+the old external name. The replacement gets a new policy ID. The cluster,
+role bindings and active freeze stay in place.
+
+If a freeze or policy reports `create outcome unknown`, the provider pauses
+reconciliation and deletion. Check the cluster and its operations. Wait for
+creation to finish. If the setting exists, set `crossplane.io/external-name`
+and `mdb.yandex-cloud.jet.crossplane.io/recreated-setting` to its verified
+import key in the same edit. The second annotation confirms the replacement
+when status still contains the previous ID. Remove
+`mdb.yandex-cloud.jet.crossplane.io/pending-create` in that edit, or by
+itself if you confirmed that creation failed.
+
 # Kafka cluster settings
 
 Use the plain files for cluster-scoped resources or the `-namespaced` files

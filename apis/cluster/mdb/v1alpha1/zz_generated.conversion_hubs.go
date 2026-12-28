@@ -42,7 +42,16 @@ func (tr *KafkaTopic) Hub() {}
 func (tr *KafkaUser) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *MongodbBackupRetentionPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *MongodbCluster) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MongodbClusterChangeFreeze) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MongodbClusterIAMBinding) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *MongodbDatabase) Hub() {}

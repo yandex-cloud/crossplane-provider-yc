@@ -1,0 +1,17 @@
+apiVersion: mdb.yandex-cloud.jet.crossplane.io/v1alpha1
+kind: MongodbBackupRetentionPolicy
+metadata:
+  name: mongodb-weekly
+  annotations:
+    uptest.upbound.io/conditions: Ready,Synced
+spec:
+  forProvider:
+    clusterIdRef:
+      name: example-mongodb
+    policyName: keep-weekly-backups
+    description: Retain Monday backups for 30 days
+    retainForDays: 30
+    cron:
+      dayOfWeek: "1"
+      dayOfMonth: "*"
+      month: "*"

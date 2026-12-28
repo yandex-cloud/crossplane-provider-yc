@@ -84,6 +84,33 @@ func (l *KafkaUserList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this MongodbBackupRetentionPolicyList.
+func (l *MongodbBackupRetentionPolicyList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this MongodbClusterChangeFreezeList.
+func (l *MongodbClusterChangeFreezeList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this MongodbClusterIAMBindingList.
+func (l *MongodbClusterIAMBindingList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this MongodbClusterList.
 func (l *MongodbClusterList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

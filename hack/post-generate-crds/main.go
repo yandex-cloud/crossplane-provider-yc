@@ -231,6 +231,7 @@ func main() {
 		{"kubernetes", "clusteriambindings", "clusterId", "cluster"},
 		{"kubernetes", "clusteriammembers", "clusterId", "cluster"},
 		{"mdb", "kafkaclusteriambindings", "clusterId", "Kafka cluster"},
+		{"mdb", "mongodbclusteriambindings", "clusterId", "MongoDB cluster"},
 		{"mdb", "opensearchclusteriambindings", "clusterId", "OpenSearch cluster"},
 		{"ydb", "databaseiambindings", "databaseId", "database"},
 		{"ydb", "databaseiammembers", "databaseId", "database"},
@@ -255,7 +256,11 @@ func main() {
                 - rule: '!has(oldSelf.reason) || (has(self.reason) && self.reason == oldSelf.reason)'
                   message: To change the reason, delete and recreate only the %[2]s.
 `
-	for service, kind := range map[string]string{"Kafka": "KafkaClusterChangeFreeze", "OpenSearch": "OpensearchClusterChangeFreeze"} {
+	for service, kind := range map[string]string{
+		"Kafka":      "KafkaClusterChangeFreeze",
+		"MongoDB":    "MongodbClusterChangeFreeze",
+		"OpenSearch": "OpensearchClusterChangeFreeze",
+	} {
 		validation := fmt.Sprintf(freezeValidation, service, kind)
 		for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
 			file := "mdb." + domain + "_" + strings.ToLower(kind) + "s.yaml"
@@ -263,6 +268,19 @@ func main() {
 				fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
 				os.Exit(1)
 			}
+		}
+	}
+	const retentionValidation = `                x-kubernetes-validations:
+                - rule: '!has(oldSelf.clusterId) || oldSelf.clusterId == "" || (has(self.clusterId) && self.clusterId == oldSelf.clusterId)'
+                  message: Create a new backup retention policy to change the MongoDB cluster.
+                - rule: '!has(oldSelf.retainForDays) || (has(self.retainForDays) && self.retainForDays == oldSelf.retainForDays)'
+                  message: To change retainForDays, delete and recreate only the MongodbBackupRetentionPolicy.
+`
+	for _, domain := range []string{"yandex-cloud.jet.crossplane.io", "yandex-cloud.m.jet.crossplane.io"} {
+		file := "mdb." + domain + "_mongodbbackupretentionpolicies.yaml"
+		if err := addProviderValidation(filepath.Join(crdDir, file), retentionValidation); err != nil {
+			fmt.Fprintf(os.Stderr, "Error processing %s: %v\n", file, err)
+			os.Exit(1)
 		}
 	}
 	fmt.Println("Post-processing complete!")

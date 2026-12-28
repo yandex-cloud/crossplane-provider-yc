@@ -70,8 +70,7 @@ const providerName = "yandex"
 type Provider struct {
 	SDKConfig   *yandex.Config
 	observeOnly bool
-	uid         string
-	created     bool
+	setting     mdbSetting
 	pending     grantWrite
 }
 
@@ -86,12 +85,15 @@ func NewProvider(sdk *yandex.Config, mg xpresource.Managed, kube client.Writer) 
 	p := Provider{
 		SDKConfig:   sdk,
 		observeOnly: readOnly || mg.GetDeletionTimestamp() != nil,
-		uid:         string(mg.GetUID()),
-		created:     !meta.GetExternalCreateSucceeded(mg).IsZero(),
+		setting: mdbSetting{
+			uid:          string(mg.GetUID()),
+			externalName: meta.GetExternalName(mg),
+			created:      !meta.GetExternalCreateSucceeded(mg).IsZero(),
+		},
 	}
 	// Capture ownership before Observe can populate the external name.
-	// Only synchronous IAM resources checkpoint additions on the object.
 	if sdk != nil {
+		p.setting.object, p.setting.sdk, p.setting.kube = mg, sdk.SDK, kube
 		p.pending = grantWrite{object: mg, kube: kube, sdk: sdk.SDK, owned: meta.GetExternalName(mg) != ""}
 	}
 	return p
@@ -132,6 +134,9 @@ func (p Provider) Resources(context.Context) []func() resource.Resource {
 		yandex_lb_target_group.NewResource,
 		p.newKafkaClusterIAMBinding,
 		p.newKafkaClusterChangeFreeze,
+		p.newMongoDBClusterIAMBinding,
+		p.newMongoDBClusterChangeFreeze,
+		p.newMongoDBBackupRetentionPolicy,
 		mdb_mongodb_database.NewResource,
 		mdb_mongodb_user.NewResource,
 		p.newOpenSearchCluster,

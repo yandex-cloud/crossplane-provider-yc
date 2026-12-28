@@ -46,42 +46,55 @@ func ConfigureOpenSearch(p *config.Provider, vpc string, serviceAccount config.R
 			return connectionDetails(attr), nil
 		}
 	})
-	configureClusterSettings(p, serviceAccount, "yandex_mdb_opensearch_cluster", "OpensearchCluster")
+	configureClusterSettings(p, serviceAccount, "yandex_mdb_opensearch_cluster", "OpensearchCluster", true)
 }
 
 // ConfigureKafkaSettings attaches IAM bindings and change freezes to an existing Kafka cluster.
 func ConfigureKafkaSettings(p *config.Provider, serviceAccount config.Reference) {
-	configureClusterSettings(p, serviceAccount, "yandex_mdb_kafka_cluster", "KafkaCluster")
-	p.AddResourceConfigurator("yandex_mdb_kafka_cluster_iam_binding", func(r *config.Resource) {
-		// Persist the grant or pending operation ID with the result of Create.
-		r.UseAsync = false
-		r.ExternalName.TFPluginFrameworkOptions.ComputedIdentifierAttributes = []string{"id"}
-	})
-	p.AddResourceConfigurator("yandex_mdb_kafka_cluster_change_freeze", func(r *config.Resource) {
-		// Save the external name before reporting a successful create. The
-		// async connector only caches it until the next observation.
+	configureClusterSettings(p, serviceAccount, "yandex_mdb_kafka_cluster", "KafkaCluster", false)
+}
+
+// ConfigureMongoDBSettings manages settings independently of the MongoDB cluster.
+func ConfigureMongoDBSettings(p *config.Provider, serviceAccount config.Reference) {
+	configureClusterSettings(p, serviceAccount, "yandex_mdb_mongodb_cluster", "MongodbCluster", false)
+	p.AddResourceConfigurator("yandex_mdb_mongodb_backup_retention_policy", func(r *config.Resource) {
+		r.ExternalName = clusterSettingExternalName("cluster_id", "policy_id")
+		r.References["cluster_id"] = config.Reference{Type: "MongodbCluster"}
+		// Terraform prefers policy_id over id. Only the external name selects the policy.
+		r.TerraformResource.Schema["policy_id"].Optional = false
+		overrideTimeoutNames(r, "MongodbBackupRetentionPolicy")
 		r.UseAsync = false
 	})
 }
 
-func configureClusterSettings(p *config.Provider, serviceAccount config.Reference, resource, kind string) {
+func configureClusterSettings(p *config.Provider, serviceAccount config.Reference, resource, kind string, async bool) {
 	cluster := config.Reference{Type: kind}
 	p.AddResourceConfigurator(resource+"_iam_binding", func(r *config.Resource) {
 		r.ExternalName = IAMBindingExternalName("cluster_id")
 		r.References["cluster_id"] = cluster
 		r.References["members"] = serviceAccount
-	})
-	p.AddResourceConfigurator(resource+"_change_freeze", func(r *config.Resource) {
-		r.ExternalName = freezeExternalName()
-		r.TerraformConfigurationInjector = normalizeFreezeTimes
-		r.References["resource_id"] = cluster
-		// The Terraform reader prefers this field over id. Only expose it in status.
-		r.TerraformResource.Schema["change_freeze_id"].Optional = false
-		// MongoDB already owns the unqualified Timeouts types in this API version.
-		for _, name := range []string{"TimeoutsParameters", "TimeoutsInitParameters", "TimeoutsObservation"} {
-			r.OverrideFieldNames[name] = kind + "ChangeFreeze" + name //nolint:staticcheck // PreviousVersions cannot resolve same-version collisions.
+		r.UseAsync = async
+		if !async {
+			// Persist the grant or pending operation ID with the result of Create.
+			r.ExternalName.TFPluginFrameworkOptions.ComputedIdentifierAttributes = []string{"id"}
 		}
 	})
+	p.AddResourceConfigurator(resource+"_change_freeze", func(r *config.Resource) {
+		r.ExternalName = clusterSettingExternalName("resource_id", "change_freeze_id")
+		r.TerraformConfigurationInjector = normalizeFreezeTimes
+		r.References["resource_id"] = cluster
+		r.UseAsync = async
+		// The Terraform reader prefers this field over id. Only expose it in status.
+		r.TerraformResource.Schema["change_freeze_id"].Optional = false
+		overrideTimeoutNames(r, kind+"ChangeFreeze")
+	})
+}
+
+// MongoDB already owns the unqualified Timeouts types in this API version.
+func overrideTimeoutNames(r *config.Resource, prefix string) {
+	for _, name := range []string{"TimeoutsParameters", "TimeoutsInitParameters", "TimeoutsObservation"} {
+		r.OverrideFieldNames[name] = prefix + name //nolint:staticcheck // PreviousVersions cannot resolve same-version collisions.
+	}
 }
 
 // The API returns UTC timestamps and the Terraform planner compares strings.
@@ -114,21 +127,21 @@ func normalizeOpenSearchRoles(_, params map[string]any) error {
 	return nil
 }
 
-// The API looks up freezes by their own ID and does not return the parent.
-// Keep the full import key on the CR so a cold read can reconstruct both.
-func freezeExternalName() config.ExternalName {
+// Upjet reconstructs state without calling ImportState. Keep both IDs on
+// the CR and pass just the child ID to Terraform.
+func clusterSettingExternalName(parentField, idField string) config.ExternalName {
 	name := config.IdentifierFromProvider
-	name.IdentifierFields = []string{"resource_id"}
+	name.IdentifierFields = []string{parentField}
 	name.SetIdentifierArgumentFn = func(params map[string]any, external string) {
-		if parent, _, ok := strings.Cut(external, ":"); ok && params["resource_id"] == nil {
-			params["resource_id"] = parent
+		if parent, _, ok := strings.Cut(external, ":"); ok && params[parentField] == nil {
+			params[parentField] = parent
 		}
 	}
 	name.GetExternalNameFn = func(state map[string]any) (string, error) {
-		parent, _ := state["resource_id"].(string)
+		parent, _ := state[parentField].(string)
 		id, _ := state["id"].(string)
 		if parent == "" || id == "" {
-			return "", fmt.Errorf("change freeze requires both resource_id and id in state")
+			return "", fmt.Errorf("expected both %s and id in state for %s", parentField, idField)
 		}
 		return parent + ":" + id, nil
 	}
@@ -138,10 +151,10 @@ func freezeExternalName() config.ExternalName {
 		}
 		parent, id, ok := strings.Cut(external, ":")
 		if !ok || parent == "" || id == "" || strings.Contains(id, ":") || strings.ContainsAny(external, " \n\t\r") {
-			return "", fmt.Errorf("expected change freeze external name resource_id:change_freeze_id")
+			return "", fmt.Errorf("expected external name %s:%s", parentField, idField)
 		}
-		if params["resource_id"] != parent {
-			return "", fmt.Errorf("resourceId must match the cluster in the change freeze external name %q", external)
+		if params[parentField] != parent {
+			return "", fmt.Errorf("%s must match the cluster in the external name %q", parentField, external)
 		}
 		return id, nil
 	}

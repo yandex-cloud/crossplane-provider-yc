@@ -347,7 +347,7 @@ func (b *bindingTarget) setup(t *testing.T) terraform.SetupFn {
 	}
 	t.Cleanup(func() { _ = sdk.Shutdown(context.Background()) })
 	return func(_ context.Context, kube client.Client, mg xpresource.Managed) (terraform.Setup, error) {
-		if (b.service == ydbService || b.service == "mdb.kafka.v1.ClusterService") && kube == nil {
+		if (b.service == ydbService || b.service == "mdb.kafka.v1.ClusterService" || b.service == "mdb.mongodb.v1.ClusterService") && kube == nil {
 			kube = newGrantTestClient(t, mg)
 		}
 		cfg := &providerconfig.Config{SDK: sdk}
