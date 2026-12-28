@@ -179,6 +179,9 @@ func TestCDNWrites(t *testing.T) {
 		"Namespaced": config.GetProviderNamespaced(),
 	} {
 		r := provider.Resources["yandex_cdn_resource"]
+		if r.UseAsync {
+			t.Errorf("%s: CDN create must record the external name before the next reconciliation", name)
+		}
 		t.Run(name+"/Validation", func(t *testing.T) {
 			const id = "1681353483473774903"
 			state := &terraform.InstanceState{ID: "test", Attributes: map[string]string{

@@ -2576,10 +2576,15 @@ resources:
             index: (Number). Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
             initialize_params: '[Block]. Parameters for a new disk that will be created alongside the new instance. Either initialize_params or disk_id must be set. Either image_id or snapshot_id must be specified.'
             ip_address: (String). The private IP address to assign to the instance. If empty, the address will be automatically assigned from the specified subnet.
+            ipam_cidr_id: .
             ipv4: (Bool). Allocate an IPv4 address for the interface. The default value is true.
+            ipv4_delegated_prefixes: (Read-Only) (List Of Object). Delegated prefixes allocated to this address family.
+            ipv4_prefix_delegation: '[Block]. Delegated prefix specifications for this address family.'
             ipv6: (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
             ipv6_address: (String). The private IPv6 address to assign to the instance.
+            ipv6_delegated_prefixes: (Read-Only) (List Of Object). Delegated prefixes allocated to this address family.
             ipv6_dns_record: '[Block]. List of configurations for creating ipv6 DNS records.'
+            ipv6_prefix_delegation: '[Block]. Delegated prefix specifications for this address family.'
             kms_key_id: (String). ID of KMS symmetric key used to encrypt disk.
             labels: (Map Of String). A set of key/value label pairs which assigned to resource.
             legacy_features: .
@@ -2604,6 +2609,8 @@ resources:
             placement_policy: '[Block]. The placement policy configuration.'
             platform_id: (String). The type of virtual machine to create.
             preemptible: (Bool). Specifies if the instance is preemptible. Defaults to false.
+            prefix: .
+            prefix_length: (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
             ptr: (Bool). When set to true, also create a PTR DNS record.
             reserved_instance_pool_id: (String). ID of the reserved instance pool to attach this instance to.
             resources: '[Block]. Compute resources that are allocated for the instance.'
@@ -2614,6 +2621,7 @@ resources:
             size: (Number). Size of the disk in GB.
             size_bytes: (Required)(Number). Size of the disk, specified in bytes.
             snapshot_id: (String). A snapshot to initialize this disk from.
+            source_ipam_cidr_id: (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
             status: (Read-Only) (String). The status of this instance.
             subnet_id: (Required)(String). ID of the subnet to attach this interface to. The subnet must exist in the same zone where this instance will be created.
             timeouts: '[Block].'
@@ -11148,6 +11156,10 @@ resources:
               references:
                 cluster_id: yandex_mdb_kafka_cluster.my_cluster.id
               dependencies:
+                yandex_iam_service_account.iceberg_dedicated: |-
+                    {
+                      "name": "iceberg-dedicated"
+                    }
                 yandex_mdb_kafka_cluster.my_cluster: |-
                     {
                       "config": [
@@ -11171,6 +11183,19 @@ resources:
                       ],
                       "name": "foo",
                       "network_id": "c64vs98keiqc7f24pvkd"
+                    }
+                yandex_storage_bucket.iceberg_dedicated: |-
+                    {
+                      "bucket": "my-dedicated-iceberg-bucket",
+                      "folder_id": "${yandex_iam_service_account.iceberg_dedicated.folder_id}"
+                    }
+                yandex_storage_bucket_iam_binding.iceberg_dedicated: |-
+                    {
+                      "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                      "members": [
+                        "serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"
+                      ],
+                      "role": "storage.editor"
                     }
             - name: checkpoint
               manifest: |-
@@ -11191,6 +11216,10 @@ resources:
                 cluster_id: yandex_mdb_kafka_cluster.my_cluster.id
                 connector_config_mirror_checkpoint.source_connector_name: yandex_mdb_kafka_connector.my_conn.name
               dependencies:
+                yandex_iam_service_account.iceberg_dedicated: |-
+                    {
+                      "name": "iceberg-dedicated"
+                    }
                 yandex_mdb_kafka_cluster.my_cluster: |-
                     {
                       "config": [
@@ -11214,6 +11243,19 @@ resources:
                       ],
                       "name": "foo",
                       "network_id": "c64vs98keiqc7f24pvkd"
+                    }
+                yandex_storage_bucket.iceberg_dedicated: |-
+                    {
+                      "bucket": "my-dedicated-iceberg-bucket",
+                      "folder_id": "${yandex_iam_service_account.iceberg_dedicated.folder_id}"
+                    }
+                yandex_storage_bucket_iam_binding.iceberg_dedicated: |-
+                    {
+                      "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                      "members": [
+                        "serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"
+                      ],
+                      "role": "storage.editor"
                     }
             - name: connector
               manifest: |-
@@ -11252,6 +11294,10 @@ resources:
               references:
                 cluster_id: yandex_mdb_kafka_cluster.my_cluster.id
               dependencies:
+                yandex_iam_service_account.iceberg_dedicated: |-
+                    {
+                      "name": "iceberg-dedicated"
+                    }
                 yandex_mdb_kafka_cluster.my_cluster: |-
                     {
                       "config": [
@@ -11275,6 +11321,19 @@ resources:
                       ],
                       "name": "foo",
                       "network_id": "c64vs98keiqc7f24pvkd"
+                    }
+                yandex_storage_bucket.iceberg_dedicated: |-
+                    {
+                      "bucket": "my-dedicated-iceberg-bucket",
+                      "folder_id": "${yandex_iam_service_account.iceberg_dedicated.folder_id}"
+                    }
+                yandex_storage_bucket_iam_binding.iceberg_dedicated: |-
+                    {
+                      "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                      "members": [
+                        "serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"
+                      ],
+                      "role": "storage.editor"
                     }
             - name: iceberg_static
               manifest: |-
@@ -11338,6 +11397,10 @@ resources:
               references:
                 cluster_id: yandex_mdb_kafka_cluster.my_cluster.id
               dependencies:
+                yandex_iam_service_account.iceberg_dedicated: |-
+                    {
+                      "name": "iceberg-dedicated"
+                    }
                 yandex_mdb_kafka_cluster.my_cluster: |-
                     {
                       "config": [
@@ -11362,10 +11425,112 @@ resources:
                       "name": "foo",
                       "network_id": "c64vs98keiqc7f24pvkd"
                     }
+                yandex_storage_bucket.iceberg_dedicated: |-
+                    {
+                      "bucket": "my-dedicated-iceberg-bucket",
+                      "folder_id": "${yandex_iam_service_account.iceberg_dedicated.folder_id}"
+                    }
+                yandex_storage_bucket_iam_binding.iceberg_dedicated: |-
+                    {
+                      "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                      "members": [
+                        "serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"
+                      ],
+                      "role": "storage.editor"
+                    }
+            - name: iceberg_dedicated
+              manifest: |-
+                {
+                  "cluster_id": "${yandex_mdb_kafka_cluster.my_cluster.id}",
+                  "connector_config_iceberg_sink": [
+                    {
+                      "control_topic": "iceberg-control-dedicated",
+                      "metastore_connection": [
+                        {
+                          "catalog_uri": "thrift://metastore.example.com:9083",
+                          "warehouse": "s3a://${yandex_storage_bucket.iceberg_dedicated.bucket}/warehouse"
+                        }
+                      ],
+                      "s3_connection": [
+                        {
+                          "yandex_object_storage": [
+                            {
+                              "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                              "service_account_id": "${yandex_iam_service_account.iceberg_dedicated.id}"
+                            }
+                          ]
+                        }
+                      ],
+                      "static_tables": [
+                        {
+                          "tables": "db.events"
+                        }
+                      ],
+                      "topics_regex": "events.*"
+                    }
+                  ],
+                  "depends_on": [
+                    "${yandex_storage_bucket_iam_binding.iceberg_dedicated}"
+                  ],
+                  "name": "iceberg-sink-dedicated",
+                  "placement": [
+                    {
+                      "dedicated": true
+                    }
+                  ],
+                  "tasks_max": 2
+                }
+              references:
+                cluster_id: yandex_mdb_kafka_cluster.my_cluster.id
+                connector_config_iceberg_sink.s3_connection.yandex_object_storage.bucket: yandex_storage_bucket.iceberg_dedicated.bucket
+                connector_config_iceberg_sink.s3_connection.yandex_object_storage.service_account_id: yandex_iam_service_account.iceberg_dedicated.id
+              dependencies:
+                yandex_iam_service_account.iceberg_dedicated: |-
+                    {
+                      "name": "iceberg-dedicated"
+                    }
+                yandex_mdb_kafka_cluster.my_cluster: |-
+                    {
+                      "config": [
+                        {
+                          "kafka": [
+                            {
+                              "resources": [
+                                {
+                                  "disk_size": 16,
+                                  "disk_type_id": "network-hdd",
+                                  "resource_preset_id": "s2.micro"
+                                }
+                              ]
+                            }
+                          ],
+                          "version": "3.9",
+                          "zones": [
+                            "ru-central1-a"
+                          ]
+                        }
+                      ],
+                      "name": "foo",
+                      "network_id": "c64vs98keiqc7f24pvkd"
+                    }
+                yandex_storage_bucket.iceberg_dedicated: |-
+                    {
+                      "bucket": "my-dedicated-iceberg-bucket",
+                      "folder_id": "${yandex_iam_service_account.iceberg_dedicated.folder_id}"
+                    }
+                yandex_storage_bucket_iam_binding.iceberg_dedicated: |-
+                    {
+                      "bucket": "${yandex_storage_bucket.iceberg_dedicated.bucket}",
+                      "members": [
+                        "serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"
+                      ],
+                      "role": "storage.editor"
+                    }
         argumentDocs:
             access_key_id: (String). ID of aws-compatible static key.
             alias: (String). Name of the cluster. Used also as a topic prefix.
             bootstrap_servers: (Required)(String). List of bootstrap servers to connect to cluster.
+            bucket: (Required)(String). Name of the Object Storage bucket.
             bucket_name: (Required)(String). Name of the bucket in s3-compatible storage.
             catalog_uri: '(Required)(String). Thrift URI of Hive Metastore. Format: ''thrift://host:9083'''
             cluster_id: (Required)(String). The ID of the Kafka cluster.
@@ -11378,6 +11543,7 @@ resources:
             connector_config_s3_sink: '[Block]. Settings for S3 Sink connector.'
             control_config: '[Block]. Optional control settings.'
             control_topic: (String). Control topic name for Iceberg connector.
+            dedicated: (Required)(Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
             default_commit_branch: '(String). Default Git-like branch name for Iceberg commits. Default: ''main'''
             default_id_columns: (String). List of columns used as identifiers for upsert operations, separated by ','.
             default_partition_by: (String). Comma-separated list of columns or transform expressions for table partitioning.
@@ -11394,6 +11560,7 @@ resources:
             metastore_connection: '[Block]. Settings for connection to Hive Metastore.'
             name: (Required)(String). The resource name.
             offset_syncs_topic_location: '(String). Offset mapping topic location: SOURCE, TARGET or OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED to inherit the source settings captured at creation.'
+            placement: '[Block]. Connector placement settings. Cannot be changed after creation.'
             properties: (Map Of String). Additional properties for connector.
             region: (String). Region of s3-compatible storage.
             replication_factor: (Required)(Number). Replication factor for topics created in target cluster.
@@ -11409,6 +11576,7 @@ resources:
             schema_force_optional: '(Bool). Force all columns to be nullable. Default: false'
             secret_access_key: (String). Secret key of aws-compatible static key.
             security_protocol: (String). Security protocol to use.
+            service_account_id: (Required)(String). ID of the service account used for access to Object Storage.
             source_cluster: '[Block]. Settings for source cluster.'
             source_connector_name: (Required)(String). Name of an existing MirrorMaker connector in the same cluster whose settings are copied at creation. Cannot be changed.
             static_tables: '[Block]. Static table routing configuration. Cannot be changed after creation.'
@@ -11421,6 +11589,7 @@ resources:
             topics_regex: (String). Regex pattern for topic names to be written to Iceberg tables.
             transactional_prefix: '(String). Prefix for transactional operations. Default: '''''
             warehouse: '(Required)(String). Warehouse root directory in S3. Format: ''s3a://bucket-name/path/to/warehouse'''
+            yandex_object_storage: '[Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).'
         importStatements:
             - |-
               # terraform import yandex_mdb_kafka_connector.<resource Name> <resource Id>
@@ -13713,6 +13882,56 @@ resources:
                       ],
                       "zone": "ru-central1-d"
                     }
+            - name: balanced
+              manifest: |-
+                {
+                  "config": [
+                    {
+                      "balancer_config": [
+                        {
+                          "enabled": true,
+                          "port_config": [
+                            {
+                              "balancing_policy": "LOCALIZED_ROUND_ROBIN",
+                              "max_lag": 10,
+                              "port_type": "ALL_REPLICAS_LAG"
+                            }
+                          ]
+                        }
+                      ],
+                      "resources": [
+                        {
+                          "disk_size": 16,
+                          "disk_type_id": "network-ssd",
+                          "resource_preset_id": "s2.micro"
+                        }
+                      ],
+                      "version": 17
+                    }
+                  ],
+                  "environment": "PRODUCTION",
+                  "host": [
+                    {
+                      "subnet_id": "${yandex_vpc_subnet.balancer.id}",
+                      "zone": "ru-central1-a"
+                    }
+                  ],
+                  "name": "balanced-postgresql",
+                  "network_id": "${yandex_vpc_network.balancer.id}"
+                }
+              references:
+                host.subnet_id: yandex_vpc_subnet.balancer.id
+                network_id: yandex_vpc_network.balancer.id
+              dependencies:
+                yandex_vpc_network.balancer: '{}'
+                yandex_vpc_subnet.balancer: |-
+                    {
+                      "network_id": "${yandex_vpc_network.balancer.id}",
+                      "v4_cidr_blocks": [
+                        "10.10.0.0/24"
+                      ],
+                      "zone": "ru-central1-a"
+                    }
             - name: scheduled
               manifest: |-
                 {
@@ -13779,7 +13998,10 @@ resources:
             backup_priority: (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
             backup_retain_period_days: (Number). The period in days during which backups are stored.
             backup_window_start: '[Block]. Time to start the daily backup, in the UTC timezone.'
+            balancer_config: '[Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.'
+            balancing_policy: (Required)(String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
             catchup_timeout: '- The connection pooler setting. It determines the maximum allowed replication lag (in seconds). Pooler will reject connections to the replica with a lag above this threshold. Default value is 0, which disables this feature. Integer.'
+            client_tls_mode: (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
             config: '[Block]. Configuration of the PostgreSQL cluster.'
             conn_limit: (Number). The maximum number of connections per user. (Default 50).
             connection_manager: '[Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.'
@@ -13802,7 +14024,7 @@ resources:
             disk_type_id: (String). Type of the storage of PostgreSQL hosts.
             duration: (Required)(String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
             emergency_usage_threshold: (Number). Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
-            enabled: '(Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.'
+            enabled: (Bool). Whether the load balancer is enabled.
             environment: (Required)(String). Deployment environment of the PostgreSQL cluster.
             extension: '[Block]. Set of database extensions.'
             "false": (default) — the restore point refers to the first backup moment before [time].
@@ -13827,6 +14049,7 @@ resources:
             maintenance_window: '[Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.'
             maintenance_windows: '[Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.'
             managed_repack: '[Block]. Managed pg_repack settings.'
+            max_lag: (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
             minutes: (Number). The minute at which backup will be started.
             name: (Required)(String). The name of PostgreSQL cluster.
             network_id: (Required)(String). The VPC Network ID of subnets which resource attached to.
@@ -13839,6 +14062,9 @@ resources:
             pooler_config: '[Block]. Configuration of the connection pooler.'
             pooler_pool_discard: '(String). Setting pool_discard parameter in Odyssey. One of:'
             pooling_mode: (String). Mode that the connection pooler is working in. See descriptions of all modes in the documentation for Odyssey.
+            port: (Read-Only) (Number). Port number assigned by the service.
+            port_config: '[Block]. Subset of ports managed by Terraform. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set max_lag = 0 and apply the change before removing the port.'
+            port_type: (Required)(String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
             postgresql_config: (Map Of String). PostgreSQL cluster configuration. For detailed information specific to your PostgreSQL version, please refer to the API proto specifications.
             prepared_statements_pooling: '- This setting allows user to use prepared statements with transaction pooling. Boolean.'
             priority: (Number). Host priority in HA group. It works only when name is set. Must be between 0 and 100.
@@ -13984,6 +14210,53 @@ resources:
                       ],
                       "zone": "ru-central1-d"
                     }
+            - name: balanced
+              manifest: |-
+                {
+                  "config": [
+                    {
+                      "balancer_config": {
+                        "enabled": true,
+                        "port_config": [
+                          {
+                            "balancing_policy": "LOCALIZED_ROUND_ROBIN",
+                            "max_lag": 10,
+                            "port_type": "ALL_REPLICAS_LAG"
+                          }
+                        ]
+                      },
+                      "resources": [
+                        {
+                          "disk_size": 16,
+                          "disk_type_id": "network-ssd",
+                          "resource_preset_id": "s2.micro"
+                        }
+                      ],
+                      "version": 17
+                    }
+                  ],
+                  "environment": "PRODUCTION",
+                  "hosts": {
+                    "host1a": {
+                      "subnet_id": "${yandex_vpc_subnet.balancer.id}",
+                      "zone": "ru-central1-a"
+                    }
+                  },
+                  "name": "balanced-postgresql",
+                  "network_id": "${yandex_vpc_network.balancer.id}"
+                }
+              references:
+                network_id: yandex_vpc_network.balancer.id
+              dependencies:
+                yandex_vpc_network.balancer: '{}'
+                yandex_vpc_subnet.balancer: |-
+                    {
+                      "network_id": "${yandex_vpc_network.balancer.id}",
+                      "v4_cidr_blocks": [
+                        "10.10.0.0/24"
+                      ],
+                      "zone": "ru-central1-a"
+                    }
             - name: scheduled_v2_cluster
               manifest: |-
                 {
@@ -14054,6 +14327,9 @@ resources:
             backup_priority: (Number). Priority of the host as a backup source. Backup is made from the host with the highest priority. Must be between 0 and 100.
             backup_retain_period_days: (Number). The period in days during which backups are stored.
             backup_window_start: '[Block]. Time to start the daily backup, in the UTC timezone.'
+            balancer_config: '[Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.'
+            balancing_policy: (Required)(String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+            client_tls_mode: (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
             config: '[Block]. Configuration of the PostgreSQL cluster.'
             connection_manager: '[Block]. Connection Manager integration settings. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.'
             connections_folder_id: (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
@@ -14071,7 +14347,7 @@ resources:
             disk_type_id: (Required)(String). ID of the disk type that determines the disk performance characteristics.
             duration: (Required)(String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
             emergency_usage_threshold: (Number). Threshold of storage usage (in percent) that triggers immediate automatic scaling of the storage. Zero value means disabled threshold.
-            enabled: '(Bool). Indicates whether Connection Manager integration is enabled. Set to true to enable the integration. If omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.'
+            enabled: (Bool). Whether the load balancer is enabled.
             environment: (Required)(String). Deployment environment of the PostgreSQL cluster.
             "false": (default) — the restore point refers to the first backup moment before [time].
             folder_id: (String). The folder identifier that resource belongs to. If it is not provided, the default provider folder-id is used.
@@ -14084,6 +14360,7 @@ resources:
             maintenance_window: '[Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; each legacy window lasts one hour and allows temporary unavailability.'
             maintenance_windows: '[Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. Omitting both attributes preserves the existing schedule; set ANYTIME explicitly to remove time restrictions.'
             managed_repack: '[Block]. Managed pg_repack settings.'
+            max_lag: (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
             minutes: (Number). The minute at which backup will be started.
             name: (Required)(String). Name of the PostgreSQL cluster. Provided by the client when the cluster is created.
             network_id: (Required)(String). The VPC Network ID of subnets which resource attached to.
@@ -14092,6 +14369,9 @@ resources:
             pool_discard: (Bool). Setting pool_discard parameter in Odyssey.
             pooler_config: '[Block]. Configuration of the connection pooler.'
             pooling_mode: (String). Mode that the connection pooler is working in. See descriptions of all modes in the documentation for Odyssey
+            port: (Read-Only) (Number). Port number assigned by the service.
+            port_config: '[Block]. Subset of ports managed by Terraform. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set max_lag = 0 and apply the change before removing the port.'
+            port_type: (Required)(String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
             postgresql_config: (Map Of String). PostgreSQL cluster configuration. For detailed information specific to your PostgreSQL version, please refer to the API proto specifications.
             priority: (Number). Host priority in HA group. Must be between 0 and 100.
             replication_source: (Read-Only) (String). FQDN of the host that is used as a replication source. Resolved from replication_source_name.
@@ -16304,26 +16584,40 @@ resources:
             attributes: '[Block]. List of attribute mappings.'
             create: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
             created_at: (Read-Only) (String). Creation timestamp.
+            data_encryption_algorithm: |-
+                (String). Algorithm for encrypting SAML assertions.
+                Defaults to AES_128_CBC.
             delete: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
             description: (String). Description of the SAML application.
             display_name: (String). Convenient name of the application.
+            encryption_certificate_id: |-
+                (String). ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+                Required when encryption is enabled.
             entity_id: (Required)(String). Service provider entity ID.
             format: (Required)(String). Format of the NameID.
             group_attribute_name: (String). Name of the SAML attribute that contains group information.
             group_attribute_value: (String). Source of the group value provided to the application.
             group_claims_settings: '[Block]. Group claims settings for the SAML application.'
             group_distribution_type: (String). Distribution type for group claims.
+            group_id: (Required)(String). ID of the group. Subject IDs cannot contain whitespace or colons.
             id: (String). ID of the SAML application to return.
             identity_provider_metadata: '[Block]. Identity provider metadata for the SAML application.'
             index: (Number). Optional index for the assertion consumer service.
             issuer: (Read-Only) (String). Identity provider issuer identifier.
+            key_encryption_algorithm: |-
+                (String). Algorithm for encrypting the data encryption key.
+                Defaults to RSA_OAEP_SHA1.
             labels: (Map Of String). Resource labels as key:value pairs.
+            mapping: '[Block]. Mapping of groups to SAML attribute values.'
             metadata_url: (Read-Only) (String). Identity provider metadata URL.
             name: (Required)(String). Name of the SAML attribute.
             name_id: '[Block]. NameID configuration for the SAML application.'
             organization_id: (Required)(String). ID of the organization that the application belongs to.
+            output_values: (Set Of String). Values provided to the application for the group.
             protocol_binding: (Required)(String). Protocol binding supported by the logout endpoint.
             read: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+            require_response_encryption: (Bool). Whether to encrypt assertions in SAML responses. Disabled by default.
+            response_encryption: '[Block]. Settings for encrypting responses.'
             response_url: (String). Optional separate URL for logout responses.
             security_settings: '[Block]. Security settings for the SAML application.'
             service_provider: '[Block]. Service provider configuration for the SAML application.'
@@ -16597,6 +16891,30 @@ resources:
             timeouts: '[Block].'
             update: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
             userpool_id: (Required)(String). ID of the userpool to get a domain for.
+        importStatements: []
+    yandex_organizationmanager_idp_userpool_iam_binding:
+        subCategory: Identity Hub
+        description: Manages the yandex_organizationmanager_idp_userpool_iam_binding resource.
+        name: yandex_organizationmanager_idp_userpool_iam_binding
+        title: yandex_organizationmanager_idp_userpool_iam_binding
+        argumentDocs:
+            id: (String). The ID of this resource.
+            members: '(Required)(Set Of String). An array of identities that will be granted the privilege in the role. Each entry can have one of the following values:'
+            role: (Required)(String). The role that should be assigned. Only one yandex_organizationmanager_idp_userpool_iam_binding can be used per role.
+            sleep_after: (Number). For test purposes, to compensate IAM operations delay
+            userpool_id: (Required)(String). The ID of the userpool to attach the policy to.
+        importStatements: []
+    yandex_organizationmanager_idp_userpool_iam_member:
+        subCategory: Identity Hub
+        description: Manages the yandex_organizationmanager_idp_userpool_iam_member resource.
+        name: yandex_organizationmanager_idp_userpool_iam_member
+        title: yandex_organizationmanager_idp_userpool_iam_member
+        argumentDocs:
+            id: (String). The ID of this resource.
+            member: '(Required)(String). An identity that will be granted the privilege in the role. It can have one of the following values:'
+            role: (Required)(String). The role that should be assigned to the member.
+            sleep_after: (Number). For test purposes, to compensate IAM operations delay
+            userpool_id: (Required)(String). The ID of the userpool to attach the policy to.
         importStatements: []
     yandex_organizationmanager_mfa_enforcement:
         subCategory: Identity Hub
@@ -19131,6 +19449,55 @@ resources:
                     }
                   ]
                 }
+            - name: demo-profile-conditioned
+              manifest: |-
+                {
+                  "default_action": "ALLOW",
+                  "disallow_data_processing": false,
+                  "name": "demo-profile-conditioned",
+                  "security_rule": [
+                    {
+                      "name": "smart-protection-api-post",
+                      "priority": 100,
+                      "smart_protection": [
+                        {
+                          "condition": [
+                            {
+                              "authority": [
+                                {
+                                  "authority_matcher": [
+                                    {
+                                      "exact_match": "api.example.com"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "http_method": [
+                                {
+                                  "http_method_matcher": [
+                                    {
+                                      "exact_match": "POST"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "request_uri": [
+                                {
+                                  "path": [
+                                    {
+                                      "prefix_match": "/api/"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "mode": "API"
+                        }
+                      ]
+                    }
+                  ]
+                }
         argumentDocs:
             action: (Required)(String). Action to perform if this rule matched.
             advanced_rate_limiter_profile_id: (String). Advanced rate limiter profile ID to use with this security profile. Set empty to use default.
@@ -19203,7 +19570,7 @@ resources:
             log_group_id: (Read-Only) (String). ID of the Cloud Logging log group to write SWS logs to.
             log_options: '[Block]. Configures logging of requests processed by SWS to Audit Trails and Cloud Logging.'
             match: (Bool). Boolean value to match against.
-            mode: (Required)(String). Mode of protection.
+            mode: '(Required)(String). Mode of protection. Supported values: FULL (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and API (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in API mode, but requests that would be challenged in FULL mode may be allowed.'
             name: (Required)(String). Name of the security profile. The name is unique within the folder. 1-50 characters long.
             ne_match: '[Block]. Not equal condition.'
             outputs: '(List Of String). List of log destinations: Cloud Logging, Audit Trails, and/or Monium.'
@@ -19822,6 +20189,35 @@ resources:
               references:
                 service_account_id: yandex_iam_service_account.trino.id
                 subnet_ids: yandex_vpc_subnet.a.id
+            - name: trino_autoscaling
+              manifest: |-
+                {
+                  "coordinator": {
+                    "resource_preset_id": "c8-m32"
+                  },
+                  "name": "trino-with-autoscaling",
+                  "service_account_id": "${yandex_iam_service_account.trino.id}",
+                  "subnet_ids": [
+                    "${yandex_vpc_subnet.a.id}"
+                  ],
+                  "worker": {
+                    "auto_scale": {
+                      "max_count": 8,
+                      "min_count": 0,
+                      "scaling_config": {
+                        "cpu_utilization_target": 70,
+                        "drain_timeout": "20m",
+                        "query_memory_utilization_target": 80,
+                        "scale_down_stabilization_window": "10m",
+                        "scale_to_zero_idle_timeout": "30m"
+                      }
+                    },
+                    "resource_preset_id": "c4-m16"
+                  }
+                }
+              references:
+                service_account_id: yandex_iam_service_account.trino.id
+                subnet_ids: yandex_vpc_subnet.a.id
         argumentDocs:
             additional_properties: (Map Of String). Additional Trino configuration properties as key-value pairs.
             allow_temporary_unavailability: (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
@@ -19829,6 +20225,7 @@ resources:
             bucket: (Required)(String). Name of the Object Storage bucket used as exchange manager storage.
             coordinator: '[Block]. Configuration of coordinator instances.'
             count: (Required)(Number). Specifies the number of worker instances.
+            cpu_utilization_target: '(Number). Target average CPU utilization of workers, in percent. Allowed values: from 10 to 100.'
             create: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
             created_at: (Read-Only) (String). The creation timestamp of the resource.
             data_catalog: '[Block]. Enables the Data Catalog event listener. Set to an empty object to enable it.'
@@ -19836,6 +20233,7 @@ resources:
             delete: (String). A string that can be parsed as a duration consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
             deletion_protection: (Bool). The true value means that resource is protected from accidental deletion.
             description: (String). The resource description.
+            drain_timeout: '(String). How long a worker selected for removal is given to finish its tasks, for example 20m. Allowed values: from 1 minute to 24 hours.'
             duration: (Required)(String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
             event_listeners: '[Block]. Event listeners configuration.'
             exchange_manager: '[Block]. Configuration for exchange manager.'
@@ -19854,11 +20252,15 @@ resources:
             name: (Required)(String). The resource name.
             policy: (Required)(String). Retry policy level
             private_access: (Bool). Enables access to the cluster only via private endpoint.
+            query_memory_utilization_target: '(Number). Target utilization of the worker query memory pool, in percent. Allowed values: from 30 to 100.'
             query_properties: (Map Of String). Query properties configuration.
             resource_groups_json: (String). Resource groups configuration as a Trino-like json. Note, that some fields are not supported in Managed Trino, refer to documentation for more details. We recommend using jsonencode() as it can help sidestep different issues with formatting, whitespace and other nuances inherent to JSON.
             resource_preset_id: (Required)(String). The identifier of the preset for computational resources available to an instance (CPU, memory etc.).
             retry_policy: '[Block]. Configuration for retry policy, specifying the spooling storage destination and other settings.'
             s3: '[Block]. Use user Object Storage bucket as exchange manager.'
+            scale_down_stabilization_window: '(String). How long the load must stay low before the number of workers is reduced, for example 10m. Allowed values: from 1 minute to 1 hour.'
+            scale_to_zero_idle_timeout: '(String). How long the last worker stays after the last query, for example 30m. Applies only when min_count is 0. The last worker never stops earlier than scale_down_stabilization_window allows. Allowed values: from 1 minute to 24 hours.'
+            scaling_config: '[Block]. Autoscaling settings. Settings that are not specified use the service defaults. Remove the block to reset all settings to the defaults.'
             security_group_ids: (Set Of String). The list of security groups applied to resource or their components.
             service_account_id: (Required)(String). Service account which linked to the resource. For more information, see documentation.
             service_s3: '[Block]. Use S3 created on service side as exchange manager.'

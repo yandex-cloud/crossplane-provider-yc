@@ -135,6 +135,50 @@ spec:
                                 type: number
                             type: object
                           type: array
+                        balancerConfig:
+                          description: |-
+                            [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                            PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                          items:
+                            properties:
+                              enabled:
+                                description: Whether the load balancer is enabled.
+                                type: boolean
+                              portConfig:
+                                description: '[Block]. Removing a port from this list
+                                  leaves its settings unchanged on the server. To
+                                  disable the replication lag check, set max_lag =
+                                  0 and apply the change before removing the port.
+                                  Removing a port from this list leaves its settings
+                                  unchanged on the server. To disable the replication
+                                  lag check, set `max_lag = 0` and apply the change
+                                  before removing the port.'
+                                items:
+                                  properties:
+                                    balancingPolicy:
+                                      description: |-
+                                        (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+                                        Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+                                      type: string
+                                    maxLag:
+                                      description: |-
+                                        (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                        Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                      type: number
+                                    portType:
+                                      description: |-
+                                        (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+                                        Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        clientTlsMode:
+                          description: |-
+                            (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                            TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                          type: string
                         connectionManager:
                           description: |-
                             [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
@@ -147,9 +191,12 @@ spec:
                                   ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
                                 type: string
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                                description: 'Indicates whether Connection Manager
+                                  integration is enabled for the cluster. Set to `true`
+                                  to enable the integration. If the block is omitted,
+                                  the API enables the integration by default for newly
+                                  created clusters. Disabling the integration is not
+                                  supported: `enabled = false` is rejected.'
                                 type: boolean
                               secretsFolderId:
                                 description: |-
@@ -188,9 +235,7 @@ spec:
                           items:
                             properties:
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable managed pg_repack for the cluster.
+                                description: Enable managed pg_repack for the cluster.
                                 type: boolean
                             type: object
                           type: array
@@ -206,9 +251,7 @@ spec:
                                   Switch performance diagnostics from standard to advanced mode.
                                 type: boolean
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable performance diagnostics.
+                                description: Enable performance diagnostics.
                                 type: boolean
                               sessionsSamplingInterval:
                                 description: |-
@@ -1019,6 +1062,50 @@ spec:
                                 type: number
                             type: object
                           type: array
+                        balancerConfig:
+                          description: |-
+                            [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                            PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                          items:
+                            properties:
+                              enabled:
+                                description: Whether the load balancer is enabled.
+                                type: boolean
+                              portConfig:
+                                description: '[Block]. Removing a port from this list
+                                  leaves its settings unchanged on the server. To
+                                  disable the replication lag check, set max_lag =
+                                  0 and apply the change before removing the port.
+                                  Removing a port from this list leaves its settings
+                                  unchanged on the server. To disable the replication
+                                  lag check, set `max_lag = 0` and apply the change
+                                  before removing the port.'
+                                items:
+                                  properties:
+                                    balancingPolicy:
+                                      description: |-
+                                        (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+                                        Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+                                      type: string
+                                    maxLag:
+                                      description: |-
+                                        (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                        Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                      type: number
+                                    portType:
+                                      description: |-
+                                        (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+                                        Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        clientTlsMode:
+                          description: |-
+                            (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                            TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                          type: string
                         connectionManager:
                           description: |-
                             [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
@@ -1031,9 +1118,12 @@ spec:
                                   ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
                                 type: string
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                                description: 'Indicates whether Connection Manager
+                                  integration is enabled for the cluster. Set to `true`
+                                  to enable the integration. If the block is omitted,
+                                  the API enables the integration by default for newly
+                                  created clusters. Disabling the integration is not
+                                  supported: `enabled = false` is rejected.'
                                 type: boolean
                               secretsFolderId:
                                 description: |-
@@ -1072,9 +1162,7 @@ spec:
                           items:
                             properties:
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable managed pg_repack for the cluster.
+                                description: Enable managed pg_repack for the cluster.
                                 type: boolean
                             type: object
                           type: array
@@ -1090,9 +1178,7 @@ spec:
                                   Switch performance diagnostics from standard to advanced mode.
                                 type: boolean
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable performance diagnostics.
+                                description: Enable performance diagnostics.
                                 type: boolean
                               sessionsSamplingInterval:
                                 description: |-
@@ -2000,6 +2086,55 @@ spec:
                                 type: number
                             type: object
                           type: array
+                        balancerConfig:
+                          description: |-
+                            [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                            PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+                          items:
+                            properties:
+                              enabled:
+                                description: Whether the load balancer is enabled.
+                                type: boolean
+                              portConfig:
+                                description: '[Block]. Removing a port from this list
+                                  leaves its settings unchanged on the server. To
+                                  disable the replication lag check, set max_lag =
+                                  0 and apply the change before removing the port.
+                                  Removing a port from this list leaves its settings
+                                  unchanged on the server. To disable the replication
+                                  lag check, set `max_lag = 0` and apply the change
+                                  before removing the port.'
+                                items:
+                                  properties:
+                                    balancingPolicy:
+                                      description: |-
+                                        (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+                                        Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+                                      type: string
+                                    maxLag:
+                                      description: |-
+                                        (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                        Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+                                      type: number
+                                    port:
+                                      description: |-
+                                        Only) (Number). Port number assigned by the service.
+                                        Port number assigned by the service.
+                                      type: number
+                                    portType:
+                                      description: |-
+                                        (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+                                        Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        clientTlsMode:
+                          description: |-
+                            (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                            TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+                          type: string
                         connectionManager:
                           description: |-
                             [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
@@ -2012,9 +2147,12 @@ spec:
                                   ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
                                 type: string
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
+                                description: 'Indicates whether Connection Manager
+                                  integration is enabled for the cluster. Set to `true`
+                                  to enable the integration. If the block is omitted,
+                                  the API enables the integration by default for newly
+                                  created clusters. Disabling the integration is not
+                                  supported: `enabled = false` is rejected.'
                                 type: boolean
                               secretsFolderId:
                                 description: |-
@@ -2053,9 +2191,7 @@ spec:
                           items:
                             properties:
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable managed pg_repack for the cluster.
+                                description: Enable managed pg_repack for the cluster.
                                 type: boolean
                             type: object
                           type: array
@@ -2071,9 +2207,7 @@ spec:
                                   Switch performance diagnostics from standard to advanced mode.
                                 type: boolean
                               enabled:
-                                description: |-
-                                  (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
-                                  Enable performance diagnostics.
+                                description: Enable performance diagnostics.
                                 type: boolean
                               sessionsSamplingInterval:
                                 description: |-

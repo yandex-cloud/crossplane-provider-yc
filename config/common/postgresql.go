@@ -30,6 +30,21 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
+// ConfigurePostgreSQLCluster applies the same compatibility rules in both API scopes.
+func ConfigurePostgreSQLCluster(r *config.Resource) {
+	ConfigurePostgreSQLPoolDiscard(r)
+
+	// Older clusters may report CLIENT_TLS_MODE_UNSPECIFIED. Terraform accepts
+	// only ALLOW and REQUIRE as inputs, so leave the mode unset unless requested.
+	r.LateInitializer.IgnoredFields = append(r.LateInitializer.IgnoredFields, "config.client_tls_mode")
+
+	// The scraped balancer description applies to every field named enabled.
+	// Use the schema's per-field descriptions instead.
+	if r.MetaResource != nil {
+		delete(r.MetaResource.ArgumentDocs, "enabled")
+	}
+}
+
 // ConfigurePostgreSQLPoolDiscard keeps the v1alpha1 boolean after Terraform
 // removed it in favor of a string that also accepts "unspecified".
 func ConfigurePostgreSQLPoolDiscard(r *config.Resource) {

@@ -33,6 +33,9 @@ import (
 
 // ConfigureCDNResource configures the CDN resource for both scopes.
 func ConfigureCDNResource(r *config.Resource) {
+	// A concurrent reconnect can overwrite the async create result with
+	// empty state. Record the CDN resource ID before returning from Create.
+	r.UseAsync = false
 	r.References["origin_group_id"] = config.Reference{Type: "OriginGroup"}
 	// ID and name select the same group. Late-initializing either one while
 	// switching to the other would put the previous group back into spec.

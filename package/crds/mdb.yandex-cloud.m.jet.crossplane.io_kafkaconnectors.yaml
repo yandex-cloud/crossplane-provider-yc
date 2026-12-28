@@ -265,6 +265,24 @@ spec:
                                       type: object
                                   type: object
                                 type: array
+                              yandexObjectStorage:
+                                description: |-
+                                  [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                  Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                items:
+                                  properties:
+                                    bucket:
+                                      description: |-
+                                        (String). Name of the Object Storage bucket.
+                                        Name of the Object Storage bucket.
+                                      type: string
+                                    serviceAccountId:
+                                      description: |-
+                                        (String). ID of the service account used for access to Object Storage.
+                                        ID of the service account used for access to Object Storage.
+                                      type: string
+                                  type: object
+                                type: array
                             type: object
                           type: array
                         staticTables:
@@ -623,6 +641,19 @@ spec:
                       (String). The resource name.
                       The resource name.
                     type: string
+                  placement:
+                    description: |-
+                      [Block]. Connector placement settings. Cannot be changed after creation.
+                      Connector placement settings. Cannot be changed after creation.
+                    items:
+                      properties:
+                        dedicated:
+                          description: |-
+                            (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                            Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                          type: boolean
+                      type: object
+                    type: array
                   properties:
                     additionalProperties:
                       type: string
@@ -857,6 +888,24 @@ spec:
                                       type: object
                                   type: object
                                 type: array
+                              yandexObjectStorage:
+                                description: |-
+                                  [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                  Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                items:
+                                  properties:
+                                    bucket:
+                                      description: |-
+                                        (String). Name of the Object Storage bucket.
+                                        Name of the Object Storage bucket.
+                                      type: string
+                                    serviceAccountId:
+                                      description: |-
+                                        (String). ID of the service account used for access to Object Storage.
+                                        ID of the service account used for access to Object Storage.
+                                      type: string
+                                  type: object
+                                type: array
                             type: object
                           type: array
                         staticTables:
@@ -1215,6 +1264,19 @@ spec:
                       (String). The resource name.
                       The resource name.
                     type: string
+                  placement:
+                    description: |-
+                      [Block]. Connector placement settings. Cannot be changed after creation.
+                      Connector placement settings. Cannot be changed after creation.
+                    items:
+                      properties:
+                        dedicated:
+                          description: |-
+                            (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                            Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                          type: boolean
+                      type: object
+                    type: array
                   properties:
                     additionalProperties:
                       type: string
@@ -1407,6 +1469,24 @@ spec:
                                       description: |-
                                         compatible storage.
                                         Region of s3-compatible storage.
+                                      type: string
+                                  type: object
+                                type: array
+                              yandexObjectStorage:
+                                description: |-
+                                  [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                  Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+                                items:
+                                  properties:
+                                    bucket:
+                                      description: |-
+                                        (String). Name of the Object Storage bucket.
+                                        Name of the Object Storage bucket.
+                                      type: string
+                                    serviceAccountId:
+                                      description: |-
+                                        (String). ID of the service account used for access to Object Storage.
+                                        ID of the service account used for access to Object Storage.
                                       type: string
                                   type: object
                                 type: array
@@ -1701,6 +1781,19 @@ spec:
                       (String). The resource name.
                       The resource name.
                     type: string
+                  placement:
+                    description: |-
+                      [Block]. Connector placement settings. Cannot be changed after creation.
+                      Connector placement settings. Cannot be changed after creation.
+                    items:
+                      properties:
+                        dedicated:
+                          description: |-
+                            (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                            Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+                          type: boolean
+                      type: object
+                    type: array
                   properties:
                     additionalProperties:
                       type: string

@@ -19,6 +19,7 @@ package common
 import (
 	"context"
 	"fmt"
+	"maps"
 	"strings"
 	"time"
 
@@ -47,6 +48,26 @@ func ConfigureOpenSearch(p *config.Provider, vpc string, serviceAccount config.R
 		}
 	})
 	configureClusterSettings(p, serviceAccount, "yandex_mdb_opensearch_cluster", "OpensearchCluster", true)
+}
+
+// ConfigureKafkaConnector configures Kafka connectors in both API scopes.
+func ConfigureKafkaConnector(r *config.Resource) {
+	r.References["cluster_id"] = config.Reference{Type: "KafkaCluster"}
+	r.UseAsync = true
+
+	// Upjet shares dependencies across examples on the same Terraform page.
+	// Only the dedicated Iceberg sink needs its service account and bucket.
+	if r.MetaResource == nil {
+		return
+	}
+	for _, example := range r.MetaResource.Examples {
+		if example.Name == "iceberg_dedicated" {
+			continue
+		}
+		maps.DeleteFunc(example.Dependencies, func(key, _ string) bool {
+			return strings.HasSuffix(key, ".iceberg_dedicated")
+		})
+	}
 }
 
 // ConfigureKafkaSettings attaches IAM bindings and change freezes to an existing Kafka cluster.

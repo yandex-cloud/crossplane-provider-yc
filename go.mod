@@ -2,7 +2,7 @@ module github.com/yandex-cloud/crossplane-provider-yc
 
 go 1.26.10
 
-// Terraform v0.268.0's tests need a client missing from the public Go SDK.
+// The Terraform provider's tests need a client missing from the public Go SDK.
 replace github.com/yandex-cloud/go-sdk/v2/services/organizationmanager/v1/policy => ./third_party/organizationmanager-policy
 
 require (
@@ -20,10 +20,10 @@ require (
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.37.0
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/pkg/errors v0.9.1
-	github.com/yandex-cloud/go-genproto v0.152.0
-	github.com/yandex-cloud/go-sdk/v2 v2.199.0
-	github.com/yandex-cloud/terraform-provider-yandex v0.268.0
-	golang.org/x/sync v0.24.0
+	github.com/yandex-cloud/go-genproto v0.157.0
+	github.com/yandex-cloud/go-sdk/v2 v2.205.0
+	github.com/yandex-cloud/terraform-provider-yandex v0.272.0
+	golang.org/x/sync v0.25.0
 	google.golang.org/grpc v1.83.2
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/alecthomas/kingpin.v2 v2.2.6

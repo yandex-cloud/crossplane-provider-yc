@@ -560,6 +560,29 @@ spec:
                             (Bool). Allocate an IPv4 address for the interface. The default value is true.
                             Allocate an IPv4 address for the interface. The default value is `true`.
                           type: boolean
+                        ipv4PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
+                            type: object
+                          type: array
                         ipv6:
                           description: |-
                             (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
@@ -596,6 +619,29 @@ spec:
                                   (Number). DNS record TTL in seconds.
                                   DNS record TTL in seconds.
                                 type: number
+                            type: object
+                          type: array
+                        ipv6PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
                             type: object
                           type: array
                         nat:
@@ -1661,6 +1707,29 @@ spec:
                             (Bool). Allocate an IPv4 address for the interface. The default value is true.
                             Allocate an IPv4 address for the interface. The default value is `true`.
                           type: boolean
+                        ipv4PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
+                            type: object
+                          type: array
                         ipv6:
                           description: |-
                             (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
@@ -1697,6 +1766,29 @@ spec:
                                   (Number). DNS record TTL in seconds.
                                   DNS record TTL in seconds.
                                 type: number
+                            type: object
+                          type: array
+                        ipv6PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
                             type: object
                           type: array
                         nat:
@@ -2663,6 +2755,43 @@ spec:
                             (Bool). Allocate an IPv4 address for the interface. The default value is true.
                             Allocate an IPv4 address for the interface. The default value is `true`.
                           type: boolean
+                        ipv4DelegatedPrefixes:
+                          description: |-
+                            Only) (List Of Object). Delegated prefixes allocated to this address family.
+                            Delegated prefixes allocated to this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: .
+                                type: string
+                              prefix:
+                                description: .
+                                type: string
+                            type: object
+                          type: array
+                        ipv4PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
+                            type: object
+                          type: array
                         ipv6:
                           description: |-
                             (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
@@ -2673,6 +2802,20 @@ spec:
                             (String). The private IPv6 address to assign to the instance.
                             The private IPv6 address to assign to the instance.
                           type: string
+                        ipv6DelegatedPrefixes:
+                          description: |-
+                            Only) (List Of Object). Delegated prefixes allocated to this address family.
+                            Delegated prefixes allocated to this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: .
+                                type: string
+                              prefix:
+                                description: .
+                                type: string
+                            type: object
+                          type: array
                         ipv6DnsRecord:
                           description: |-
                             [Block]. List of configurations for creating ipv6 DNS records.
@@ -2699,6 +2842,29 @@ spec:
                                   (Number). DNS record TTL in seconds.
                                   DNS record TTL in seconds.
                                 type: number
+                            type: object
+                          type: array
+                        ipv6PrefixDelegation:
+                          description: |-
+                            [Block]. Delegated prefix specifications for this address family.
+                            Delegated prefix specifications for this address family.
+                          items:
+                            properties:
+                              ipamCidrId:
+                                description: |-
+                                  .
+                                  ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+                                type: string
+                              prefixLength:
+                                description: |-
+                                  (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                  Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+                                type: number
+                              sourceIpamCidrId:
+                                description: |-
+                                  (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                  ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+                                type: string
                             type: object
                           type: array
                         macAddress:

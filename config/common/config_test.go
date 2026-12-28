@@ -17,13 +17,36 @@ limitations under the License.
 package common
 
 import (
+	"maps"
 	"reflect"
 	"testing"
 
 	"github.com/crossplane/upjet/v2/pkg/config"
+	"github.com/crossplane/upjet/v2/pkg/registry"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
+
+func TestKafkaConnectorExampleDependencies(t *testing.T) {
+	cluster := registry.Dependencies{"yandex_mdb_kafka_cluster.my_cluster": "{}"}
+	iceberg := maps.Clone(cluster)
+	iceberg["yandex_storage_bucket.iceberg_dedicated"] = "{}"
+	iceberg["yandex_storage_bucket_iam_binding.iceberg_dedicated"] = "{}"
+	iceberg["yandex_iam_service_account.iceberg_dedicated"] = "{}"
+	examples := []registry.ResourceExample{
+		{Name: "my_conn", Dependencies: maps.Clone(iceberg)},
+		{Name: "iceberg_dedicated", Dependencies: maps.Clone(iceberg)},
+	}
+	ConfigureKafkaConnector(&config.Resource{
+		References:   map[string]config.Reference{},
+		MetaResource: &registry.Resource{Examples: examples},
+	})
+	for i, want := range []registry.Dependencies{cluster, iceberg} {
+		if !maps.Equal(examples[i].Dependencies, want) {
+			t.Errorf("%s dependencies = %v, want %v", examples[i].Name, examples[i].Dependencies, want)
+		}
+	}
+}
 
 func TestFrameworkComputedIdentifiers(t *testing.T) {
 	for resourceName, identifier := range frameworkComputedIdentifierFields {

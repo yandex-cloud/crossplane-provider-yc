@@ -654,6 +654,10 @@ type KafkaConnectorInitParameters struct {
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// [Block]. Connector placement settings. Cannot be changed after creation.
+	// Connector placement settings. Cannot be changed after creation.
+	Placement []PlacementInitParameters `json:"placement,omitempty" tf:"placement,omitempty"`
+
 	// (Map Of String). Additional properties for connector.
 	// Additional properties for connector.
 	// +mapType=granular
@@ -692,6 +696,10 @@ type KafkaConnectorObservation struct {
 	// (String). The resource name.
 	// The resource name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// [Block]. Connector placement settings. Cannot be changed after creation.
+	// Connector placement settings. Cannot be changed after creation.
+	Placement []PlacementObservation `json:"placement,omitempty" tf:"placement,omitempty"`
 
 	// (Map Of String). Additional properties for connector.
 	// Additional properties for connector.
@@ -744,6 +752,11 @@ type KafkaConnectorParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// [Block]. Connector placement settings. Cannot be changed after creation.
+	// Connector placement settings. Cannot be changed after creation.
+	// +kubebuilder:validation:Optional
+	Placement []PlacementParameters `json:"placement,omitempty" tf:"placement,omitempty"`
+
 	// (Map Of String). Additional properties for connector.
 	// Additional properties for connector.
 	// +kubebuilder:validation:Optional
@@ -789,6 +802,28 @@ type MetastoreConnectionParameters struct {
 	// Warehouse root directory in S3. Format: 's3a://bucket-name/path/to/warehouse'
 	// +kubebuilder:validation:Optional
 	Warehouse *string `json:"warehouse" tf:"warehouse,omitempty"`
+}
+
+type PlacementInitParameters struct {
+
+	// (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	// Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	Dedicated *bool `json:"dedicated,omitempty" tf:"dedicated,omitempty"`
+}
+
+type PlacementObservation struct {
+
+	// (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	// Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	Dedicated *bool `json:"dedicated,omitempty" tf:"dedicated,omitempty"`
+}
+
+type PlacementParameters struct {
+
+	// (Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	// Run the connector on dedicated Kafka Connect workers instead of broker hosts.
+	// +kubebuilder:validation:Optional
+	Dedicated *bool `json:"dedicated" tf:"dedicated,omitempty"`
 }
 
 type S3ConnectionExternalS3InitParameters struct {
@@ -853,6 +888,10 @@ type S3ConnectionInitParameters struct {
 	// compatible storage.
 	// Connection params for external s3-compatible storage.
 	ExternalS3 []ExternalS3InitParameters `json:"externalS3,omitempty" tf:"external_s3,omitempty"`
+
+	// [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	// Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	YandexObjectStorage []YandexObjectStorageInitParameters `json:"yandexObjectStorage,omitempty" tf:"yandex_object_storage,omitempty"`
 }
 
 type S3ConnectionObservation struct {
@@ -860,6 +899,10 @@ type S3ConnectionObservation struct {
 	// compatible storage.
 	// Connection params for external s3-compatible storage.
 	ExternalS3 []ExternalS3Observation `json:"externalS3,omitempty" tf:"external_s3,omitempty"`
+
+	// [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	// Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	YandexObjectStorage []YandexObjectStorageObservation `json:"yandexObjectStorage,omitempty" tf:"yandex_object_storage,omitempty"`
 }
 
 type S3ConnectionParameters struct {
@@ -867,7 +910,12 @@ type S3ConnectionParameters struct {
 	// compatible storage.
 	// Connection params for external s3-compatible storage.
 	// +kubebuilder:validation:Optional
-	ExternalS3 []ExternalS3Parameters `json:"externalS3" tf:"external_s3,omitempty"`
+	ExternalS3 []ExternalS3Parameters `json:"externalS3,omitempty" tf:"external_s3,omitempty"`
+
+	// [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	// Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+	// +kubebuilder:validation:Optional
+	YandexObjectStorage []YandexObjectStorageParameters `json:"yandexObjectStorage,omitempty" tf:"yandex_object_storage,omitempty"`
 }
 
 type SourceClusterInitParameters struct {
@@ -1183,6 +1231,41 @@ type ThisClusterObservation struct {
 }
 
 type ThisClusterParameters struct {
+}
+
+type YandexObjectStorageInitParameters struct {
+
+	// (String). Name of the Object Storage bucket.
+	// Name of the Object Storage bucket.
+	Bucket *string `json:"bucket,omitempty" tf:"bucket,omitempty"`
+
+	// (String). ID of the service account used for access to Object Storage.
+	// ID of the service account used for access to Object Storage.
+	ServiceAccountID *string `json:"serviceAccountId,omitempty" tf:"service_account_id,omitempty"`
+}
+
+type YandexObjectStorageObservation struct {
+
+	// (String). Name of the Object Storage bucket.
+	// Name of the Object Storage bucket.
+	Bucket *string `json:"bucket,omitempty" tf:"bucket,omitempty"`
+
+	// (String). ID of the service account used for access to Object Storage.
+	// ID of the service account used for access to Object Storage.
+	ServiceAccountID *string `json:"serviceAccountId,omitempty" tf:"service_account_id,omitempty"`
+}
+
+type YandexObjectStorageParameters struct {
+
+	// (String). Name of the Object Storage bucket.
+	// Name of the Object Storage bucket.
+	// +kubebuilder:validation:Optional
+	Bucket *string `json:"bucket" tf:"bucket,omitempty"`
+
+	// (String). ID of the service account used for access to Object Storage.
+	// ID of the service account used for access to Object Storage.
+	// +kubebuilder:validation:Optional
+	ServiceAccountID *string `json:"serviceAccountId" tf:"service_account_id,omitempty"`
 }
 
 // KafkaConnectorSpec defines the desired state of KafkaConnector

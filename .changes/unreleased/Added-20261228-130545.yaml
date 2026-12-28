@@ -1,0 +1,3 @@
+kind: Added
+body: Configure IPv4 and IPv6 prefix delegation on Compute instances, dedicated Kafka Iceberg sinks with Yandex Object Storage, and PostgreSQL client TLS and load balancing in both API scopes.
+time: 2026-12-28T13:05:45+03:00

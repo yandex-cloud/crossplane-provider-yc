@@ -116,24 +116,28 @@ func setMinPollInterval(controllers *os.Root, path string) error {
 	return controllers.WriteFile(path, src, 0o600)
 }
 
-// Keep Upjet's controller template and customize only KafkaUser in both API scopes.
+// Customize the Upjet controller template for both API scopes.
 func controllerTemplate() string {
 	const kafkaUser = `{{ if eq .ResourceType "yandex_mdb_kafka_user" }}`
+	const cdnResource = `{{ if eq .ResourceType "yandex_cdn_resource" }}`
 	tmpl := templates.ControllerTemplate
-	for _, edit := range []struct{ original, replacement string }{
-		{"{{ .Imports }}", `"github.com/yandex-cloud/crossplane-provider-yc/internal/async"
+	for _, edit := range []struct{ condition, original, replacement string }{
+		{kafkaUser, "{{ .Imports }}", `"github.com/yandex-cloud/crossplane-provider-yc/internal/async"
 	{{ .Imports }}`},
-		{"opts := []managed.ReconcilerOption", `updates := async.NewUpdates(mgr.GetClient(), mgr.GetAPIReader(), ac, eventHandler)
+		{kafkaUser, "opts := []managed.ReconcilerOption", `updates := async.NewUpdates(mgr.GetClient(), mgr.GetAPIReader(), ac, eventHandler)
     initializers = append(initializers, updates)
     opts := []managed.ReconcilerOption`},
-		{"managed.WithExternalConnecter(", "updates.WithConnector("},
-		{"tjcontroller.WithCallbackProvider(ac)", "tjcontroller.WithCallbackProvider(updates)"},
-		{"ratelimiter.NewReconciler(name, r,", "ratelimiter.NewReconciler(name, updates.WithRecovery(r),"},
+		{kafkaUser, "managed.WithExternalConnecter(", "updates.WithConnector("},
+		{kafkaUser, "tjcontroller.WithCallbackProvider(ac)", "tjcontroller.WithCallbackProvider(updates)"},
+		{kafkaUser, "ratelimiter.NewReconciler(name, r,", "ratelimiter.NewReconciler(name, updates.WithRecovery(r),"},
+		// Synchronous CDN reconciliation needs up to five minutes each for
+		// the SDK read and write, plus time to connect and resolve references.
+		{cdnResource, "managed.WithTimeout(3*time.Minute)", "managed.WithTimeout(11*time.Minute)"},
 	} {
 		if strings.Count(tmpl, edit.original) != 1 {
 			panic("unexpected Upjet controller template: " + edit.original)
 		}
-		tmpl = strings.Replace(tmpl, edit.original, kafkaUser+edit.replacement+"{{ else }}"+edit.original+"{{ end }}", 1)
+		tmpl = strings.Replace(tmpl, edit.original, edit.condition+edit.replacement+"{{ else }}"+edit.original+"{{ end }}", 1)
 	}
 	return tmpl
 }

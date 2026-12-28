@@ -307,7 +307,7 @@ func Configure(p *config.Provider) {
 	common.ConfigureMongoDBSettings(p, iam.ServiceAccountReference())
 	common.ConfigureOpenSearch(p, vpc.ApisPackagePath, iam.ServiceAccountReference(), opensearchConnDetails)
 	p.AddResourceConfigurator("yandex_mdb_postgresql_cluster", func(r *config.Resource) {
-		common.ConfigurePostgreSQLPoolDiscard(r)
+		common.ConfigurePostgreSQLCluster(r)
 		r.References["network_id"] = config.Reference{
 			Type: fmt.Sprintf("%s.%s", vpc.ApisPackagePath, "Network"),
 		}
@@ -436,12 +436,7 @@ func Configure(p *config.Provider) {
 			return kafkaConnDetails(attr), nil
 		}
 	})
-	p.AddResourceConfigurator("yandex_mdb_kafka_connector", func(r *config.Resource) {
-		r.References["cluster_id"] = config.Reference{
-			Type: "KafkaCluster",
-		}
-		r.UseAsync = true
-	})
+	p.AddResourceConfigurator("yandex_mdb_kafka_connector", common.ConfigureKafkaConnector)
 	p.AddResourceConfigurator("yandex_mdb_kafka_topic", func(r *config.Resource) {
 		r.References["cluster_id"] = config.Reference{
 			Type: "KafkaCluster",

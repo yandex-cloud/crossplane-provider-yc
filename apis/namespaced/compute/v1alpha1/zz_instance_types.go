@@ -208,6 +208,69 @@ type HostAffinityRulesParameters struct {
 	Values []*string `json:"values,omitempty" tf:"values"`
 }
 
+type IPv4DelegatedPrefixesInitParameters struct {
+}
+
+type IPv4DelegatedPrefixesObservation struct {
+
+	// .
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// .
+	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
+}
+
+type IPv4DelegatedPrefixesParameters struct {
+}
+
+type IPv4PrefixDelegationInitParameters struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
+}
+
+type IPv4PrefixDelegationObservation struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
+}
+
+type IPv4PrefixDelegationParameters struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	// +kubebuilder:validation:Optional
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// +kubebuilder:validation:Optional
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// +kubebuilder:validation:Optional
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
+}
+
 type IPv6DNSRecordInitParameters struct {
 
 	// (String). DNS zone ID (if not set, private zone used).
@@ -267,6 +330,69 @@ type IPv6DNSRecordParameters struct {
 	// DNS record TTL in seconds.
 	// +kubebuilder:validation:Optional
 	TTL *float64 `json:"ttl,omitempty" tf:"ttl,omitempty"`
+}
+
+type IPv6DelegatedPrefixesInitParameters struct {
+}
+
+type IPv6DelegatedPrefixesObservation struct {
+
+	// .
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// .
+	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
+}
+
+type IPv6DelegatedPrefixesParameters struct {
+}
+
+type IPv6PrefixDelegationInitParameters struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
+}
+
+type IPv6PrefixDelegationObservation struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
+}
+
+type IPv6PrefixDelegationParameters struct {
+
+	// .
+	// ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+	// +kubebuilder:validation:Optional
+	IpamCidrID *string `json:"ipamCidrId,omitempty" tf:"ipam_cidr_id,omitempty"`
+
+	// (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+	// +kubebuilder:validation:Optional
+	PrefixLength *float64 `json:"prefixLength,omitempty" tf:"prefix_length,omitempty"`
+
+	// (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
+	// +kubebuilder:validation:Optional
+	SourceIpamCidrID *string `json:"sourceIpamCidrId,omitempty" tf:"source_ipam_cidr_id,omitempty"`
 }
 
 type InitializeParamsInitParameters struct {
@@ -1067,6 +1193,10 @@ type NetworkInterfaceInitParameters struct {
 	// Allocate an IPv4 address for the interface. The default value is `true`.
 	IPv4 *bool `json:"ipv4,omitempty" tf:"ipv4,omitempty"`
 
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	IPv4PrefixDelegation []IPv4PrefixDelegationInitParameters `json:"ipv4PrefixDelegation,omitempty" tf:"ipv4_prefix_delegation,omitempty"`
+
 	// (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	// If `true`, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	IPv6 *bool `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
@@ -1078,6 +1208,10 @@ type NetworkInterfaceInitParameters struct {
 	// [Block]. List of configurations for creating ipv6 DNS records.
 	// List of configurations for creating ipv6 DNS records.
 	IPv6DNSRecord []IPv6DNSRecordInitParameters `json:"ipv6DnsRecord,omitempty" tf:"ipv6_dns_record,omitempty"`
+
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	IPv6PrefixDelegation []IPv6PrefixDelegationInitParameters `json:"ipv6PrefixDelegation,omitempty" tf:"ipv6_prefix_delegation,omitempty"`
 
 	// (Number). Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
 	// Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
@@ -1137,6 +1271,14 @@ type NetworkInterfaceObservation struct {
 	// Allocate an IPv4 address for the interface. The default value is `true`.
 	IPv4 *bool `json:"ipv4,omitempty" tf:"ipv4,omitempty"`
 
+	// Only) (List Of Object). Delegated prefixes allocated to this address family.
+	// Delegated prefixes allocated to this address family.
+	IPv4DelegatedPrefixes []IPv4DelegatedPrefixesObservation `json:"ipv4DelegatedPrefixes,omitempty" tf:"ipv4_delegated_prefixes,omitempty"`
+
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	IPv4PrefixDelegation []IPv4PrefixDelegationObservation `json:"ipv4PrefixDelegation,omitempty" tf:"ipv4_prefix_delegation,omitempty"`
+
 	// (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	// If `true`, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	IPv6 *bool `json:"ipv6,omitempty" tf:"ipv6,omitempty"`
@@ -1148,6 +1290,14 @@ type NetworkInterfaceObservation struct {
 	// [Block]. List of configurations for creating ipv6 DNS records.
 	// List of configurations for creating ipv6 DNS records.
 	IPv6DNSRecord []IPv6DNSRecordObservation `json:"ipv6DnsRecord,omitempty" tf:"ipv6_dns_record,omitempty"`
+
+	// Only) (List Of Object). Delegated prefixes allocated to this address family.
+	// Delegated prefixes allocated to this address family.
+	IPv6DelegatedPrefixes []IPv6DelegatedPrefixesObservation `json:"ipv6DelegatedPrefixes,omitempty" tf:"ipv6_delegated_prefixes,omitempty"`
+
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	IPv6PrefixDelegation []IPv6PrefixDelegationObservation `json:"ipv6PrefixDelegation,omitempty" tf:"ipv6_prefix_delegation,omitempty"`
 
 	// (Number). Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
 	// Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
@@ -1198,6 +1348,11 @@ type NetworkInterfaceParameters struct {
 	// +kubebuilder:validation:Optional
 	IPv4 *bool `json:"ipv4,omitempty" tf:"ipv4,omitempty"`
 
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	// +kubebuilder:validation:Optional
+	IPv4PrefixDelegation []IPv4PrefixDelegationParameters `json:"ipv4PrefixDelegation,omitempty" tf:"ipv4_prefix_delegation,omitempty"`
+
 	// (Bool). If true, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	// If `true`, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
 	// +kubebuilder:validation:Optional
@@ -1212,6 +1367,11 @@ type NetworkInterfaceParameters struct {
 	// List of configurations for creating ipv6 DNS records.
 	// +kubebuilder:validation:Optional
 	IPv6DNSRecord []IPv6DNSRecordParameters `json:"ipv6DnsRecord,omitempty" tf:"ipv6_dns_record,omitempty"`
+
+	// [Block]. Delegated prefix specifications for this address family.
+	// Delegated prefix specifications for this address family.
+	// +kubebuilder:validation:Optional
+	IPv6PrefixDelegation []IPv6PrefixDelegationParameters `json:"ipv6PrefixDelegation,omitempty" tf:"ipv6_prefix_delegation,omitempty"`
 
 	// (Number). Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
 	// Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.

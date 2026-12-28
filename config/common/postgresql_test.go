@@ -44,8 +44,42 @@ func postgresResource(t *testing.T) *config.Resource {
 		t.Fatal(err)
 	}
 	r := &config.Resource{TerraformResource: sdk.ResourcesMap["yandex_mdb_postgresql_cluster"], ExternalName: config.IdentifierFromProvider}
-	common.ConfigurePostgreSQLPoolDiscard(r)
+	common.ConfigurePostgreSQLCluster(r)
 	return r
+}
+
+func TestPostgreSQLClientTLSModeLateInitialization(t *testing.T) {
+	const state = `{"config":[{"version":"15","client_tls_mode":"CLIENT_TLS_MODE_UNSPECIFIED"}]}`
+	for name, mode := range map[string]string{
+		"import":  "",
+		"allow":   "CLIENT_TLS_MODE_ALLOW",
+		"require": "CLIENT_TLS_MODE_REQUIRE",
+	} {
+		t.Run(name, func(t *testing.T) {
+			cfg := map[string]any{"version": "15"}
+			desired := map[string]any{}
+			if mode != "" {
+				cfg["client_tls_mode"] = mode
+				desired["config"] = []any{cfg}
+			}
+			want := map[string]any{"config": []any{cfg}}
+			for _, tr := range []resource.Terraformed{&cluster.PostgresqlCluster{}, &namespaced.PostgresqlCluster{}} {
+				if err := tr.SetParameters(desired); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := tr.LateInitialize([]byte(state)); err != nil {
+					t.Fatal(err)
+				}
+				got, err := tr.GetParameters()
+				if err != nil {
+					t.Fatal(err)
+				}
+				if diff := cmp.Diff(want, got); diff != "" {
+					t.Errorf("%T: unexpected PostgreSQL configuration (-want +got)\n%s", tr, diff)
+				}
+			}
+		})
+	}
 }
 
 func TestPoolDiscardUpgradeState(t *testing.T) {

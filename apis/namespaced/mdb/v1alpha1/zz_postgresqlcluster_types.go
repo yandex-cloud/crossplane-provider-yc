@@ -27,6 +27,35 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type BalancerConfigInitParameters struct {
+
+	// Whether the load balancer is enabled.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// [Block]. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set max_lag = 0 and apply the change before removing the port. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set `max_lag = 0` and apply the change before removing the port.
+	PortConfig []PortConfigInitParameters `json:"portConfig,omitempty" tf:"port_config,omitempty"`
+}
+
+type BalancerConfigObservation struct {
+
+	// Whether the load balancer is enabled.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// [Block]. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set max_lag = 0 and apply the change before removing the port. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set `max_lag = 0` and apply the change before removing the port.
+	PortConfig []PortConfigObservation `json:"portConfig,omitempty" tf:"port_config,omitempty"`
+}
+
+type BalancerConfigParameters struct {
+
+	// Whether the load balancer is enabled.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// [Block]. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set max_lag = 0 and apply the change before removing the port. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set `max_lag = 0` and apply the change before removing the port.
+	// +kubebuilder:validation:Optional
+	PortConfig []PortConfigParameters `json:"portConfig,omitempty" tf:"port_config,omitempty"`
+}
+
 type ConfigBackupWindowStartInitParameters struct {
 
 	// (Number). The hour at which backup will be started (UTC).
@@ -68,7 +97,6 @@ type ConfigConnectionManagerInitParameters struct {
 	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
 	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -83,7 +111,6 @@ type ConfigConnectionManagerObservation struct {
 	// ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
 	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -99,7 +126,6 @@ type ConfigConnectionManagerParameters struct {
 	// +kubebuilder:validation:Optional
 	ConnectionsFolderID *string `json:"connectionsFolderId,omitempty" tf:"connections_folder_id,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -164,7 +190,6 @@ type ConfigPerformanceDiagnosticsInitParameters struct {
 	// Switch performance diagnostics from standard to advanced mode.
 	AdvancedMode *bool `json:"advancedMode,omitempty" tf:"advanced_mode,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -183,7 +208,6 @@ type ConfigPerformanceDiagnosticsObservation struct {
 	// Switch performance diagnostics from standard to advanced mode.
 	AdvancedMode *bool `json:"advancedMode,omitempty" tf:"advanced_mode,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -203,7 +227,6 @@ type ConfigPerformanceDiagnosticsParameters struct {
 	// +kubebuilder:validation:Optional
 	AdvancedMode *bool `json:"advancedMode,omitempty" tf:"advanced_mode,omitempty"`
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable performance diagnostics.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -304,21 +327,18 @@ type ExtensionParameters struct {
 
 type ManagedRepackInitParameters struct {
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable managed pg_repack for the cluster.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type ManagedRepackObservation struct {
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable managed pg_repack for the cluster.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type ManagedRepackParameters struct {
 
-	// (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to true to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Enable managed pg_repack for the cluster.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
@@ -376,6 +396,58 @@ type PoolerConfigParameters struct {
 	// Mode that the connection pooler is working in. See descriptions of all modes in the [documentation for Odyssey](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool).
 	// +kubebuilder:validation:Optional
 	PoolingMode *string `json:"poolingMode,omitempty" tf:"pooling_mode,omitempty"`
+}
+
+type PortConfigInitParameters struct {
+
+	// (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+	// Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+	BalancingPolicy *string `json:"balancingPolicy,omitempty" tf:"balancing_policy,omitempty"`
+
+	// (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	// Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	MaxLag *float64 `json:"maxLag,omitempty" tf:"max_lag,omitempty"`
+
+	// (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+	// Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+	PortType *string `json:"portType,omitempty" tf:"port_type,omitempty"`
+}
+
+type PortConfigObservation struct {
+
+	// (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+	// Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+	BalancingPolicy *string `json:"balancingPolicy,omitempty" tf:"balancing_policy,omitempty"`
+
+	// (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	// Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	MaxLag *float64 `json:"maxLag,omitempty" tf:"max_lag,omitempty"`
+
+	// Only) (Number). Port number assigned by the service.
+	// Port number assigned by the service.
+	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
+
+	// (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+	// Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+	PortType *string `json:"portType,omitempty" tf:"port_type,omitempty"`
+}
+
+type PortConfigParameters struct {
+
+	// (String). Balancing policy. Supported values are ROUND_ROBIN, LEASTCONN and LOCALIZED_ROUND_ROBIN.
+	// Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+	// +kubebuilder:validation:Optional
+	BalancingPolicy *string `json:"balancingPolicy" tf:"balancing_policy,omitempty"`
+
+	// (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	// Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+	// +kubebuilder:validation:Optional
+	MaxLag *float64 `json:"maxLag,omitempty" tf:"max_lag,omitempty"`
+
+	// (String). Type of connections routed to this port. Supported values are MASTER, ALL_REPLICAS, CASCADE_REPLICAS and ALL_REPLICAS_LAG. Each port type can be specified only once.
+	// Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
+	// +kubebuilder:validation:Optional
+	PortType *string `json:"portType" tf:"port_type,omitempty"`
 }
 
 type PostgresqlClusterConfigAccessInitParameters struct {
@@ -466,6 +538,14 @@ type PostgresqlClusterConfigInitParameters struct {
 	// Time to start the daily backup, in the UTC timezone.
 	BackupWindowStart []ConfigBackupWindowStartInitParameters `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
 
+	// [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	// PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	BalancerConfig []BalancerConfigInitParameters `json:"balancerConfig,omitempty" tf:"balancer_config,omitempty"`
+
+	// (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	// TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	ClientTLSMode *string `json:"clientTlsMode,omitempty" tf:"client_tls_mode,omitempty"`
+
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
 	ConnectionManager []ConfigConnectionManagerInitParameters `json:"connectionManager,omitempty" tf:"connection_manager,omitempty"`
@@ -513,6 +593,14 @@ type PostgresqlClusterConfigObservation struct {
 	// [Block]. Time to start the daily backup, in the UTC timezone.
 	// Time to start the daily backup, in the UTC timezone.
 	BackupWindowStart []ConfigBackupWindowStartObservation `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
+
+	// [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	// PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	BalancerConfig []BalancerConfigObservation `json:"balancerConfig,omitempty" tf:"balancer_config,omitempty"`
+
+	// (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	// TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	ClientTLSMode *string `json:"clientTlsMode,omitempty" tf:"client_tls_mode,omitempty"`
 
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
@@ -564,6 +652,16 @@ type PostgresqlClusterConfigParameters struct {
 	// Time to start the daily backup, in the UTC timezone.
 	// +kubebuilder:validation:Optional
 	BackupWindowStart []ConfigBackupWindowStartParameters `json:"backupWindowStart,omitempty" tf:"backup_window_start,omitempty"`
+
+	// [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	// PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+	// +kubebuilder:validation:Optional
+	BalancerConfig []BalancerConfigParameters `json:"balancerConfig,omitempty" tf:"balancer_config,omitempty"`
+
+	// (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	// TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
+	// +kubebuilder:validation:Optional
+	ClientTLSMode *string `json:"clientTlsMode,omitempty" tf:"client_tls_mode,omitempty"`
 
 	// [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: enabled = false is rejected.
 	// Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
