@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.17.0 - December 28, 2026
+### Added
+* Manage all members of one DNS zone role with the new cluster-scoped and namespaced `ZoneIAMBinding` resources.
+* Add cluster-scoped and namespaced IAM bindings for Compute instances, filesystems, disk placement groups, GPU clusters, images, placement groups, snapshots and snapshot schedules.
+* Manage Kubernetes cluster access with cluster-scoped and namespaced `ClusterIAMBinding` and `ClusterIAMMember` resources.
+* Add OpenSearch clusters, cluster IAM bindings and change freezes in both cluster-scoped and namespaced APIs.
+* Manage access to dedicated and serverless YDB databases with cluster-scoped and namespaced `DatabaseIAMBinding` and `DatabaseIAMMember` resources.
+* Manage IAM role bindings and maintenance freezes on existing Kafka clusters in both cluster-scoped and namespaced APIs.
+* Manage IAM role bindings, maintenance freezes and backup retention policies on existing MongoDB clusters in both cluster-scoped and namespaced APIs.
+* Configure IPv4 and IPv6 prefix delegation on Compute instances, dedicated Kafka Iceberg sinks with Yandex Object Storage, and PostgreSQL client TLS and load balancing in both API scopes.
+### Changed
+* Upgrade the Yandex Cloud Terraform provider from v0.268.0 to v0.272.0.
+### Fixed
+* Allow `CertificateIAMBinding` to resolve a certificate reference when `certificateId` is explicitly empty.
+* Refresh AsyncOperation and LastAsyncOperation on every KafkaUser update, including password changes in a referenced Secret.
+* Preserve an omitted clientTlsMode when importing older PostgreSQL clusters that report CLIENT_TLS_MODE_UNSPECIFIED.
+* Prevent duplicate CDN resource creation when reconciliation overlaps a successful create and loses the external ID.
+### Security
+* Upgrade the bundled Terraform CLI from 1.12.2 to 1.17.3 to address CVE-2026-37236, CVE-2026-33186 and CVE-2025-68121.
+
 ## 0.16.0 - December 22, 2026
 ### Added
 * Support CEL conditions on cloud and folder IAM members, including distinct external names for conditional grants.

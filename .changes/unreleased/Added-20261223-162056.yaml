@@ -1,3 +1,0 @@
-kind: Added
-body: Manage all members of one DNS zone role with the new cluster-scoped and namespaced `ZoneIAMBinding` resources.
-time: 2026-12-23T16:20:56.197659116+03:00

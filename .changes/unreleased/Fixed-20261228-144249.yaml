@@ -1,3 +1,0 @@
-kind: Fixed
-body: Prevent duplicate CDN resource creation when reconciliation overlaps a successful create and loses the external ID.
-time: 2026-12-28T14:42:49+03:00

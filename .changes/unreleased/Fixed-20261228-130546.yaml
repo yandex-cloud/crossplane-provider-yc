@@ -1,3 +1,0 @@
-kind: Fixed
-body: Preserve an omitted clientTlsMode when importing older PostgreSQL clusters that report CLIENT_TLS_MODE_UNSPECIFIED.
-time: 2026-12-28T13:05:46+03:00

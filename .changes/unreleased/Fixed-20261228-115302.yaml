@@ -1,3 +1,0 @@
-kind: Fixed
-body: Refresh AsyncOperation and LastAsyncOperation on every KafkaUser update, including password changes in a referenced Secret.
-time: 2026-12-28T11:53:02.652555565+03:00
